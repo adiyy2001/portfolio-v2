@@ -11,7 +11,7 @@ const limits = {
   contact: 200,
   page: 200,
   code: 20,
-  source: 120,
+  source: 200,
 };
 
 const sentPage = { pl: `${site}/wycena/wyslano/`, en: `${site}/en/quote/sent/` };
@@ -54,7 +54,7 @@ const cleanCode = value =>
     .toUpperCase()
     .replace(/[^A-Z0-9_-]/g, '');
 
-const cleanSource = value => clip(value, limits.source).replace(/[^A-Za-z0-9:/._-]/g, '');
+const cleanSource = value => clip(value, limits.source).replace(/[^A-Za-z0-9:,/._-]/g, '');
 
 const reachable = contact =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.replace(/\D/g, '').length >= 9;

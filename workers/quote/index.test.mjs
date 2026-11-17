@@ -90,6 +90,22 @@ test('a lead is stored with its source and without contact or message', async ()
   assert.ok(!Object.values(row).includes('Strona dla gabinetu'));
 });
 
+test('the entry label with the ad flag and landing path survives cleaning and reaches the alert', async () => {
+  const { env, sent } = setup();
+  const source = 'ad:yes,land:/uslugi/strony-internetowe/,google/cpc/brand';
+  await worker.fetch(quote({ source }), env);
+  assert.equal(env.LEADS.rows[0].source, source);
+  assert.ok(JSON.stringify(sent[0]).includes(source));
+});
+
+test('a source with markup or spaces is stripped to the allowed characters and clipped', async () => {
+  const { env } = setup();
+  await worker.fetch(quote({ source: `ad:no,land:/<b>x y</b>${'z'.repeat(400)}` }), env);
+  const stored = env.LEADS.rows[0].source;
+  assert.match(stored, /^[A-Za-z0-9:,/._-]+$/);
+  assert.ok(stored.length <= 200);
+});
+
 test('a bot submission is stored as bot and not sent to Telegram', async () => {
   const { env, sent } = setup();
   await worker.fetch(quote({ website: 'spam' }), env);

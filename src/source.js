@@ -1,4 +1,5 @@
 import { storedConsent } from './consent';
+import { composeSource, readEntry } from './lead-signals';
 
 const clean = value =>
   String(value ?? '')
@@ -23,9 +24,11 @@ const fromReferrer = () => {
 };
 
 let found = '';
+let entry = null;
 
 export function captureSource() {
-  if (found) return;
+  if (entry) return;
+  entry = readEntry(window.location.search, window.location.pathname);
   const params = new URLSearchParams(window.location.search);
   const ref = clean(params.get('ref'));
   found = fromCampaign(params) || (ref ? `ref:${ref}` : fromReferrer());
@@ -36,3 +39,5 @@ export const sourceAllowed = () => storedConsent() === 'granted';
 export function readSource() {
   return sourceAllowed() ? found || 'direct' : '';
 }
+
+export const readEntrySource = detail => composeSource(entry, detail);

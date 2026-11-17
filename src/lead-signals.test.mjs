@@ -1,0 +1,48 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { composeSource, entryLabel, readEntry } from './lead-signals.js';
+
+test('a gclid in the entry address marks the visit as from the ad', () => {
+  const entry = readEntry('?gclid=test', '/uslugi/strony-internetowe/');
+  assert.deepEqual(entry, { ad: 'yes', landing: '/uslugi/strony-internetowe/' });
+  assert.equal(entryLabel(entry), 'ad:yes,land:/uslugi/strony-internetowe/');
+});
+
+test('gbraid and wbraid count as ad click ids too', () => {
+  assert.equal(readEntry('?gbraid=a', '/').ad, 'yes');
+  assert.equal(readEntry('?wbraid=a', '/').ad, 'yes');
+});
+
+test('a utm_source without a click id is flagged separately from a paid click', () => {
+  assert.equal(readEntry('?utm_source=facebook&utm_medium=social', '/').ad, 'utm');
+  assert.equal(readEntry('?utm_source=&x=1', '/').ad, 'no');
+});
+
+test('an address without ad parameters is not from the ad', () => {
+  assert.deepEqual(readEntry('', '/'), { ad: 'no', landing: '/' });
+  assert.equal(readEntry('?ref=ig', '/').ad, 'no');
+});
+
+test('the click id wins over utm_source', () => {
+  assert.equal(readEntry('?gclid=x&utm_source=newsletter', '/').ad, 'yes');
+});
+
+test('the landing path is sanitised and clipped so it cannot carry free text', () => {
+  const entry = readEntry('', `/a b<script>/${'x'.repeat(100)}`);
+  assert.match(entry.landing, /^[A-Za-z0-9/._-]+$/);
+  assert.ok(entry.landing.length <= 60);
+  assert.equal(readEntry('', '').landing, '/');
+});
+
+test('the label never contains the click id value', () => {
+  const label = entryLabel(readEntry('?gclid=SECRETVALUE123', '/'));
+  assert.ok(!label.includes('SECRETVALUE123'));
+});
+
+test('the source keeps the measured detail after the entry label and drops empty parts', () => {
+  const entry = readEntry('?gclid=1', '/');
+  assert.equal(composeSource(entry, 'google/cpc/brand'), 'ad:yes,land:/,google/cpc/brand');
+  assert.equal(composeSource(entry, ''), 'ad:yes,land:/');
+  assert.equal(composeSource(null, 'declared:ad'), 'declared:ad');
+  assert.equal(composeSource(null, ''), '');
+});
