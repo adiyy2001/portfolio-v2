@@ -30,6 +30,7 @@ const copy = {
     cliCloseTitle: 'Masz projekt? Napisz.',
     cliHint: 'Wolisz bez formularza? Napisz albo zadzwoń, wystarczy kilka zdań o projekcie.',
     cliCross: 'Rekrutujesz? Jest też edycja dla rekrutera.',
+    cliContact: ['Dane firmy i godziny pracy są na stronie ', 'Kontakt', '.'],
     signSmall: 'Adrian Turbiński, programista z Wrocławia',
   },
   en: {
@@ -44,6 +45,7 @@ const copy = {
     cliCloseTitle: 'Got a project? Write.',
     cliHint: 'Prefer no form? Write or call, a few sentences about the project are enough.',
     cliCross: "Hiring? There's a recruiter edition too.",
+    cliContact: ['Company details and working hours are on the ', 'Contact', ' page.'],
     signSmall: 'Adrian Turbiński, developer from Wrocław',
   },
 };
@@ -121,6 +123,15 @@ export default function Close({ lang, edition = 'rec', service }) {
             </a>
           )}
           <p className="close__hint">{tie(text.hint)}</p>
+          {cli && (
+            <p className="close__hint">
+              {t.cliContact[0]}
+              <Link className="link" to={routes.contact[lang]}>
+                {t.cliContact[1]}
+              </Link>
+              {t.cliContact[2]}
+            </p>
+          )}
           {!cli && (
             <div className="cta">
               <Magnet className="btn" href={mailto}>
