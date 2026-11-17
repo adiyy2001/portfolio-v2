@@ -14,6 +14,22 @@ export function readEntry(search, pathname) {
   return { ad: click ? 'yes' : utm ? 'utm' : 'no', landing };
 }
 
+const fromSameSite = (referrer, hostname) => {
+  try {
+    return Boolean(referrer) && new URL(referrer).hostname === hostname;
+  } catch {
+    return false;
+  }
+};
+
+export const observeEntry = ({ search, pathname, referrer, hostname, navigation }) => {
+  const entry = readEntry(search, pathname);
+  if (entry.ad !== 'no') return entry;
+  if (navigation === 'reload' || navigation === 'back_forward') return null;
+  if (fromSameSite(referrer, hostname)) return null;
+  return entry;
+};
+
 export const entryLabel = entry => (entry ? `ad:${entry.ad},land:${entry.landing}` : '');
 
 export const composeSource = (entry, detail) =>

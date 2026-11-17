@@ -1,6 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clickEvents, composeSource, contactEvent, entryLabel, readEntry } from './lead-signals.js';
+import {
+  clickEvents,
+  composeSource,
+  contactEvent,
+  entryLabel,
+  observeEntry,
+  readEntry,
+} from './lead-signals.js';
 
 test('a gclid in the entry address marks the visit as from the ad', () => {
   const entry = readEntry('?gclid=test', '/uslugi/strony-internetowe/');
@@ -93,4 +100,34 @@ test('a cta button that is not a contact link sends only cta_click', () => {
     tracked: [['cta_click', { cta: 'submit', page: '/' }]],
     ga4: [],
   });
+});
+
+const loaded = fields => ({
+  search: '',
+  pathname: '/',
+  referrer: '',
+  hostname: 'adrianturbinski.pl',
+  navigation: 'navigate',
+  ...fields,
+});
+
+test('a fresh load without ad parameters is an observed organic entry', () => {
+  assert.deepEqual(observeEntry(loaded({ referrer: 'https://www.google.com/' })), {
+    ad: 'no',
+    landing: '/',
+  });
+  assert.deepEqual(observeEntry(loaded()), { ad: 'no', landing: '/' });
+});
+
+test('a reload, a history move or a same site referrer without ad parameters is not an observed entry', () => {
+  assert.equal(observeEntry(loaded({ navigation: 'reload' })), null);
+  assert.equal(observeEntry(loaded({ navigation: 'back_forward' })), null);
+  assert.equal(observeEntry(loaded({ referrer: 'https://adrianturbinski.pl/uslugi/' })), null);
+});
+
+test('ad parameters are always an observed entry whatever the navigation type', () => {
+  const entry = observeEntry(
+    loaded({ search: '?gclid=x', navigation: 'reload', referrer: 'https://adrianturbinski.pl/' }),
+  );
+  assert.deepEqual(entry, { ad: 'yes', landing: '/' });
 });

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 
 let counter = 0;
 
-function setupWindow({ search, pathname, consent }) {
+function setupWindow({ search, pathname, consent, referrer = '', navigation }) {
   const writes = [];
   const store = new Map(consent ? [['consent', consent]] : []);
   const win = new EventTarget();
@@ -21,9 +21,10 @@ function setupWindow({ search, pathname, consent }) {
     },
   });
   win.gtag = () => {};
+  if (navigation) win.performance = { getEntriesByType: () => [{ type: navigation }] };
   globalThis.window = win;
   globalThis.document = {
-    referrer: '',
+    referrer,
     cookie: '',
     head: { appendChild: () => {} },
     documentElement: { classList: { remove: () => {} } },
@@ -88,4 +89,50 @@ test('a declared answer is kept next to the marker when the visitor consented bu
   const source = await freshSource();
   source.captureSource();
   assert.equal(source.readEntrySource('declared:friend'), 'ad:no,land:/wycena/,declared:friend');
+});
+
+test('an ad arrival without consent keeps its marker and landing path across client side navigation until consent is granted', async () => {
+  const { win, writes } = setupWindow({
+    search: '?gclid=x',
+    pathname: '/uslugi/strony-internetowe/',
+  });
+  const source = await freshSource();
+  const consent = await freshConsent();
+  source.captureSource();
+  win.location.search = '';
+  win.location.pathname = '/wycena/';
+  assert.equal(source.readEntrySource(source.readSource()), '');
+  consent.saveConsent('granted');
+  assert.equal(
+    source.readEntrySource(source.readSource()),
+    'ad:yes,land:/uslugi/strony-internetowe/,google/cpc/',
+  );
+  assert.deepEqual(writes, ['consent']);
+});
+
+test('after a full reload of a later page without the query string the marker is absent, not ad:no', async () => {
+  setupWindow({ search: '', pathname: '/wycena/', consent: 'granted', navigation: 'reload' });
+  const source = await freshSource();
+  source.captureSource();
+  assert.equal(source.readEntrySource(source.readSource()), 'direct');
+  assert.equal(source.readEntrySource('declared:friend'), 'declared:friend');
+});
+
+test('a load arriving from another page of the same site is not an observed entry', async () => {
+  setupWindow({
+    search: '',
+    pathname: '/wycena/',
+    consent: 'granted',
+    referrer: 'https://adrianturbinski.pl/uslugi/',
+  });
+  const source = await freshSource();
+  source.captureSource();
+  assert.equal(source.readEntrySource(source.readSource()), 'direct');
+});
+
+test('a reload that still carries the click id keeps the ad marker', async () => {
+  setupWindow({ search: '?gclid=x', pathname: '/', consent: 'granted', navigation: 'reload' });
+  const source = await freshSource();
+  source.captureSource();
+  assert.match(source.readEntrySource(source.readSource()), /^ad:yes,land:\//);
 });
