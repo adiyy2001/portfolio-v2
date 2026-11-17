@@ -8,7 +8,7 @@ const copy = {
   en: { label: 'Quick contact', quote: 'Get a quote', call: 'Call' },
 };
 
-export default function Dock({ lang }) {
+export default function Dock({ lang, target = quoteId[lang] }) {
   const t = copy[lang];
   const anchor = useRef(null);
   const [past, setPast] = useState(false);
@@ -22,7 +22,10 @@ export default function Dock({ lang }) {
   }, []);
 
   useEffect(() => {
-    const close = anchor.current?.closest('section');
+    const watched = [anchor.current?.closest('section'), document.getElementById(target)].filter(
+      Boolean,
+    );
+    const visible = new Set();
     let frame = 0;
     const measure = () => {
       frame = 0;
@@ -31,10 +34,16 @@ export default function Dock({ lang }) {
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(measure);
     };
-    const watch = new IntersectionObserver(([entry]) => setAtClose(entry.isIntersecting), {
-      rootMargin: '0px 0px -20% 0px',
-    });
-    if (close) watch.observe(close);
+    const watch = new IntersectionObserver(
+      entries => {
+        entries.forEach(entry =>
+          entry.isIntersecting ? visible.add(entry.target) : visible.delete(entry.target),
+        );
+        setAtClose(visible.size > 0);
+      },
+      { rootMargin: '0px 0px -20% 0px' },
+    );
+    watched.forEach(node => watch.observe(node));
     measure();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
@@ -42,7 +51,7 @@ export default function Dock({ lang }) {
       window.removeEventListener('scroll', onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [target]);
 
   const shown = past && !atClose && !pending;
 
@@ -52,7 +61,7 @@ export default function Dock({ lang }) {
       aria-label={t.label}
       ref={anchor}
       inert={shown ? undefined : ''}>
-      <a className="dock__quote" href={`#${quoteId[lang]}`} data-cta="dock-quote">
+      <a className="dock__quote" href={`#${target}`} data-cta="dock-quote">
         {t.quote}
       </a>
       <a className="dock__call" href={phone.href} aria-label={`${t.call} ${phone.intl}`}>

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'gatsby';
 import Proof from '../components/proof';
+import Quick from '../components/quick';
+import { shortQuoteId } from '../components/quote';
 import Nudge from '../components/nudge';
 import Case from '../components/case';
 import Close from '../components/close';
@@ -43,6 +45,7 @@ export default function Client() {
         kicker={copy.kicker}
         title={copy.title}
         size="cli"
+        className="hero--front"
         titleClass="title--sell"
         aside={<Tags lang="pl" />}>
         <p className="lead" data-rise style={{ '--r': 0 }}>
@@ -57,7 +60,7 @@ export default function Client() {
           )}
         </p>
         <div className="cta cta--hero" data-rise style={{ '--r': 1 }}>
-          <Magnet className="btn" href="#wycena" data-cta="hero-quote">
+          <Magnet className="btn" href={`#${shortQuoteId.pl}`} data-cta="hero-quote">
             {tie(copy.cta)}
           </Magnet>
           <a className="btn btn--line" href={phone.href} data-cta="hero-call">
@@ -77,12 +80,13 @@ export default function Client() {
       <ServiceRack lang="pl" />
       <Case lang="pl" />
       <Proof lang="pl" />
+      <Quick lang="pl" />
       <Nudge lang="pl" />
       <Scene lang="pl" />
       <Fit lang="pl" />
       <Wzornik lang="pl" />
       <GuideShelf />
-      <Close lang="pl" edition="cli" />
+      <Close lang="pl" edition="cli" dockTarget={shortQuoteId.pl} />
     </>
   );
 }

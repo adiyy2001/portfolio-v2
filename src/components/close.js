@@ -86,7 +86,7 @@ function Sign({ small }) {
   );
 }
 
-export default function Close({ lang, edition = 'rec', service }) {
+export default function Close({ lang, edition = 'rec', service, dockTarget }) {
   const t = copy[lang];
   const cli = edition === 'cli';
   const headingId = `${edition}-close-h`;
@@ -170,7 +170,7 @@ export default function Close({ lang, edition = 'rec', service }) {
         </svg>
       </Link>
       {cli && <Sign small={t.signSmall} />}
-      {cli && <Dock lang={lang} />}
+      {cli && <Dock lang={lang} target={dockTarget} />}
     </section>
   );
 }
