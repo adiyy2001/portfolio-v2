@@ -21,17 +21,19 @@ export default function Header({ lang, view }) {
           </g>
         </svg>
       </Link>
-      <nav className="ed" aria-label={t.edAria}>
-        <span className="ed__for">{t.edFor}</span>
-        <Link to={routes.rec[lang]} aria-current={view === 'rec' ? 'page' : undefined}>
-          {t.edRec}
-        </Link>
-        <Link
-          to={routes.home[lang]}
-          aria-current={view === 'home' || view === 'cli' ? 'page' : undefined}>
-          {t.edCli}
-        </Link>
-      </nav>
+      {!client && (
+        <nav className="ed" aria-label={t.edAria}>
+          <span className="ed__for">{t.edFor}</span>
+          <Link to={routes.rec[lang]} aria-current={view === 'rec' ? 'page' : undefined}>
+            {t.edRec}
+          </Link>
+          <Link
+            to={routes.home[lang]}
+            aria-current={view === 'home' || view === 'cli' ? 'page' : undefined}>
+            {t.edCli}
+          </Link>
+        </nav>
+      )}
       <nav className="menu" aria-label={t.menuAria}>
         {client && (
           <>
@@ -76,9 +78,6 @@ export default function Header({ lang, view }) {
               data-cta="nav-quote"
               aria-current={view === 'contact' ? 'page' : undefined}>
               {t.menuContact}
-            </Link>
-            <Link className="top__blog menu__cv" to={routes.rec[lang]}>
-              CV
             </Link>
           </>
         )}

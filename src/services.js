@@ -173,7 +173,7 @@ export const services = {
       short: 'Strona firmowa, która ładuje się szybko i da się ją znaleźć.',
       sr: '',
       kicker: 'Skrojone na miarę',
-      title: 'Strony internetowe | Wrocław.',
+      title: 'Strony internetowe | we Wrocławiu.',
       seoTitle: 'Strony internetowe Wrocław, tworzenie i projektowanie stron, Adrian Turbiński',
       description:
         'Projektuję i tworzę strony www dla firm z Wrocławia, od strony wizytówki po stronę z blogiem. SEO, WCAG i Profil Firmy w Google są w cenie. Od 3 500 zł netto.',
@@ -461,7 +461,7 @@ export const services = {
       short: 'Sklep od karty produktu po kasę, dla firm z Wrocławia i z całej Polski.',
       sr: '',
       kicker: 'Od karty produktu do kasy',
-      title: 'Sklepy internetowe | Wrocław.',
+      title: 'Sklepy internetowe | we Wrocławiu.',
       seoTitle: 'Sklepy internetowe Wrocław, tworzenie sklepu internetowego, Adrian Turbiński',
       description:
         'Tworzenie sklepów internetowych dla firm z Wrocławia i z całej Polski: karta produktu, koszyk, kasa, WCAG 2.1 AA. Od 4 500 zł netto, wycena na piśmie w dwa dni robocze.',

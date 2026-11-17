@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'gatsby';
+import Proof from '../components/proof';
 import Nudge from '../components/nudge';
 import Case from '../components/case';
 import Close from '../components/close';
@@ -12,15 +13,23 @@ import { ServiceRack } from '../components/service';
 import Seo from '../components/seo';
 import Tags from '../components/tags';
 import Wzornik from '../components/wzornik';
+import { phone } from '../services';
 import { scanPath, tie } from '../i18n';
 
 const copy = {
   kicker: 'Freelancer, Wrocław i zdalnie',
-  title: 'Strony i aplikacje | dla firm.',
-  lead: 'Robię całe aplikacje webowe dla firm: front, back i wdrożenie. Dostępne dla każdego, także z klawiatury i czytnika ekranu.',
+  title: 'Strony i sklepy | internetowe | we Wrocławiu.',
+  lead: [
+    'Dla firm: strona do 5 podstron ',
+    'od 3 500 zł netto',
+    ', sklep ',
+    'od 4 500 zł netto',
+    '. Wycenę na piśmie dostajesz w dwa dni robocze.',
+  ],
   lead2:
-    'Zlecenia biorę jako freelancer, rozliczam się na fakturę B2B. Od wyceny przez wdrożenie po utrzymanie rozmawiasz ze mną.',
+    'Robię też aplikacje webowe. Zlecenia biorę jako freelancer na fakturę B2B, a od wyceny po utrzymanie rozmawiasz ze mną.',
   cta: 'Wyceń projekt',
+  call: `Tel. ${phone.label}`,
   scan: 'Sprawdź dostępność za darmo',
   scanNote: 'raport w kilkanaście minut',
 };
@@ -30,18 +39,30 @@ export default function Client() {
     <>
       <Hero
         id="cli-h"
-        sr="Adrian Turbiński, "
+        sr="Adrian Turbiński. "
         kicker={copy.kicker}
         title={copy.title}
         size="cli"
+        titleClass="title--sell"
         aside={<Tags lang="pl" />}>
         <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(copy.lead)}
+          {copy.lead.map((part, i) =>
+            i % 2 ? (
+              <span className="nw" key={part}>
+                {part}
+              </span>
+            ) : (
+              tie(part)
+            ),
+          )}
         </p>
         <div className="cta cta--hero" data-rise style={{ '--r': 1 }}>
           <Magnet className="btn" href="#wycena" data-cta="hero-quote">
             {tie(copy.cta)}
           </Magnet>
+          <a className="btn btn--line" href={phone.href} data-cta="hero-call">
+            {copy.call}
+          </a>
           <span className="cta__scan">
             <Link className="btn btn--line" to={scanPath} data-cta="hero-scan">
               {tie(copy.scan)}
@@ -55,6 +76,7 @@ export default function Client() {
       </Hero>
       <ServiceRack lang="pl" />
       <Case lang="pl" />
+      <Proof lang="pl" />
       <Nudge lang="pl" />
       <Scene lang="pl" />
       <Fit lang="pl" />

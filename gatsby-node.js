@@ -312,6 +312,9 @@ const entryScript =
 const afterFirstPaint = sources =>
   `<script>!function(){var s=${JSON.stringify(sources)},d=0;function load(){if(d)return;d=1;s.forEach(function(u){var e=document.createElement("script");e.src=u;e.async=true;document.body.appendChild(e)})}try{var o=new PerformanceObserver(function(l){l.getEntries().some(function(e){return e.name==="first-contentful-paint"})&&(o.disconnect(),load())});o.observe({type:"paint",buffered:true})}catch(e){load()}setTimeout(load,1500)}()</script>`;
 
+const deferredLoader =
+  /<script>!function\(\)\{var s=\[[^\]]*\],d=0;function load\(\)[\s\S]*?setTimeout\(load,1500\)\}\(\)<\/script>/g;
+
 const htmlFiles = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const file = path.join(dir, entry.name);
@@ -336,9 +339,12 @@ exports.onPostBuild = async ({ graphql, reporter }) => {
         sources.push(source);
         return '';
       });
+    const earlierLoaders = html.match(deferredLoader) ?? [];
+    const loader = sources.length ? afterFirstPaint(sources) : earlierLoaders.at(-1);
+    const withoutLoaders = html.replace(deferredLoader, '');
     fs.writeFileSync(
       file,
-      sources.length ? html.replace('</body>', `${afterFirstPaint(sources)}</body>`) : html,
+      loader ? withoutLoaders.replace('</body>', `${loader}</body>`) : withoutLoaders,
     );
   });
 };
