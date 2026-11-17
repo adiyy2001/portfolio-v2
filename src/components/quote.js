@@ -46,7 +46,7 @@ const copy = {
     contactError: 'Podaj e-mail albo numer telefonu, żebym mógł odpowiedzieć.',
     send: 'Wyślij zapytanie',
     shortLabel: 'Krótki formularz kontaktu',
-    shortMessage: 'W czym mogę pomóc',
+    shortMessage: 'Napisz, w czym mogę pomóc',
     sending: 'Wysyłam…',
     privacy: 'Dane z formularza służą tylko do odpowiedzi na zapytanie.',
     privacyLink: 'Polityka prywatności',

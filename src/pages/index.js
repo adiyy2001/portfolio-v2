@@ -18,13 +18,13 @@ import { scanPath, tie } from '../i18n';
 
 const copy = {
   kicker: 'Freelancer, Wrocław i zdalnie',
-  title: 'Strony i sklepy | internetowe | Wrocław.',
+  title: 'Strony i sklepy | internetowe | we Wrocławiu.',
   lead: [
-    'Strony i sklepy internetowe dla firm. Strona do 5 podstron ',
+    'Dla firm: strona do 5 podstron ',
     'od 3 500 zł netto',
     ', sklep ',
     'od 4 500 zł netto',
-    ', wycena na piśmie w dwa dni robocze.',
+    '. Wycenę na piśmie dostajesz w dwa dni robocze.',
   ],
   lead2:
     'Robię też aplikacje webowe. Zlecenia biorę jako freelancer na fakturę B2B, a od wyceny po utrzymanie rozmawiasz ze mną.',
@@ -39,7 +39,7 @@ export default function Client() {
     <>
       <Hero
         id="cli-h"
-        sr="Adrian Turbiński, "
+        sr="Adrian Turbiński. "
         kicker={copy.kicker}
         title={copy.title}
         size="cli"

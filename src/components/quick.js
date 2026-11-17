@@ -9,7 +9,7 @@ const mail = 'contact@adrianturbinski.pl';
 const copy = {
   pl: {
     title: 'Napisz albo zadzwoń.',
-    hint: 'Wystarczy kontakt i kilka zdań. Wycenę na piśmie dostajesz w dwa dni robocze.',
+    hint: 'Podaj kontakt i napisz kilka zdań o projekcie. Wycenę na piśmie dostajesz w dwa dni robocze.',
     subject: 'Projekt',
     telLabel: 'Telefon',
     mailLabel: 'E-mail',

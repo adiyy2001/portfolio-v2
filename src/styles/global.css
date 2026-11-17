@@ -1424,6 +1424,22 @@ html[lang='en'] .title--home {
   }
 }
 
+@media (max-width: 899px) and (max-height: 700px) {
+  .consent {
+    gap: 8px;
+    padding: 10px 14px;
+  }
+
+  .consent__text {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .consent__actions .btn {
+    padding: 8px 10px;
+  }
+}
+
 .swap {
   position: fixed;
   left: 0;

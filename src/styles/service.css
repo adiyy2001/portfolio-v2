@@ -510,8 +510,17 @@ html[lang='en'] .hero--cli .title--sell {
   }
 
   .hero--landing .svc-price {
-    order: -1;
+    order: -2;
     margin-top: 0;
+  }
+
+  .hero--landing .hero__text {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero--landing .cta {
+    order: -1;
   }
 
   .hero--landing .svc-price .tags__stack {
@@ -519,12 +528,13 @@ html[lang='en'] .hero--cli .title--sell {
   }
 
   .hero--landing .lead {
+    margin-top: 18px;
     font-size: 1.05rem;
     line-height: 1.4;
   }
 
   .hero--landing .cta {
-    margin-top: 16px;
+    margin-top: 0;
     gap: 6px 20px;
   }
 

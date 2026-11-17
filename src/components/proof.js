@@ -15,14 +15,14 @@ const copy = {
     label: 'Opinie z Google',
     summary: `${profile.count} ${plural(profile.count)} w Google, ${profile.rating.pl}`,
     asOf: 'stan na',
-    source: 'Opinie pochodzą z profilu Google. Napisali je klienci po wykonanym zleceniu.',
+    source: 'Opinie pochodzą z mojego profilu w Google.',
     open: 'Opinia w Google',
   },
   en: {
     label: 'Google reviews',
     summary: `${profile.count} Google ${profile.count === 1 ? 'review' : 'reviews'}, ${profile.rating.en}`,
     asOf: 'as of',
-    source: 'The reviews come from the Google profile. Clients wrote them after a finished job.',
+    source: 'The reviews come from my Google profile.',
     open: 'Review on Google',
   },
 };
