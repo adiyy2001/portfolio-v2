@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { composeSource, entryLabel, readEntry } from './lead-signals.js';
+import { composeSource, contactEvent, entryLabel, readEntry } from './lead-signals.js';
 
 test('a gclid in the entry address marks the visit as from the ad', () => {
   const entry = readEntry('?gclid=test', '/uslugi/strony-internetowe/');
@@ -45,4 +45,14 @@ test('the source keeps the measured detail after the entry label and drops empty
   assert.equal(composeSource(entry, ''), 'ad:yes,land:/');
   assert.equal(composeSource(null, 'declared:ad'), 'declared:ad');
   assert.equal(composeSource(null, ''), '');
+});
+
+test('phone and mail links map to their own GA4 events and other links to none', () => {
+  assert.deepEqual(contactEvent('tel:+48731985567'), { method: 'phone', ga4: 'phone_click' });
+  assert.deepEqual(contactEvent('mailto:contact@adrianturbinski.pl'), {
+    method: 'mail',
+    ga4: 'mail_click',
+  });
+  assert.equal(contactEvent('https://adrianturbinski.pl/'), null);
+  assert.equal(contactEvent('#form'), null);
 });

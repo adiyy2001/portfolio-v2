@@ -18,3 +18,9 @@ export const entryLabel = entry => (entry ? `ad:${entry.ad},land:${entry.landing
 
 export const composeSource = (entry, detail) =>
   [entryLabel(entry), detail].filter(Boolean).join(',');
+
+export const contactEvent = href => {
+  if (/^tel:/i.test(href)) return { method: 'phone', ga4: 'phone_click' };
+  if (/^mailto:/i.test(href)) return { method: 'mail', ga4: 'mail_click' };
+  return null;
+};
