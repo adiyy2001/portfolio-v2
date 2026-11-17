@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { composeSource, contactEvent, entryLabel, readEntry } from './lead-signals.js';
+import { clickEvents, composeSource, contactEvent, entryLabel, readEntry } from './lead-signals.js';
 
 test('a gclid in the entry address marks the visit as from the ad', () => {
   const entry = readEntry('?gclid=test', '/uslugi/strony-internetowe/');
@@ -55,4 +55,42 @@ test('phone and mail links map to their own GA4 events and other links to none',
   });
   assert.equal(contactEvent('https://adrianturbinski.pl/'), null);
   assert.equal(contactEvent('#form'), null);
+});
+
+test('a tel link that also carries a cta label sends the cta, the contact click and phone_click', () => {
+  const { tracked, ga4 } = clickEvents('hero-call', 'tel:+48731985567', '/');
+  assert.deepEqual(tracked, [
+    ['cta_click', { cta: 'hero-call', page: '/' }],
+    ['contact_click', { method: 'phone', page: '/' }],
+  ]);
+  assert.deepEqual(ga4, [['phone_click', { page: '/' }]]);
+});
+
+test('a mailto link that also carries a cta label sends mail_click', () => {
+  const { tracked, ga4 } = clickEvents(
+    'footer-mail',
+    'mailto:contact@adrianturbinski.pl',
+    '/kontakt/',
+  );
+  assert.deepEqual(
+    tracked.map(([name]) => name),
+    ['cta_click', 'contact_click'],
+  );
+  assert.deepEqual(ga4, [['mail_click', { page: '/kontakt/' }]]);
+});
+
+test('a plain tel link without a cta label still sends only the contact click and phone_click', () => {
+  const { tracked, ga4 } = clickEvents(undefined, 'tel:+48731985567', '/');
+  assert.deepEqual(tracked, [['contact_click', { method: 'phone', page: '/' }]]);
+  assert.deepEqual(ga4, [['phone_click', { page: '/' }]]);
+});
+
+test('a cta button that is not a contact link sends only cta_click', () => {
+  const { tracked, ga4 } = clickEvents('hero-quote', '/wycena/', '/');
+  assert.deepEqual(tracked, [['cta_click', { cta: 'hero-quote', page: '/' }]]);
+  assert.deepEqual(ga4, []);
+  assert.deepEqual(clickEvents('submit', null, '/'), {
+    tracked: [['cta_click', { cta: 'submit', page: '/' }]],
+    ga4: [],
+  });
 });

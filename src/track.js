@@ -1,5 +1,5 @@
 import { noteEvent } from './adcount';
-import { contactEvent } from './lead-signals';
+import { clickEvents } from './lead-signals';
 
 const counted = new Set([
   'cta_click',
@@ -91,14 +91,13 @@ export function trackClicks() {
     event => {
       const target = event.target.closest?.('[data-cta], a[href^="mailto:"], a[href^="tel:"]');
       if (!target) return;
-      const page = window.location.pathname;
-      if (target.dataset.cta) {
-        track('cta_click', { cta: target.dataset.cta, page });
-        return;
-      }
-      const { method, ga4 } = contactEvent(target.getAttribute('href'));
-      track('contact_click', { method, page });
-      window.gtag?.('event', ga4, { page });
+      const { tracked, ga4 } = clickEvents(
+        target.dataset.cta,
+        target.getAttribute('href'),
+        window.location.pathname,
+      );
+      tracked.forEach(([name, params]) => track(name, params));
+      ga4.forEach(([name, params]) => window.gtag?.('event', name, params));
     },
     true,
   );

@@ -24,3 +24,15 @@ export const contactEvent = href => {
   if (/^mailto:/i.test(href)) return { method: 'mail', ga4: 'mail_click' };
   return null;
 };
+
+export const clickEvents = (cta, href, page) => {
+  const tracked = [];
+  const ga4 = [];
+  if (cta) tracked.push(['cta_click', { cta, page }]);
+  const contact = contactEvent(href);
+  if (contact) {
+    tracked.push(['contact_click', { method: contact.method, page }]);
+    ga4.push([contact.ga4, { page }]);
+  }
+  return { tracked, ga4 };
+};
