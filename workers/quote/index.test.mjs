@@ -98,6 +98,19 @@ test('the entry label with the ad flag and landing path survives cleaning and re
   assert.ok(JSON.stringify(sent[0]).includes(source));
 });
 
+test('a lead without consent has an empty or declared only source and is still accepted and stored', async () => {
+  const { env, sent } = setup();
+  const empty = await worker.fetch(quote({ source: '' }), env);
+  const declared = await worker.fetch(quote({ source: 'declared:friend' }), env);
+  const missing = await worker.fetch(quote(), env);
+  assert.deepEqual([empty.status, declared.status, missing.status], [200, 200, 200]);
+  assert.deepEqual(
+    env.LEADS.rows.map(row => row.source),
+    ['', 'declared:friend', ''],
+  );
+  assert.equal(sent.length, 3);
+});
+
 test('a source with markup or spaces is stripped to the allowed characters and clipped', async () => {
   const { env } = setup();
   await worker.fetch(quote({ source: `ad:no,land:/<b>x y</b>${'z'.repeat(400)}` }), env);

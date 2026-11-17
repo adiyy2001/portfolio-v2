@@ -1,5 +1,5 @@
-import { storedConsent } from './consent';
-import { composeSource, readEntry } from './lead-signals';
+import { storedConsent, subscribeConsent } from './consent.js';
+import { composeSource, readEntry } from './lead-signals.js';
 
 const clean = value =>
   String(value ?? '')
@@ -25,19 +25,30 @@ const fromReferrer = () => {
 
 let found = '';
 let entry = null;
+let started = false;
+
+export const sourceAllowed = () => storedConsent() === 'granted';
+
+const syncEntry = () => {
+  if (!sourceAllowed()) {
+    entry = null;
+    return;
+  }
+  if (!entry) entry = readEntry(window.location.search, window.location.pathname);
+};
 
 export function captureSource() {
-  if (entry) return;
-  entry = readEntry(window.location.search, window.location.pathname);
+  if (started) return;
+  started = true;
   const params = new URLSearchParams(window.location.search);
   const ref = clean(params.get('ref'));
   found = fromCampaign(params) || (ref ? `ref:${ref}` : fromReferrer());
+  syncEntry();
+  subscribeConsent(syncEntry);
 }
-
-export const sourceAllowed = () => storedConsent() === 'granted';
 
 export function readSource() {
   return sourceAllowed() ? found || 'direct' : '';
 }
 
-export const readEntrySource = detail => composeSource(entry, detail);
+export const readEntrySource = detail => composeSource(sourceAllowed() ? entry : null, detail);
