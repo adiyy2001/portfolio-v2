@@ -1,4 +1,4 @@
-export const quotesApproved = false;
+export const quotesApproved = true;
 
 export const profile = {
   href: 'https://maps.google.com/?cid=14709967096891217800',
@@ -9,21 +9,13 @@ export const profile = {
 
 export const reviews = [
   {
-    name: 'DO UZUPEŁNIENIA: imię i nazwisko autora opinii, jak w Google',
+    name: 'Wiktor Belica',
     company: 'ReWektor',
-    text: 'DO UZUPEŁNIENIA: dosłowny tekst opinii z profilu Google, za zgodą autora',
+    text: 'Adrian zrobił mi stronę internetową dla mojej firmy stolarskiej ReWektor spod Wrocławia. Od pierwszego maila do działającej strony minęło kilka dni. Podpiął stronę pod moją domenę, załatwił certyfikat i zgłosił ją do Google, ja się na tym nie znam. Nowe meble i zdjęcia dodaję sam, bez dzwonienia do nikogo. Odpisywał szybko i treściwie jak dla osoby nie techczninej. Polecam serdecznie.',
   },
   {
-    name: 'DO UZUPEŁNIENIA: imię i nazwisko autorki opinii, jak w Google',
+    name: 'Kristen Fernandes',
     company: 'Muse Drapes',
-    text: 'DO UZUPEŁNIENIA: dosłowny tekst opinii z profilu Google, za zgodą autorki',
+    text: 'Adrian zrobił dla nas stronę internetową i jesteśmy bardzo zadowoleni. Wszystko szło sprawnie, terminy dotrzymane, a kontakt był szybki na każdym etapie. Strona wygląda nowocześnie, działa szybko i dobrze wyświetla się na telefonie. Doradził też kilka rzeczy, o których sami byśmy nie pomyśleli. Jeśli szukacie kogoś do stworzenia strony internetowej we Wrocławiu, polecam!',
   },
 ];
-
-export const isPlaceholder = value => value.startsWith('DO UZUPEŁNIENIA');
-
-export const unfilled = reviews.some(review => Object.values(review).some(isPlaceholder));
-
-if (quotesApproved && unfilled) {
-  throw new Error('testimonials: fill every DO UZUPEŁNIENIA field before turning quotes on');
-}
