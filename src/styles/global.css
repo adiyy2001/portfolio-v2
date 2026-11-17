@@ -1921,6 +1921,32 @@ html:not(.motion) .mini__thread {
   }
 }
 
+@media (max-width: 899px) and (max-height: 700px) {
+  .hero.hero--front {
+    padding-top: 100px;
+  }
+
+  .hero--front .ruler {
+    margin-top: 6px;
+  }
+
+  .hero--front .hero__body {
+    padding-top: 10px;
+  }
+
+  .hero.hero--front .cta--hero {
+    row-gap: 8px;
+  }
+
+  .hero.hero--front .cta--hero .btn {
+    padding-block: 15px;
+  }
+
+  .hero--front .cta__note {
+    display: none;
+  }
+}
+
 @media (prefers-contrast: more) {
   :root {
     --chalk-dim: #e9eff6;
