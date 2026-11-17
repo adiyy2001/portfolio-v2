@@ -1,0 +1,26 @@
+[
+  {
+    "route": "/",
+    "form": "mobile",
+    "runs": 3,
+    "perf": 95,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 944,
+    "lcpMs": 944,
+    "cls": 0.001,
+    "tbtMs": 268,
+    "speedIndexMs": 959,
+    "totalKb": 579,
+    "scriptKb": 395,
+    "failing": {
+      "performance": [
+        "total-blocking-time (270 ms)"
+      ],
+      "accessibility": [],
+      "best-practices": [],
+      "seo": []
+    }
+  }
+]

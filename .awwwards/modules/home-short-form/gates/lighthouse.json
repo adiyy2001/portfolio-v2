@@ -1,0 +1,94 @@
+[
+  {
+    "route": "/",
+    "form": "mobile",
+    "runs": 3,
+    "perf": 93,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 967,
+    "lcpMs": 967,
+    "cls": 0.001,
+    "tbtMs": 320,
+    "speedIndexMs": 1058,
+    "totalKb": 580,
+    "scriptKb": 395,
+    "failing": {
+      "performance": [
+        "total-blocking-time (320 ms)"
+      ],
+      "accessibility": [],
+      "best-practices": [],
+      "seo": []
+    }
+  },
+  {
+    "route": "/",
+    "form": "desktop",
+    "runs": 1,
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 310,
+    "lcpMs": 310,
+    "cls": 0,
+    "tbtMs": 0,
+    "speedIndexMs": 465,
+    "totalKb": 721,
+    "scriptKb": 395,
+    "failing": {
+      "performance": [],
+      "accessibility": [],
+      "best-practices": [],
+      "seo": []
+    }
+  },
+  {
+    "route": "/en/",
+    "form": "mobile",
+    "runs": 1,
+    "perf": 95,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 945,
+    "lcpMs": 945,
+    "cls": 0.003,
+    "tbtMs": 251,
+    "speedIndexMs": 974,
+    "totalKb": 577,
+    "scriptKb": 395,
+    "failing": {
+      "performance": [
+        "total-blocking-time (250 ms)"
+      ],
+      "accessibility": [],
+      "best-practices": [],
+      "seo": []
+    }
+  },
+  {
+    "route": "/en/",
+    "form": "desktop",
+    "runs": 1,
+    "perf": 100,
+    "a11y": 100,
+    "bp": 100,
+    "seo": 100,
+    "fcpMs": 286,
+    "lcpMs": 286,
+    "cls": 0,
+    "tbtMs": 0,
+    "speedIndexMs": 402,
+    "totalKb": 594,
+    "scriptKb": 395,
+    "failing": {
+      "performance": [],
+      "accessibility": [],
+      "best-practices": [],
+      "seo": []
+    }
+  }
+]

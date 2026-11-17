@@ -1,0 +1,146 @@
+[
+  {
+    "check": "consent-no-tracking-before-choice",
+    "status": "PASS",
+    "detail": "none",
+    "route": "/"
+  },
+  {
+    "check": "no-unfilled-placeholder",
+    "status": "PASS",
+    "detail": "",
+    "route": "/"
+  },
+  {
+    "check": "no-prechecked-consent-or-paid-extra",
+    "status": "PASS",
+    "detail": "nothing pre-ticked",
+    "route": "/"
+  },
+  {
+    "check": "no-unbacked-countdown",
+    "status": "PASS",
+    "detail": "no ticking text outside data-promo-countdown",
+    "route": "/"
+  },
+  {
+    "check": "no-unbacked-scarcity-text",
+    "status": "PASS",
+    "detail": "none outside backed components",
+    "route": "/"
+  },
+  {
+    "check": "gross-prices-b2c",
+    "status": "FAIL",
+    "detail": "net price with no gross price; B2C needs gross (Art. 3 ustawy o informowaniu o cenach), pass --b2b for a B2B only site",
+    "route": "/"
+  },
+  {
+    "check": "consent-reject-first-layer",
+    "status": "PASS",
+    "detail": "reject on the first layer",
+    "route": "/"
+  },
+  {
+    "check": "consent-reject-parity",
+    "status": "PASS",
+    "detail": "reject area is 100% of accept",
+    "route": "/"
+  },
+  {
+    "check": "legal-link-privacy",
+    "status": "PASS",
+    "detail": "",
+    "route": "/"
+  },
+  {
+    "check": "legal-link-terms",
+    "status": "PASS",
+    "detail": "",
+    "route": "/"
+  },
+  {
+    "check": "legal-link-returns",
+    "status": "WARN",
+    "detail": "link not found on the route",
+    "route": "/"
+  },
+  {
+    "check": "legal-link-accessibility",
+    "status": "PASS",
+    "detail": "",
+    "route": "/"
+  },
+  {
+    "check": "no-intrusive-interstitial-on-load",
+    "status": "FAIL",
+    "detail": "largest overlay covers 100% of the phone screen on arrival",
+    "route": "/"
+  },
+  {
+    "check": "consent-no-tracking-before-choice",
+    "status": "PASS",
+    "detail": "none",
+    "route": "/en/"
+  },
+  {
+    "check": "no-unfilled-placeholder",
+    "status": "PASS",
+    "detail": "",
+    "route": "/en/"
+  },
+  {
+    "check": "no-prechecked-consent-or-paid-extra",
+    "status": "PASS",
+    "detail": "nothing pre-ticked",
+    "route": "/en/"
+  },
+  {
+    "check": "no-unbacked-countdown",
+    "status": "PASS",
+    "detail": "no ticking text outside data-promo-countdown",
+    "route": "/en/"
+  },
+  {
+    "check": "no-unbacked-scarcity-text",
+    "status": "PASS",
+    "detail": "none outside backed components",
+    "route": "/en/"
+  },
+  {
+    "check": "legal-link-privacy",
+    "status": "PASS",
+    "detail": "",
+    "route": "/en/"
+  },
+  {
+    "check": "legal-link-terms",
+    "status": "PASS",
+    "detail": "",
+    "route": "/en/"
+  },
+  {
+    "check": "legal-link-returns",
+    "status": "WARN",
+    "detail": "link not found on the route",
+    "route": "/en/"
+  },
+  {
+    "check": "legal-link-accessibility",
+    "status": "PASS",
+    "detail": "",
+    "route": "/en/"
+  },
+  {
+    "check": "no-intrusive-interstitial-on-load",
+    "status": "FAIL",
+    "detail": "largest overlay covers 100% of the phone screen on arrival",
+    "route": "/en/"
+  },
+  {
+    "check": "consent-records",
+    "status": "MANUAL",
+    "detail": "Consent is logged with date, source and text version",
+    "route": ""
+  }
+]
