@@ -236,7 +236,10 @@ export default function Quote({ lang, service = '', short = false }) {
 
   if (state === 'sent') {
     return (
-      <div className="quote quote--sent" id={id} role="status">
+      <div
+        className={short ? 'quote quote--sent quote--short' : 'quote quote--sent'}
+        id={id}
+        role="status">
         <p className="quote__head">
           <span>{t.slip}</span>
         </p>
