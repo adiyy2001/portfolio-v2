@@ -121,7 +121,7 @@ test('a source with markup or spaces is stripped to the allowed characters and c
 
 test('a bot submission is stored as bot and not sent to Telegram', async () => {
   const { env, sent } = setup();
-  await worker.fetch(quote({ website: 'spam' }), env);
+  await worker.fetch(quote({ website: 'spam', contact: 'abc' }), env);
   assert.equal(sent.length, 0);
   assert.equal(env.LEADS.rows[0].bot, 1);
 });
@@ -211,7 +211,10 @@ test('a normal submission is stored as human and alerted without a bot mark', as
 
 test('a honeypot hit stays silent even when it was also fast', async () => {
   const { env, sent } = setup();
-  const response = await worker.fetch(quote({ website: 'spam', elapsed: 100 }), env);
+  const response = await worker.fetch(
+    quote({ website: 'spam', elapsed: 100, contact: 'abc' }),
+    env,
+  );
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: true });
   assert.equal(sent.length, 0);
@@ -237,7 +240,7 @@ test('the suspect review list returns only suspect rows and the normal list leav
   const { env } = setup();
   await worker.fetch(quote({ elapsed: 9000, source: 'ref:ig' }), env);
   await worker.fetch(quote({ elapsed: 800, source: 'ref:fb' }), env);
-  await worker.fetch(quote({ website: 'spam', source: 'ref:bot' }), env);
+  await worker.fetch(quote({ website: 'spam', contact: 'abc', source: 'ref:bot' }), env);
   const headers = { Authorization: `Bearer ${token}` };
   const normal = await worker.fetch(
     new Request(`${base}/leads?since=2000-01-01T00:00:00Z`, { headers }),
