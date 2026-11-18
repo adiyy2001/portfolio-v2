@@ -194,7 +194,9 @@ export default {
       source: cleanSource(fields.source),
     };
 
-    if (fields.website) {
+    const trapFilled = Boolean(fields.website);
+
+    if (trapFilled && !reachable(lead.contact)) {
       await store(env, lead, verdict.honeypot).catch(() => {});
       if (html) return Response.redirect(sentPage[lang], 303);
       return json({ ok: true }, 200, origin);
@@ -205,10 +207,15 @@ export default {
       return json({ ok: false, error: 'contact' }, 422, origin);
     }
 
-    const reason = suspectReason(Number(fields.elapsed));
+    const reason = [
+      trapFilled ? 'wypełnione pole pułapki' : '',
+      suspectReason(Number(fields.elapsed)),
+    ]
+      .filter(Boolean)
+      .join(', ');
     await store(env, lead, reason ? verdict.suspect : verdict.human).catch(() => {});
     const delivered = await notify(env, lead, reason).catch(() => false);
-    if (!delivered)
+    if (!delivered && !trapFilled)
       return html ? failPage(lang) : json({ ok: false, error: 'delivery' }, 502, origin);
     if (html) return Response.redirect(sentPage[lang], 303);
     return json({ ok: true }, 200, origin);
