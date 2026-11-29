@@ -313,7 +313,7 @@ export default function BudujZdrowo() {
               <Split text="Budujzdrowo.pl," />
             </span>
             <span className="bz-hero__sub">
-              <Split text="strona wykonawcy domów szkieletowych" />
+              <Split text="strona internetowa dla firmy budowlanej" />
             </span>
           </h1>
         </div>
@@ -338,13 +338,13 @@ export default function BudujZdrowo() {
           </figure>
 
           <div className="bz-hero__card">
-            <p className="proj__tag">Strona wykonawcy domów szkieletowych</p>
+            <p className="proj__tag">Strona internetowa dla firmy budowlanej</p>
             <p className="proj__meta">
               {tie('Zdrowa Budowa, firma budująca domy szkieletowe i murowane, Mazowsze')}
             </p>
             <p className="lead bz-hero__lead">
               {tie(
-                'Zbudowałem stronę ekipy, która stawia domy szkieletowe i murowane. Odwiedzający liczy szacunkowy koszt, ogląda 18 realizacji i wysyła zapytanie.',
+                'Zbudowałem stronę internetową dla firmy budowlanej, która stawia domy szkieletowe i murowane. Odwiedzający liczy szacunkowy koszt, ogląda 18 realizacji i wysyła zapytanie.',
               )}
             </p>
             <a className="link" href={live} target="_blank" rel="noopener noreferrer">

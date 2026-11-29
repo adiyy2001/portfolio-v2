@@ -16,8 +16,8 @@ import { scanPath, tie } from '../i18n';
 
 const copy = {
   kicker: 'Freelancer, Wrocław i zdalnie',
-  title: 'Strony i aplikacje | dla firm.',
-  lead: 'Robię całe aplikacje webowe dla firm: front, back i wdrożenie. Dostępne dla każdego, także z klawiatury i czytnika ekranu.',
+  title: 'Strony internetowe | i aplikacje webowe | dla firm.',
+  lead: 'Robię strony internetowe i aplikacje webowe dla firm: projekt, front, back i wdrożenie. Strona internetowa dla firmy od 3 500 zł netto. Dostępne dla każdego, także z klawiatury i czytnika ekranu.',
   lead2:
     'Zlecenia biorę jako freelancer, rozliczam się na fakturę B2B. Od wyceny przez wdrożenie po utrzymanie rozmawiasz ze mną.',
   cta: 'Wyceń projekt',
@@ -69,7 +69,7 @@ export const Head = () => (
   <Seo
     lang="pl"
     view="home"
-    title="Strony internetowe i aplikacje webowe dla firm, Wrocław, Adrian Turbiński"
-    description="Freelancer z Wrocławia: aplikacje webowe i strony internetowe dla firm, od wyceny po utrzymanie. Front, back, wdrożenie i dostępność według WCAG."
+    title="Strony internetowe dla firm i aplikacje webowe, Wrocław"
+    description="Robię strony internetowe dla firm i aplikacje webowe. Strona internetowa dla firmy od 3 500 zł netto, wycena w dwa dni robocze. Freelancer z Wrocławia."
   />
 );

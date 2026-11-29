@@ -16,8 +16,8 @@ export const Head = () => (
   <Seo
     lang="pl"
     path="/archive/budujzdrowo/"
-    title="Strona firmy budującej domy szkieletowe, Adrian Turbiński"
-    description="Strona wykonawcy domów szkieletowych z Mazowsza: kalkulator kosztów, 18 realizacji ze zdjęciami i formularz kontaktowy. Zobacz, co zbudowałem."
+    title="Strona internetowa dla firmy budowlanej, domy szkieletowe"
+    description="Strona internetowa firmy budowlanej z kalkulatorem kosztów, 18 realizacjami i formularzem zapytania. Zobacz, co zbudowałem dla wykonawcy domów."
     client={{ name: 'Zdrowa Budowa', site: 'https://budujzdrowo.pl/' }}
   />
 );
