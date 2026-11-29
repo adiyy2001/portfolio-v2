@@ -12,7 +12,7 @@ a { color: var(--accent); text-underline-offset: 2px; }
 img, svg { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skip-link { position: absolute; left: var(--sp-3); top: -100px; background: var(--accent); color: var(--accentText); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-sm); z-index: 100; }
 .skip-link:focus { top: var(--sp-3); }
 .muted { color: var(--muted); }

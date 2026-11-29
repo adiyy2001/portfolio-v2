@@ -114,7 +114,7 @@ export function selectPages({
     byTemplate.set(template, { url, template, text, fromNav, order });
   };
   navLinks.forEach((link, index) => consider(link.url, link.text, true, index));
-  [...sitemapUrls].sort().forEach((url, index) => consider(url, '', false, index));
+  sitemapUrls.toSorted().forEach((url, index) => consider(url, '', false, index));
 
   const entries = [...byTemplate.values()];
   const prioritized = entries

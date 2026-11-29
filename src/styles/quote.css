@@ -114,7 +114,7 @@
 .quote__chip span {
   display: inline-block;
   padding: 11px 16px;
-  border: 1px solid rgba(59, 13, 24, 0.4);
+  border: 1px solid rgba(59, 13, 24, 0.55);
   font: 500 0.9375rem / 1.1 var(--text);
   transition:
     background-color 0.2s var(--ease),
@@ -161,7 +161,7 @@
 }
 
 .quote__field {
-  border-bottom: 1px solid rgba(59, 13, 24, 0.45);
+  border-bottom: 1px solid rgba(59, 13, 24, 0.55);
 }
 
 .quote__area::placeholder {
@@ -229,6 +229,10 @@
 
 .quote--sent {
   align-content: start;
+}
+
+.quote--sent:focus {
+  outline: none;
 }
 
 .quote__done {

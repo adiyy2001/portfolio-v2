@@ -59,10 +59,6 @@
   touch-action: pan-y;
   cursor: ew-resize;
   user-select: none;
-  -webkit-mask:
-    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%,
-    conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
-  -webkit-mask-composite: source-in;
   mask:
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%,
     conic-gradient(from 135deg at top, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
@@ -522,8 +518,6 @@
   object-fit: cover;
   object-position: top;
   max-height: 600px;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
-    14px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
   background: var(--chalk);
   box-shadow: 0 30px 50px -28px rgba(20, 5, 10, 0.85);

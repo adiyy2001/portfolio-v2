@@ -294,7 +294,7 @@ main{display:block}
 .dl__row details[open] .dl__title::after{transform:translateY(1px) rotate(-135deg)}
 @media (max-width:639px){
 .tbl{min-width:0}
-.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path: inset(50%)}
 .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block}
 .tbl tr{border-top:3px solid var(--piasek);padding:10px 0}
 .tbl th,.tbl td{border:0;padding:2px 0}

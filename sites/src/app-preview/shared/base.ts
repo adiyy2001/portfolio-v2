@@ -11,5 +11,5 @@ img,svg,video{max-width:100%}
 .board__full{margin-top:12px}
 .nowrap,.top a{white-space:nowrap}
 .top{flex-wrap:wrap}
-.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path: inset(50%);white-space:nowrap;border:0}
 `;

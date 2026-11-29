@@ -86,7 +86,7 @@ function singleSelector(rawTarget) {
 }
 
 export async function captureScreenshots(page, violations, budget, scaler, pageUrl) {
-  const ordered = [...violations].sort((a, b) => impactRank(b.impact) - impactRank(a.impact));
+  const ordered = violations.toSorted((a, b) => impactRank(b.impact) - impactRank(a.impact));
   for (const rule of ordered) {
     if (budget.taken >= SCREENSHOT_BUDGET) return;
     if (budget.rules.has(rule.id)) continue;

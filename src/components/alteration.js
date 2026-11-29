@@ -276,7 +276,7 @@ export default function Alteration() {
             </svg>
             <span>Wszystkie projekty</span>
           </Link>
-          <h1 className="title title--case alt-hero__title" id="alt-h">
+          <h1 className="title title--case alt-hero__title" id="alt-h" tabIndex={-1}>
             <Split text="Psi Pawer." />
           </h1>
         </div>

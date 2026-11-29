@@ -77,8 +77,6 @@
   height: auto;
   padding-bottom: 7px;
   box-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.85);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
-    14px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
 }
 

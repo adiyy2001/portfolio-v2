@@ -182,7 +182,7 @@ main{display:block;max-width:1120px;margin:0 auto;padding:0 var(--gut);overflow-
 .foot a{color:var(--zyto)}
 @media (max-width:639px){
 .tbl{min-width:0}
-.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path: inset(50%)}
 .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block}
 .tbl tr{border-top:2px solid var(--otreby);padding:10px 0}
 .tbl th,.tbl td{border:0;padding:2px 0}

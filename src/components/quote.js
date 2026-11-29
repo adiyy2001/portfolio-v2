@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link } from 'gatsby';
 import { privacyPath, tie } from '../i18n';
 import { phone, serviceKeys, services } from '../services';
@@ -137,6 +138,7 @@ export default function Quote({ lang, service = '' }) {
   const [coded, setCoded] = useState(false);
   const sourceField = useRef(null);
   const codeField = useRef(null);
+  const sentNode = useRef(null);
 
   useEffect(() => {
     const sync = () => {
@@ -149,6 +151,10 @@ export default function Quote({ lang, service = '' }) {
   useEffect(() => {
     if (coded) codeField.current?.focus();
   }, [coded]);
+
+  useEffect(() => {
+    if (state === 'sent') sentNode.current?.focus();
+  }, [state]);
 
   const serviceOptions = [
     ...serviceKeys.map(key => [services[key][lang].name, services[key][lang].name]),
@@ -168,7 +174,7 @@ export default function Quote({ lang, service = '' }) {
     const data = Object.fromEntries(new FormData(form));
     const contact = String(data.contact).trim();
     if (!reachable(contact)) {
-      setInvalid(true);
+      flushSync(() => setInvalid(true));
       form.elements.contact.focus();
       track('form_error', { reason: 'contact', form: 'quote', page: window.location.pathname });
       return;
@@ -215,7 +221,7 @@ export default function Quote({ lang, service = '' }) {
 
   if (state === 'sent') {
     return (
-      <div className="quote quote--sent" id={id} role="status">
+      <div className="quote quote--sent" id={id} role="status" ref={sentNode} tabIndex={-1}>
         <p className="quote__head">
           <span>{t.slip}</span>
         </p>

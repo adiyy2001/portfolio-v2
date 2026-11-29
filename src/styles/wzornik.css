@@ -92,10 +92,6 @@
   border-radius: calc(var(--thick) / 2) 0 0 calc(var(--thick) / 2);
   background: var(--sb);
   color: var(--sf);
-  -webkit-mask:
-    linear-gradient(#000 0 0) left / calc(100% - 7px) 100% no-repeat,
-    conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 7px
-      calc(var(--thick) / 4) repeat-y;
   mask:
     linear-gradient(#000 0 0) left / calc(100% - 7px) 100% no-repeat,
     conic-gradient(from -135deg at right, #0000, #000 1deg 89deg, #0000 90deg) right / 7px
@@ -1911,7 +1907,6 @@ video.wk__video {
 
 @media print {
   .blade__face {
-    -webkit-mask: none;
     mask: none;
   }
 

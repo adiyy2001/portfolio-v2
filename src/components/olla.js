@@ -357,7 +357,7 @@ export default function Olla() {
             </svg>
             <span>Wszystkie projekty</span>
           </Link>
-          <h1 className="title title--case olla-hero__title" id="olla-h">
+          <h1 className="title title--case olla-hero__title" id="olla-h" tabIndex={-1}>
             <Split text="Olla Bag." />
           </h1>
         </div>

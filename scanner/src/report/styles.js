@@ -556,9 +556,14 @@ main section.sewn::before { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .tag { animation: settle 1.3s var(--ease) both; }
   .seg { animation: lay 0.55s var(--ease) both; }
-  .seg:nth-child(2) { animation-delay: 0.05s; }
-  .seg:nth-child(3) { animation-delay: 0.1s; }
-  .seg:nth-child(4) { animation-delay: 0.15s; }
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .seg { animation-delay: calc((sibling-index() - 1) * 0.05s); }
+  }
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .seg:nth-child(2) { animation-delay: 0.05s; }
+    .seg:nth-child(3) { animation-delay: 0.1s; }
+    .seg:nth-child(4) { animation-delay: 0.15s; }
+  }
 }
 @keyframes settle {
   from { transform: rotate(-3.6deg); }

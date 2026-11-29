@@ -431,7 +431,6 @@
   right: 0;
   height: 10px;
   background: var(--sc);
-  -webkit-mask: var(--hand-mask) 0 50% / 292px 10px repeat-x;
   mask: var(--hand-mask) 0 50% / 292px 10px repeat-x;
 }
 

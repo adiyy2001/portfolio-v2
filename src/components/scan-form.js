@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { Link } from 'gatsby';
 import consent from '../scanner/consent.json';
 import { scanPrivacyPath, scanTermsPath, tie } from '../i18n';
@@ -250,7 +251,7 @@ export default function ScanForm() {
   };
 
   const reject = (found, reason) => {
-    setErrors(found);
+    flushSync(() => setErrors(found));
     const first = ['url', 'email', 'terms'].find(name => found[name]);
     if (first) formNode.current.elements[first].focus();
     track('form_error', { reason, form: 'scan', page: page() });

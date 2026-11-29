@@ -197,8 +197,6 @@
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.4) inset,
     0 40px 70px -34px rgba(0, 0, 0, 0.9);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
-    14px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
   padding-bottom: 19px;
 }
@@ -353,8 +351,6 @@
   display: block;
   width: 100%;
   height: auto;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
-    14px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
 }
 
@@ -623,8 +619,6 @@
   width: 100%;
   height: auto;
   box-shadow: 0 34px 70px -40px rgba(0, 0, 0, 0.85);
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% /
-    14px 100%;
   mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 14px 100%;
   padding-bottom: 7px;
 }

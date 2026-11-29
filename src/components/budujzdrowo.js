@@ -308,7 +308,7 @@ export default function BudujZdrowo() {
             {arrow}
             <span>Wszystkie projekty</span>
           </Link>
-          <h1 className="bz-hero__title" id="bz-h">
+          <h1 className="bz-hero__title" id="bz-h" tabIndex={-1}>
             <span className="bz-hero__name">
               <Split text="Budujzdrowo.pl," />
             </span>

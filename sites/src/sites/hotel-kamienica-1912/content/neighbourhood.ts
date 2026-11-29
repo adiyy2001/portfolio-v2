@@ -116,4 +116,4 @@ const en: typeof pl = {
 
 export const neighbourhoodText: Record<Lang, typeof pl> = { pl, en };
 
-export const sortedPlaces = [...places].sort((a, b) => a.minutes - b.minutes);
+export const sortedPlaces = places.toSorted((a, b) => a.minutes - b.minutes);

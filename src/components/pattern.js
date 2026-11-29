@@ -326,7 +326,7 @@ export default function Rewektor() {
             </svg>
             <span>Wszystkie projekty</span>
           </Link>
-          <h1 className="title title--case pat-hero__title" id="pat-h">
+          <h1 className="title title--case pat-hero__title" id="pat-h" tabIndex={-1}>
             <Split text="ReWektor." />
           </h1>
         </div>

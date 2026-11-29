@@ -264,7 +264,7 @@ export default function EnterAuto() {
           {arrow}
           <span>Wszystkie projekty</span>
         </Link>
-        <h1 className="ea-hero__title" id="ea-h">
+        <h1 className="ea-hero__title" id="ea-h" tabIndex={-1}>
           <span className="ea-hero__name">
             <Split text="Enter Auto," />
           </span>

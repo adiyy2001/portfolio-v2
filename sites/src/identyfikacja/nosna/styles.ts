@@ -249,7 +249,7 @@ blockquote{margin:0;padding:0 0 0 22px;border-left:10px solid var(--atrament);fo
 .tbl-wrap{overflow:visible}
 .tbl,.tbl tbody,.tbl tr,.tbl th,.tbl td{display:block}
 .tbl{min-width:0}
-.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path: inset(50%)}
 .tbl tr{border-top:2px solid var(--mgla);padding:12px 0}
 .tbl th,.tbl td{border:0;padding:2px 0}
 .tbl td::before{display:inline-block;min-width:7em;color:var(--grafit);font:700 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}

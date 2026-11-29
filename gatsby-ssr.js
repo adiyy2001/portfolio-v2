@@ -74,6 +74,7 @@ export const onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
       : []),
   ]);
   setHeadComponents([
+    <meta key="color-scheme" name="color-scheme" content="dark" />,
     <link
       key="font-display"
       rel="preload"
