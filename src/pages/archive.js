@@ -28,7 +28,7 @@ export const Head = () => (
   <Seo
     lang="pl"
     view="work"
-    title="Projekty, Adrian Turbiński"
-    description="Sześć wdrożeń, między innymi dla firmy krawieckiej, stolarza, sklepu z torebkami i firmy budującej domy, sześć publicznych repozytoriów z demo na żywo i dziesięć przykładowych stron dla zmyślonych firm."
+    title="Realizacje: strony, sklepy i aplikacje dla firm"
+    description="Zobacz, jak wygląda strona, sklep albo aplikacja zrobiona dla firmy: sześć wdrożeń, w tym strona stolarza i sklep z torebkami, oraz repozytoria z demo."
   />
 );

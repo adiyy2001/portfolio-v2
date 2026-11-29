@@ -30,7 +30,7 @@ export const Head = () => (
     lang="en"
     view="blog"
     path={blogPath}
-    title="Blog, Adrian Turbiński"
-    description="Articles by Adrian Turbiński, a frontend developer and tech lead from Wrocław: frontend architecture, Angular, TypeScript and his own tools."
+    title="Blog: Angular, TypeScript and frontend architecture"
+    description="Engineering notes from a frontend tech lead: feature flags over WebSockets, deterministic tests in TypeScript, collaborative editing. Code included."
   />
 );

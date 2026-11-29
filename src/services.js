@@ -12,11 +12,11 @@ export const services = {
       short: 'Panele klienta, systemy rezerwacji, narzędzia, które zastąpią arkusz.',
       sr: '',
       kicker: 'Na zamówienie',
-      title: 'Aplikacje webowe | Wrocław.',
-      seoTitle: 'Aplikacja webowa dla firmy na zamówienie, cena, Wrocław, Adrian Turbiński',
+      title: 'Tworzenie aplikacji | webowych.',
+      seoTitle: 'Tworzenie aplikacji webowych, aplikacja na zamówienie',
       description:
-        'Aplikacja webowa albo system dla firmy na zamówienie: panel klienta, rezerwacje, narzędzie wewnętrzne. Wrocław i zdalnie, od 18 000 zł netto, całość od jednej osoby.',
-      lead: 'Panel dla klientów, system rezerwacji albo narzędzie, które zastąpi arkusz krążący mailem. Dla firm z Wrocławia i, zdalnie, z całej Polski robię całość: interfejs, serwer, bazę danych i wdrożenie. Pierwsza wersja od 18 000 zł netto.',
+        'Aplikacja webowa na zamówienie: panel klienta, rezerwacje albo aplikacja dla firmy zamiast arkusza. Pierwsza wersja od 18 000 zł netto, wycena w 2 dni robocze.',
+      lead: 'Tworzę aplikacje webowe na zamówienie: panel dla klientów, system rezerwacji albo aplikację dla firmy, która zastąpi arkusz krążący mailem. Dla firm z Wrocławia i, zdalnie, z całej Polski robię całość, od interfejsu przez serwer i bazę danych po wdrożenie. Pierwsza wersja od 18 000 zł netto.',
       body: 'Piszę w Angularze i TypeScripcie, serwer w Node.js, dane w PostgreSQL. Aplikacje od 2019 roku, także takie, w których jeden ekran rysuje setki elementów.',
       price: 'od 18 000 zł',
       priceNote: 'netto, pierwsza wersja',
@@ -35,7 +35,7 @@ export const services = {
       who: [
         'Zamówienia albo zgłoszenia krążą w Excelu i w skrzynkach kilku osób.',
         'Klienci mają sami rezerwować terminy albo sprawdzać status zlecenia.',
-        'Firma potrzebuje panelu administracyjnego do własnych danych.',
+        'Firma potrzebuje aplikacji do prowadzenia firmy: panelu administracyjnego do własnych danych.',
         'Pomysł na produkt trzeba sprawdzić na pierwszej działającej wersji.',
       ],
       steps: [
@@ -174,10 +174,10 @@ export const services = {
       sr: '',
       kicker: 'Skrojone na miarę',
       title: 'Strony internetowe | Wrocław.',
-      seoTitle: 'Strony internetowe Wrocław, tworzenie i projektowanie stron, Adrian Turbiński',
+      seoTitle: 'Strony internetowe Wrocław, cena od 3 500 zł netto',
       description:
-        'Projektuję i tworzę strony www dla firm z Wrocławia, od strony wizytówki po stronę z blogiem. SEO, WCAG i Profil Firmy w Google są w cenie. Od 3 500 zł netto.',
-      lead: 'Strony dla firm z Wrocławia i Dolnego Śląska: do 5 podstron od 3 500 zł netto, gotowe w 2 do 4 tygodni od chwili, gdy mamy treści. W cenie projekt, kod bez szablonów, SEO, wizytówka Google i WCAG 2.1 AA.',
+        'Strony internetowe dla firm z Wrocławia: cena od 3 500 zł netto za stronę do 5 podstron, gotowa w 2 do 4 tygodni. Projekt, SEO, wizytówka Google i WCAG w cenie.',
+      lead: 'Projektuję i tworzę strony internetowe dla firm z Wrocławia i Dolnego Śląska. Cena strony internetowej do 5 podstron zaczyna się od 3 500 zł netto, a gotowa jest w 2 do 4 tygodni od chwili, gdy mamy treści. W cenie projekt, kod bez szablonów, SEO, wizytówka Google i WCAG 2.1 AA.',
       body: 'Kod piszę od zera, bez ciężkich szablonów, więc strona nie zwalnia po roku. Ta strona, którą czytasz, ma 100 punktów wydajności w Lighthouse.',
       price: 'od 3 500 zł',
       priceNote: 'netto, do 5 podstron',
@@ -200,9 +200,9 @@ export const services = {
         'Firma, którą obejmuje Europejski akt o dostępności.',
       ],
       pricing: {
-        title: 'Ile to kosztuje.',
-        label: 'Ceny i widełki rynkowe',
-        lead: 'Kwoty netto. Wycenę na piśmie dostajesz w dwa dni robocze.',
+        title: 'Cena strony internetowej.',
+        label: 'Cennik stron internetowych',
+        lead: 'Koszt strony internetowej zależy od liczby podstron i funkcji. Kwoty netto, wycenę na piśmie dostajesz w dwa dni robocze.',
         cards: [
           {
             name: 'Strona firmowa',
@@ -238,7 +238,7 @@ export const services = {
           },
         ],
         note: 'Domena i hosting kosztują zwykle kilkaset złotych rocznie. Konta zakładam na twoją firmę, więc płacisz dostawcom bezpośrednio.',
-        marketTitle: 'Widełki rynkowe',
+        marketTitle: 'Koszt strony internetowej na rynku',
         market: [
           ['Prosta strona', '2 500 do 5 000 zł netto'],
           ['Strona firmowa', '5 000 do 10 000 zł netto'],
@@ -374,7 +374,7 @@ export const services = {
           'Tak, zwłaszcza gdy strona ładuje się wolno albo źle wygląda na telefonie. Nową stronę piszę od zera, bez ciężkich szablonów, żeby nie zwalniała po roku. Konta zakładam na twoją firmę, a po oddaniu zostajesz z kodem i dostępami.',
         ],
         [
-          'Od czego zależy cena strony?',
+          'Od czego zależy koszt strony internetowej?',
           'Od liczby podstron, od tego, czy strona ma blog albo kilka języków, i od tego, czy teksty są gotowe. Do 5 podstron cena zaczyna się od 3 500 zł netto, z blogiem albo w kilku językach od 7 000 zł netto. Dokładną kwotę dostajesz na piśmie w ciągu dwóch dni roboczych od rozmowy.',
         ],
         [
@@ -462,10 +462,10 @@ export const services = {
       sr: '',
       kicker: 'Od karty produktu do kasy',
       title: 'Sklepy internetowe | Wrocław.',
-      seoTitle: 'Sklepy internetowe Wrocław, tworzenie sklepu internetowego, Adrian Turbiński',
+      seoTitle: 'Sklepy internetowe Wrocław, tworzenie sklepów, od 4 500 zł',
       description:
-        'Tworzenie sklepów internetowych dla firm z Wrocławia i z całej Polski: karta produktu, koszyk, kasa, WCAG 2.1 AA. Od 4 500 zł netto, wycena na piśmie w dwa dni robocze.',
-      lead: 'Sklep dla firm z Wrocławia i z całej Polski, od karty produktu po kasę. Od 4 500 zł netto, a cenę zmieniają liczba produktów i wariantów, płatności, dostawa i księgowość. Wycenę na piśmie masz w dwa dni robocze.',
+        'Tworzenie sklepów internetowych dla firm z Wrocławia: karta produktu, koszyk i kasa. Strona ze sklepem, cena od 4 500 zł netto, wycena w 2 dni robocze.',
+      lead: 'Tworzę sklepy internetowe dla firm z Wrocławia i z całej Polski, od karty produktu po kasę. Strona internetowa ze sklepem kosztuje od 4 500 zł netto, a cenę zmieniają liczba produktów i wariantów, płatności, dostawa i księgowość. Wycenę na piśmie masz w dwa dni robocze.',
       body: 'Sklep Olla Bag zbudowałem sam na Shopify, od A do Z. Dla krawieckiej firmy TailorCloth skonfigurowałem na Odoo stronę i platformę zamówień, z fakturami krajowymi i zagranicznymi oraz procesami magazynowymi.',
       price: 'od 4 500 zł',
       priceNote: 'netto, zakres wyceniam na piśmie',
@@ -488,7 +488,7 @@ export const services = {
         'Firma sprzedaje innym firmom i potrzebuje zamówień bez cen, pod indywidualne oferty.',
       ],
       pricing: {
-        title: 'Ile to kosztuje.',
+        title: 'Cena sklepu internetowego.',
         label: 'Ceny i widełki rynkowe',
         lead: 'Kwoty netto. Wycenę na piśmie dostajesz w dwa dni robocze.',
         cards: [

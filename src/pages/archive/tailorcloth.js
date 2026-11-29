@@ -52,7 +52,7 @@ export const Head = () => (
   <Seo
     lang="pl"
     view="case"
-    title="TailorCloth: platforma zamówień koszul na miarę na Odoo, Adrian Turbiński"
-    description="Case study: strona na Odoo, moduły produktów i siedmiokrokowa platforma zamówień koszul na miarę dla firmy krawieckiej z Krakowa. Konfiguracja całości."
+    title="Zamówienia koszul na miarę online: platforma na Odoo"
+    description="Jak firma krawiecka z Krakowa przyjmuje zamówienia na koszule szyte na miarę przez internet: siedmiokrokowy formularz, strona i faktury w jednym systemie Odoo."
   />
 );

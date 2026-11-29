@@ -10,8 +10,8 @@ import Split from '../components/split';
 import { routes, tie } from '../i18n';
 
 const copy = {
-  title: 'Darmowy | skan dostępności.',
-  lead: 'Wpisz adres strony, a po kilkunastu minutach dostaniesz mailem raport z barierami dostępności.',
+  title: 'Darmowy audyt | strony internetowej.',
+  lead: 'Darmowy audyt dostępności strony internetowej: wpisz adres, a po kilkunastu minutach dostaniesz mailem raport z barierami WCAG.',
   lead2:
     'W raporcie jest do 10 podstron w wersji na komputer i na telefon: błędy WCAG 2.1 i 2.2 z przykładami poprawek, po polsku. Uczciwie: automat znajduje tylko część barier, reszta wymaga sprawdzenia ręcznego.',
   cta: 'Zleć skan',
@@ -160,7 +160,7 @@ export const Head = () => (
     lang="pl"
     view="scan"
     path="/skaner/"
-    title="Darmowy skan dostępności strony WCAG i EAA, raport mailem, Adrian Turbiński"
-    description="Darmowy skan dostępności strony pod WCAG 2.1 i 2.2 oraz EAA: do 10 podstron, desktop i mobile, raport po polsku z przykładami poprawek."
+    title="Audyt strony internetowej: darmowy skan WCAG"
+    description="Darmowy audyt dostępności strony internetowej: skan WCAG 2.1 i 2.2 oraz EAA do 10 podstron, raport mailem po polsku, z przykładami poprawek."
   />
 );

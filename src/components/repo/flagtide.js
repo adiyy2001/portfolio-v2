@@ -14,9 +14,9 @@ const flagtide = {
   languages: ['Java', 'TypeScript'],
   video: { width: 960, height: 540 },
   pl: {
-    title: 'flagtide: feature flagi w Angularze i Quarkusie, Adrian Turbiński',
+    title: 'Feature flagi w Angularze: zmiana bez wdrożenia, demo',
     description:
-      'Samodzielnie hostowane feature flagi: Quarkus wypycha zmiany przez WebSockety, a SDK w Angularze liczy je lokalnie. Demo na żywo, kod i liczby z pomiarów.',
+      'Włączaj funkcje bez nowego wdrożenia: zmiana flagi trafia do otwartych przeglądarek przez WebSockety. Demo na żywo, kod w Angularze i Quarkusie oraz pomiary.',
     meta: 'Feature flagi w czasie rzeczywistym',
     lead: 'Samodzielnie hostowany serwis feature flag: Quarkus wypycha zmiany do każdej otwartej przeglądarki przez WebSockety, a SDK w Angularze liczy flagi lokalnie z tym samym wynikiem co serwer.',
     clip: 'Po lewej admin, po prawej sklep demo. Flaga zostaje wyłączona i włączona, rollout idzie z 20 na 60 i z powrotem na 30 procent, a na końcu monitor propagacji pokazuje p50, p95 i p99.',
