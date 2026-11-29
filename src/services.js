@@ -15,8 +15,8 @@ export const services = {
       title: 'Tworzenie aplikacji | webowych.',
       seoTitle: 'Tworzenie aplikacji webowych, aplikacja na zamówienie',
       description:
-        'Aplikacja webowa na zamówienie: panel klienta, rezerwacje albo aplikacja dla firmy zamiast arkusza. Pierwsza wersja od 18 000 zł netto, wycena w dwa dni.',
-      lead: 'Tworzę aplikacje webowe na zamówienie: panel dla klientów, system rezerwacji albo aplikację dla firmy, która zastąpi arkusz krążący mailem. Robię całość, od interfejsu przez serwer i bazę danych po wdrożenie. Pierwsza wersja od 18 000 zł netto.',
+        'Aplikacja webowa na zamówienie: panel klienta, rezerwacje albo aplikacja dla firmy zamiast arkusza. Pierwsza wersja od 18 000 zł netto, wycena w 2 dni robocze.',
+      lead: 'Tworzę aplikacje webowe na zamówienie: panel dla klientów, system rezerwacji albo aplikację dla firmy, która zastąpi arkusz krążący mailem. Dla firm z Wrocławia i, zdalnie, z całej Polski robię całość, od interfejsu przez serwer i bazę danych po wdrożenie. Pierwsza wersja od 18 000 zł netto.',
       body: 'Piszę w Angularze i TypeScripcie, serwer w Node.js, dane w PostgreSQL. Aplikacje od 2019 roku, także takie, w których jeden ekran rysuje setki elementów.',
       price: 'od 18 000 zł',
       priceNote: 'netto, pierwsza wersja',
@@ -176,7 +176,7 @@ export const services = {
       title: 'Strony internetowe | Wrocław.',
       seoTitle: 'Strony internetowe Wrocław, cena od 3 500 zł netto',
       description:
-        'Strony internetowe dla firm z Wrocławia: cena od 3 500 zł netto za stronę do 5 podstron, gotowa w 2 do 4 tygodni. Projekt, SEO i WCAG w cenie, wycena w dwa dni.',
+        'Strony internetowe dla firm z Wrocławia: cena od 3 500 zł netto za stronę do 5 podstron, gotowa w 2 do 4 tygodni. Projekt, SEO, wizytówka Google i WCAG w cenie.',
       lead: 'Projektuję i tworzę strony internetowe dla firm z Wrocławia i Dolnego Śląska. Cena strony internetowej do 5 podstron zaczyna się od 3 500 zł netto, a gotowa jest w 2 do 4 tygodni od chwili, gdy mamy treści. W cenie projekt, kod bez szablonów, SEO, wizytówka Google i WCAG 2.1 AA.',
       body: 'Kod piszę od zera, bez ciężkich szablonów, więc strona nie zwalnia po roku. Ta strona, którą czytasz, ma 100 punktów wydajności w Lighthouse.',
       price: 'od 3 500 zł',
@@ -464,7 +464,7 @@ export const services = {
       title: 'Sklepy internetowe | Wrocław.',
       seoTitle: 'Sklepy internetowe Wrocław, tworzenie sklepów, od 4 500 zł',
       description:
-        'Tworzenie sklepów internetowych dla firm z Wrocławia: karta produktu, koszyk i kasa. Strona ze sklepem, cena od 4 500 zł netto, wycena w dwa dni.',
+        'Tworzenie sklepów internetowych dla firm z Wrocławia: karta produktu, koszyk i kasa. Strona ze sklepem, cena od 4 500 zł netto, wycena w 2 dni robocze.',
       lead: 'Tworzę sklepy internetowe dla firm z Wrocławia i z całej Polski, od karty produktu po kasę. Strona internetowa ze sklepem kosztuje od 4 500 zł netto, a cenę zmieniają liczba produktów i wariantów, płatności, dostawa i księgowość. Wycenę na piśmie masz w dwa dni robocze.',
       body: 'Sklep Olla Bag zbudowałem sam na Shopify, od A do Z. Dla krawieckiej firmy TailorCloth skonfigurowałem na Odoo stronę i platformę zamówień, z fakturami krajowymi i zagranicznymi oraz procesami magazynowymi.',
       price: 'od 4 500 zł',

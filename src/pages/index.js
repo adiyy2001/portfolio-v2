@@ -69,7 +69,7 @@ export const Head = () => (
   <Seo
     lang="pl"
     view="home"
-    title="Strony internetowe dla firm i aplikacje webowe, Wrocław"
+    title="Strony internetowe dla firm, Wrocław, Adrian Turbiński"
     description="Robię strony internetowe dla firm i aplikacje webowe. Strona internetowa dla firmy od 3 500 zł netto, wycena w dwa dni robocze. Freelancer z Wrocławia."
   />
 );
