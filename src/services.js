@@ -722,7 +722,7 @@ export const services = {
       short: 'Audyt i poprawki pod WCAG 2.1 AA i Europejski akt o dostępności.',
       title: 'Dostępność | na każdą figurę.',
       scan: 'Zrób darmowy skan',
-      seoTitle: 'Audyt WCAG i dostępności strony, cena, Adrian Turbiński',
+      seoTitle: 'Audyt dostępności WCAG strony, cena, Wrocław, Adrian Turbiński',
       description:
         'Audyt WCAG 2.1 AA i dostępności cyfrowej stron internetowych i aplikacji: test z klawiaturą i czytnikiem ekranu, raport z poprawkami, Europejski akt o dostępności. Cena od 1 900 zł netto.',
       lead: 'Sprawdzam stronę albo aplikację pod WCAG 2.1 na poziomie AA i poprawiam to, co znajdę. Po teście automatem siadam do klawiatury i czytnika ekranu.',
@@ -987,7 +987,7 @@ export const automation = {
       name: 'Automatyzacja procesów',
       short: 'Faktury, maile, raporty i dane między systemami bez ręcznego przepisywania.',
       title: 'Automatyzacja | bez ręcznej roboty.',
-      seoTitle: 'Automatyzacja procesów w firmie, n8n, cena, Adrian Turbiński',
+      seoTitle: 'Automatyzacja procesów, n8n, cena, Wrocław, Adrian Turbiński',
       description:
         'Automatyzacja procesów w małej i średniej firmie: faktury z maila do księgowości, zapytania do CRM, raporty z kilku systemów. n8n na serwerze klienta albo własny kod. Od 3 500 zł netto, opieka od 300 zł miesięcznie.',
       lead: 'Faktury z maila same trafiają do księgowości. Zapytanie z formularza ląduje w CRM i dostaje odpowiedź. Raport z trzech systemów składa się sam w poniedziałek rano. Buduję to w n8n na twoim serwerze albo we własnym kodzie, kiedy n8n nie wystarcza.',
@@ -1222,7 +1222,7 @@ export const automation = {
       name: 'Integracje i KSeF',
       short: 'Sklep, ERP, księgowość i własny system połączone z KSeF i między sobą.',
       title: 'KSeF i integracje | bez przepisywania.',
-      seoTitle: 'Integracja KSeF z systemem, sklepem i ERP, Adrian Turbiński',
+      seoTitle: 'Integracja KSeF ze sklepem i ERP, cena, Wrocław, Adrian Turbiński',
       description:
         'Integracja KSeF z własnym systemem, sklepem internetowym, ERP albo Odoo oraz integracje między systemami firmy. Wysyłka i odbiór faktur, tryb offline24, kody QR. Od 6 000 zł netto, opieka od 300 zł miesięcznie.',
       lead: 'Faktura wystawiona w twoim systemie sama trafia do KSeF i wraca z numerem i kodem QR. Zamówienie ze sklepu ląduje w magazynie i w księgowości bez przepisywania. Łączę systemy, które już masz, zamiast zmuszać cię do zmiany programu.',
@@ -1470,7 +1470,7 @@ export const automation = {
       name: 'Asystent AI na stronę',
       short: 'Odpowiada z twojej bazy wiedzy, zapisuje na termin i przekazuje rozmowę człowiekowi.',
       title: 'Asystent AI | na stronę firmy.',
-      seoTitle: 'Asystent AI i chatbot na stronę firmy, cena, Adrian Turbiński',
+      seoTitle: 'Asystent AI i chatbot na stronę, cena, Wrocław, Adrian Turbiński',
       description:
         'Asystent AI na stronę firmy: odpowiada z bazy wiedzy, zapisuje na termin, zbiera zapytania i przekazuje rozmowę człowiekowi. Przedstawia się jako AI zgodnie z AI Act, dane w Unii, WCAG 2.1 AA. Od 5 000 zł netto plus od 300 zł miesięcznie.',
       lead: 'Klient pyta o cenę o 22:40 i dostaje odpowiedź z twojego cennika. Zapisuje się na termin bez telefonu. Gdy pytanie wykracza poza bazę wiedzy, asystent mówi to wprost i przekazuje rozmowę tobie. Od pierwszego zdania wiadomo, że to AI.',
@@ -1731,7 +1731,7 @@ Object.assign(services, automation);
 export const servicesIndex = {
   pl: {
     title: 'Usługi | i cennik.',
-    seoTitle: 'Cennik usług: strony, aplikacje, KSeF, WCAG, Adrian Turbiński',
+    seoTitle: 'Cennik: strony, aplikacje, KSeF, WCAG, Wrocław, Adrian Turbiński',
     description:
       'Usługi programisty freelancera z Wrocławia: aplikacje webowe, strony internetowe, sklepy internetowe, automatyzacja procesów, integracje i KSeF, asystent AI, audyt dostępności WCAG i utrzymanie. Ceny od, netto, faktura B2B.',
     lead: 'Osiem rzeczy, które robię dla firm. Ceny to punkt startowy dla typowego zakresu, dokładną wycenę dostajesz na piśmie po rozmowie.',
