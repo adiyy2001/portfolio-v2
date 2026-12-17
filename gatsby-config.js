@@ -97,7 +97,7 @@ module.exports = {
     {
       resolve: 'gatsby-plugin-robots-txt',
       options: {
-        policy: [{ userAgent: '*', allow: '/', disallow: ['/wzornik/*.pdf$', '/wzornik/*.zip$'] }],
+        policy: [{ userAgent: '*', allow: '/' }],
       },
     },
     {
