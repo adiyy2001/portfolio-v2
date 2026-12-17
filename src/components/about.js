@@ -64,8 +64,8 @@ const copy = {
         meta: 'firma stolarska',
       },
       {
-        to: '/archive/psi-pawer/',
-        name: 'Psi Pawer',
+        to: '/archive/behawiorystka-psow/',
+        name: 'Behawiorystka psów',
         place: 'Wrocław',
         short: 'Przeróbka strony na Wixie: nowy krój, czytelna oferta i pomiary przed i po.',
         meta: 'behawiorystka psów',
@@ -124,8 +124,8 @@ const copy = {
         polish: true,
       },
       {
-        to: '/archive/psi-pawer/',
-        name: 'Psi Pawer',
+        to: '/archive/behawiorystka-psow/',
+        name: 'Dog behaviourist',
         place: 'Wrocław',
         short:
           'A rework of a website on Wix: a new typeface, a clear offer and measurements before and after. The page is in Polish.',

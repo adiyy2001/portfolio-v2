@@ -6,50 +6,47 @@ import Split from './split';
 import { routes, tie } from '../i18n';
 import { duration, ease, instant, spring } from '../motion';
 
-const media = name => withPrefix(`/media/psipawer/${name}`);
-
-const live = 'https://psipawer.wixsite.com/psi-pawer';
+const media = name => withPrefix(`/media/behawiorystka/${name}`);
 
 const rows = [
   {
     name: 'Blokowanie strony (TBT)',
-    before: 1380,
-    after: 170,
-    shown: ['1380 ms', '170 ms'],
-    verdict: 'zwężone o 88%',
+    before: 1022,
+    after: 134,
+    shown: ['1022 ms', '134 ms'],
+    verdict: 'krócej o 87%',
     kind: 'seam',
   },
   {
     name: 'Waga strony głównej',
-    before: 3.34,
-    after: 2.14,
-    shown: ['3,34 MB', '2,14 MB'],
-    verdict: 'lżej o 36%',
+    before: 3.62,
+    after: 2.57,
+    shown: ['3,62 MB', '2,57 MB'],
+    verdict: 'lżej o 29%',
     kind: 'seam',
   },
   {
     name: 'Wynik PageSpeed Insights',
-    before: 79,
-    after: 83,
-    shown: ['62 do 79', '83'],
-    verdict: 'wyżej',
+    before: 66,
+    after: 94,
+    shown: ['66', '94'],
+    verdict: 'wyżej o 28 punktów',
     kind: 'seam',
-    note: 'PSI z serwerów Google, trzy wywołania na adres',
   },
   {
     name: 'Największy element (LCP)',
-    before: 2.48,
-    after: 5.63,
-    shown: ['2,48 s', '5,63 s'],
-    verdict: 'gorzej, przyczyny jeszcze nie znam',
+    before: 2.35,
+    after: 2.33,
+    shown: ['2,35 s', '2,33 s'],
+    verdict: 'bez zmian',
     kind: 'baste',
-    note: 'To zdjęcie w nagłówku, 24 KB, więc nie waga obrazu. Zmierzę jeszcze raz na domenie',
+    note: 'Na podstronach konsultacji i szkółki nowa wersja pokazuje go o 0,35 s później',
   },
   {
     name: 'Liczba żądań',
-    before: 270,
-    after: 282,
-    shown: ['270', '282'],
+    before: 258,
+    after: 250,
+    shown: ['258', '250'],
     verdict: 'prawie bez zmian',
     kind: 'baste',
   },
@@ -58,15 +55,15 @@ const rows = [
 const labels = [
   {
     side: 'Stara metka',
-    title: 'Psi Pawer | szkolenie psów | konsultacje behawioralne | Wrocław, Poland',
-    desc: 'Psi Pawer - Twoja droga do zrozumienia i wsparcia Twojego psa (szkolenie psów, psie przedszkole, treningi indywidualne i grupowe). Certyfikowana trenerka i behawiorystka…',
+    title: '[nazwa] | szkolenie psów | konsultacje behawioralne | Wrocław, Poland',
+    desc: '[nazwa] - Twoja droga do zrozumienia i wsparcia Twojego psa (szkolenie psów, psie przedszkole, treningi indywidualne i grupowe). Certyfikowana trenerka i behawiorystka…',
     count: '71 znaków tytułu, 375 znaków opisu',
     data: 'Dane strukturalne: LocalBusiness tylko na stronie głównej',
   },
   {
     side: 'Nowa metka',
-    title: 'Szkolenie psów i behawiorystka, Wrocław | Psi Pawer',
-    desc: 'Joanna Kostrzanowska, behawiorystka psów. Pracuję we Wrocławiu i okolicach z psami agresywnymi, lękliwymi i nadmiernie pobudliwymi oraz prowadzę zajęcia.',
+    title: 'Szkolenie psów i behawiorystka, Wrocław | [nazwa]',
+    desc: '[imię i nazwisko], behawiorystka psów. Pracuję we Wrocławiu i okolicach z psami agresywnymi, lękliwymi i nadmiernie pobudliwymi oraz prowadzę zajęcia.',
     count: '51 znaków tytułu, 153 znaki opisu',
     data: 'Dane strukturalne: osoba i 12 usług z cenami',
   },
@@ -78,9 +75,9 @@ const pairs = [
     before: 'tel-home-przed.webp',
     after: 'tel-home-po.webp',
     altBefore:
-      'Stara strona główna na telefonie: logo, ikony mediów, hasło Psi Pawer zamieniam problemy w wyzwania i przycisk Zadzwoń',
+      'Stara strona główna na telefonie: zamazane logo, ikony mediów, hasło firmy i przycisk Zadzwoń',
     altAfter:
-      'Nowa strona główna na telefonie: nagłówek Pracuję z wariatami, dla których często jestem ostatnią szansą, przycisk Umów konsultację i numer telefonu',
+      'Nowa strona główna na telefonie: duży nagłówek o pracy z trudnymi psami, przycisk Umów konsultację i zamazany numer telefonu',
   },
   {
     name: 'Konsultacja, telefon',
@@ -88,7 +85,7 @@ const pairs = [
     after: 'tel-konsultacja-po.webp',
     altBefore: 'Stara strona konsultacji na telefonie: długi wyjustowany tekst, ceny na samym dole',
     altAfter:
-      'Nowa strona konsultacji na telefonie: dwie ramki z cenami 280 zł i 230 zł, przycisk Zapisz się i numer telefonu',
+      'Nowa strona konsultacji na telefonie: dwie ramki z cenami 280 zł i 230 zł, przycisk Zapisz się i zamazany numer telefonu',
   },
 ];
 
@@ -172,7 +169,7 @@ function Seam() {
           src={media('home-po.webp')}
           width="1200"
           height="1250"
-          alt="Nowa strona główna Psi Pawer na komputerze: czarne kontury, różowe wstawki i nagłówek Pracuję z wariatami, dla których często jestem ostatnią szansą"
+          alt="Nowa strona główna na komputerze: czarne kontury, różowe wstawki i duży nagłówek o pracy z trudnymi psami"
           fetchpriority="high"
           decoding="async"
         />
@@ -181,7 +178,7 @@ function Seam() {
           src={media('home-przed.webp')}
           width="1200"
           height="1250"
-          alt="Stara strona główna Psi Pawer na komputerze: różowy pas z hasłem zamieniam problemy w wyzwania, trzy białe karty i drobny tekst"
+          alt="Stara strona główna na komputerze: różowy pas z hasłem firmy, trzy białe karty i drobny tekst"
           decoding="async"
           style={{ clipPath: clip }}
         />
@@ -277,20 +274,17 @@ export default function Alteration() {
             <span>Wszystkie projekty</span>
           </Link>
           <h1 className="title title--case alt-hero__title" id="alt-h" tabIndex={-1}>
-            <Split text="Psi Pawer." />
+            <Split text="Trenerka psów." />
           </h1>
         </div>
         <div className="alt-hero__text">
           <p className="proj__tag">Przeróbka strony</p>
-          <p className="proj__meta">{tie('Behawiorystka psów z Wrocławia')}</p>
+          <p className="proj__meta">{tie('Behawiorystka z Wrocławia, strona na Wixie')}</p>
           <p className="lead alt-hero__lead">
             {tie(
               'Starej strony nie wyrzuciłem. Wziąłem ją do przeróbki: nowy krój, czytelna oferta i lżejszy kod, dalej na Wixie.',
             )}
           </p>
-          <a className="link" href={live} target="_blank" rel="noopener noreferrer">
-            {tie('Nowa strona, adres roboczy')}
-          </a>
         </div>
         <Seam />
       </section>
@@ -302,7 +296,7 @@ export default function Alteration() {
           </h2>
           <p className="sec-head__side">
             {tie(
-              'Strona główna, telefon. Lighthouse 13.6, mediana z trzech przebiegów, ten sam dzień i ta sama metoda przed i po: 4 listopada 2026.',
+              'Strona główna, telefon. PageSpeed Insights, mediana z trzech przebiegów, stara i nowa wersja tego samego dnia: 17 grudnia 2026.',
             )}
           </p>
         </div>
@@ -319,11 +313,11 @@ export default function Alteration() {
             <span className="alt-key alt-key--seam" aria-hidden="true" />
             {tie('Szew ciągły: zmierzone i lepiej.')}
             <span className="alt-key alt-key--baste" aria-hidden="true" />
-            {tie('Fastryga: gorzej albo jeszcze do zmierzenia.')}
+            {tie('Fastryga: bez poprawy albo gorzej.')}
           </p>
           <p className="alt-ticket__pin">
             {tie(
-              'Domena psipawer.pl wciąż pokazuje starą stronę. Wyniki po przepięciu domeny dopiszę tutaj, także te gorsze.',
+              'Nowa wersja była mierzona na adresie roboczym, bo domena firmy nadal pokazuje starą stronę.',
             )}
           </p>
         </Reveal>
@@ -336,7 +330,7 @@ export default function Alteration() {
           </h2>
           <p className="sec-head__side">
             {tie(
-              'Tytuł i opis, które widać w Google. Stara metka mówiła wszystko naraz, nowa mówi kto, co i gdzie. Lighthouse SEO: 100 przed i 100 po.',
+              'Tytuł i opis, które widać w Google. Stara metka mówiła wszystko naraz, nowa mówi kto, co i gdzie. Nazwę firmy zastąpiłem znacznikiem, liczba znaków dotyczy oryginału. Lighthouse SEO: 100 przed i 100 po.',
             )}
           </p>
         </div>

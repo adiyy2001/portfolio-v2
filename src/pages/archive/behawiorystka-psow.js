@@ -3,7 +3,7 @@ import Alteration from '../../components/alteration';
 import Close from '../../components/close';
 import Seo from '../../components/seo';
 
-export default function PsiPawer() {
+export default function DogBehaviourist() {
   return (
     <>
       <Alteration />
@@ -15,9 +15,9 @@ export default function PsiPawer() {
 export const Head = () => (
   <Seo
     lang="pl"
-    path="/archive/psi-pawer/"
-    title="Psi Pawer: przeróbka strony behawiorystki psów, Adrian Turbiński"
+    path="/archive/behawiorystka-psow/"
+    title="Przeróbka strony behawiorystki psów na Wixie, Adrian Turbiński"
     description="Przed i po: nowy krój strony na Wixie, krótsze metki w Google i pomiary Lighthouse, także te, które wyszły gorzej."
-    client={{ name: 'Psi Pawer', site: 'https://psipawer.wixsite.com/psi-pawer' }}
+    client={{ name: 'Behawiorystka psów z Wrocławia' }}
   />
 );
