@@ -10,7 +10,7 @@ const gridtwin = {
   languages: ['Java', 'TypeScript'],
   video: { width: 900, height: 563 },
   pl: {
-    title: 'gridtwin: cyfrowy bliźniak sieci w Angularze i Javie, Adrian Turbiński',
+    title: 'gridtwin: cyfrowy bliźniak sieci w Angularze, Adrian Turbiński',
     description:
       'Cyfrowy bliźniak małej sieci przesyłowej: schemat jednokreskowy, stacja 3D, rozpływ mocy AC, N-1 i kaskada. Demo na żywo, kod i liczby z pomiarów.',
     meta: 'Cyfrowy bliźniak sieci przesyłowej',

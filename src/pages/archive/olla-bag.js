@@ -16,7 +16,7 @@ export const Head = () => (
   <Seo
     lang="pl"
     path="/archive/olla-bag/"
-    title="Olla Bag: sklep na Shopify dla torebki, która zamienia się w wózek, Adrian Turbiński"
+    title="Olla Bag: sklep na Shopify dla torebki-wózka, Adrian Turbiński"
     description="Sklep na Shopify zbudowany od A do Z: ścieżka zakupu krok po kroku ze zrzutami, struktura karty produktu i wybór koloru."
     client={{ name: 'Olla Bag', site: 'https://www.ollabag.com/' }}
   />

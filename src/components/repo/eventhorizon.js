@@ -10,7 +10,7 @@ const eventhorizon = {
   languages: ['TypeScript', 'WGSL'],
   video: { width: 760, height: 600 },
   pl: {
-    title: 'eventhorizon: czarna dziura w WebGPU i Angularze, Adrian Turbiński',
+    title: 'eventhorizon: czarna dziura, WebGPU i Angular, Adrian Turbiński',
     description:
       'Ray tracer czarnej dziury Schwarzschilda w czasie rzeczywistym w WebGPU: zakrzywione światło, pierścień fotonowy i dysk akrecyjny. Demo na żywo, kod i liczby z pomiarów.',
     meta: 'Czarna dziura w czasie rzeczywistym',

@@ -11,7 +11,7 @@ const signalTimeline = {
   languages: ['TypeScript'],
   video: { width: 960, height: 540 },
   pl: {
-    title: 'signal-timeline: cofanie i gałęzie historii dla NgRx SignalStore, Adrian Turbiński',
+    title: 'signal-timeline: cofanie w NgRx SignalStore, Adrian Turbiński',
     description:
       'Biblioteka dla Angulara: cofanie, transakcje, drzewo gałęzi historii i podróż w czasie dla NgRx SignalStore. Demo na żywo, kod, npm i liczby z pomiarów.',
     meta: 'Cofanie i historia dla SignalStore',

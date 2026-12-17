@@ -10,7 +10,7 @@ const fieldline = {
   languages: ['TypeScript', 'WGSL'],
   video: { width: 1000, height: 624 },
   pl: {
-    title: 'fieldline: pole wokół linii wysokiego napięcia w WebGPU, Adrian Turbiński',
+    title: 'fieldline: linie wysokiego napięcia w WebGPU, Adrian Turbiński',
     description:
       'Pole elektryczne i magnetyczne wokół linii wysokiego napięcia liczone na GPU w WebGPU: kontury ekspozycji i optymalizator faz. Demo na żywo, kod i liczby z pomiarów.',
     meta: 'Pole wokół linii wysokiego napięcia',
