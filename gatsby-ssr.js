@@ -2,6 +2,7 @@ import React from 'react';
 import { withPrefix } from 'gatsby';
 import { siteMetadata } from './gatsby-config';
 import { clarityLoader, consentKey } from './src/consent';
+import { errorLoader, errorSetup } from './src/errors';
 
 export { wrapRootElement, wrapPageElement } from './src/wrap';
 
@@ -101,5 +102,13 @@ export const onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
     />,
     <style key="font-faces" dangerouslySetInnerHTML={{ __html: faces() }} />,
     <script key="consent-known" dangerouslySetInnerHTML={{ __html: consentKnown }} />,
+    <script key="error-setup" dangerouslySetInnerHTML={{ __html: errorSetup }} />,
+    <script
+      key="error-loader"
+      src={errorLoader}
+      async
+      fetchPriority="low"
+      crossOrigin="anonymous"
+    />,
   ]);
 };

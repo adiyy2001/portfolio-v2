@@ -24,6 +24,17 @@ export default function Privacy() {
           polityki prywatności. Wejścia i kliknięcia w przyciski kontaktu liczę GoatCounterem,
           licznikiem bez ciasteczek, który nie zapisuje danych osobowych.
         </p>
+        <h2>Raporty błędów</h2>
+        <p>
+          Gdy na stronie wystąpi błąd skryptu, Twoja przeglądarka wysyła raport do Sentry, usługi
+          Functional Software, Inc. (USA), która przechowuje zdarzenia w Unii Europejskiej, we
+          Frankfurcie. Raport zawiera treść błędu, miejsce w kodzie, adres strony bez parametrów
+          oraz rodzaj przeglądarki i systemu. Sentry nie zapisuje adresu IP i nie dostaje ciasteczek
+          ani identyfikatora użytkownika, a adresy e-mail usuwam z raportu jeszcze w przeglądarce. Z
+          połączenia Sentry ustala tylko przybliżony kraj i miasto. Robię to, żeby szybko naprawiać
+          usterki, w moim prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). Raporty znikają
+          po 30 dniach.
+        </p>
         <h2>Formularz wyceny</h2>
         <p>
           Formularz przesyła to, co w nim wpiszesz (usługę, budżet, opis projektu i e-mail lub
@@ -218,7 +229,7 @@ export default function Privacy() {
           Możesz poprosić o jej usunięcie albo o wgląd w to, co o Tobie mam, pisząc na
           contact@adrianturbinski.pl. Możesz też złożyć skargę do Prezesa UODO.
         </p>
-        <p>Ostatnia aktualizacja: 13 listopada 2026.</p>
+        <p>Ostatnia aktualizacja: 18 grudnia 2026.</p>
       </section>
     </>
   );

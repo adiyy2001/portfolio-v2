@@ -23,6 +23,17 @@ export default function Privacy() {
           privacy statement. I count visits and clicks on the contact buttons with GoatCounter, a
           cookieless counter that stores no personal data.
         </p>
+        <h2>Error reports</h2>
+        <p>
+          When a script error happens on this website, your browser sends a report to Sentry, a
+          service of Functional Software, Inc. (USA) that stores events in the European Union, in
+          Frankfurt. The report holds the error text, the place in the code, the page address without
+          parameters and the browser and system type. Sentry does not store your IP address and gets
+          no cookies or user identifier, and I remove e-mail addresses from the report in the browser
+          before it is sent. From the connection Sentry only works out an approximate country and
+          city. I do this to fix faults quickly, based on my legitimate interest (Article 6(1)(f)
+          GDPR). Reports are deleted after 30 days.
+        </p>
         <h2>Quote form</h2>
         <p>
           The form sends what you type (service, budget, project description and email or phone)
@@ -169,7 +180,7 @@ export default function Privacy() {
           contact@adrianturbinski.pl. You can also complain to the Polish data protection authority
           (UODO).
         </p>
-        <p>Last updated: 13 November 2026.</p>
+        <p>Last updated: 18 December 2026.</p>
       </section>
     </>
   );
