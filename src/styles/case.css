@@ -21,6 +21,10 @@
   transform-style: preserve-3d;
 }
 
+.case__shot {
+  display: block;
+}
+
 .case__in picture {
   display: block;
 }

@@ -94,26 +94,28 @@ export default function Case({ lang }) {
       <article className="case__body">
         <Reveal as="figure" className="case__swatch" onPointerMove={tilt} onPointerLeave={release}>
           <m.div className="case__in" style={{ rotateX, rotateY }}>
-            <picture>
-              {images.sources.map(source => (
-                <source
-                  key={source.type}
-                  type={source.type}
-                  srcSet={source.srcSet}
-                  sizes={source.sizes}
+            <Link className="case__shot" to={routes.case[lang]} data-cta="case-shot">
+              <picture>
+                {images.sources.map(source => (
+                  <source
+                    key={source.type}
+                    type={source.type}
+                    srcSet={source.srcSet}
+                    sizes={source.sizes}
+                  />
+                ))}
+                <img
+                  src={images.fallback.src}
+                  srcSet={images.fallback.srcSet}
+                  sizes={images.fallback.sizes}
+                  width={width}
+                  height={height}
+                  loading="lazy"
+                  decoding="async"
+                  alt={t.alt}
                 />
-              ))}
-              <img
-                src={images.fallback.src}
-                srcSet={images.fallback.srcSet}
-                sizes={images.fallback.sizes}
-                width={width}
-                height={height}
-                loading="lazy"
-                decoding="async"
-                alt={t.alt}
-              />
-            </picture>
+              </picture>
+            </Link>
           </m.div>
           <figcaption>{tie(t.caption)}</figcaption>
         </Reveal>
