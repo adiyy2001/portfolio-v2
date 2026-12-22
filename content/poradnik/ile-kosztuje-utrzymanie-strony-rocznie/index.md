@@ -2,7 +2,7 @@
 title: 'Ile kosztuje utrzymanie strony internetowej rocznie: domena, hosting, SSL i opieka'
 seoTitle: 'Ile kosztuje utrzymanie strony internetowej rocznie?'
 description: 'Ile kosztuje utrzymanie strony internetowej rocznie: domena, hosting, SSL i opieka. Co jest obowiązkowe, a co opcjonalne, i kiedy wybrać abonament.'
-answer: 'Domena i hosting to zwykle kilkaset złotych rocznie, SSL często jest w cenie hostingu. Opieka nad stroną zaczyna się u mnie od 300 zł netto miesięcznie, z dwiema godzinami prac. Gdy strona rzadko się zmienia, możesz płacić tylko za domenę i hosting, a prace zlecać po 140 zł netto za godzinę.'
+answer: 'Domena i hosting to zwykle kilkaset złotych rocznie, SSL często jest w cenie hostingu. Opieka nad stroną zaczyna się u mnie od 300 zł netto miesięcznie, z dwiema godzinami prac. Gdy strona rzadko się zmienia, możesz płacić tylko za domenę i hosting, a prace zlecać po 160 zł netto za godzinę.'
 date: '2026-11-12T16:22:10+01:00'
 slug: 'ile-kosztuje-utrzymanie-strony-rocznie'
 service: 'care'
@@ -45,7 +45,7 @@ Certyfikat SSL szyfruje połączenie między odwiedzającym a stroną i daje adr
 
 Strona sama się nie psuje, ale otoczenie się zmienia. Przeglądarki dostają nowe wersje, biblioteki, na których zbudowano stronę, wymagają aktualizacji, a serwer czasem trzeba przenieść albo naprawić. Przy opiece ktoś to robi, zanim zauważy to klient.
 
-W pakiecie utrzymania od 300 zł netto miesięcznie mam: aktualizacje zależności, monitoring błędów, kopie zapasowe, drobne zmiany i czas reakcji zapisany w umowie. W cenie są 2 godziny prac, kolejne kosztują 140 zł netto. Przy aplikacjach napisanych w Angularze dochodzą migracje do nowszych wersji, które robię krok po kroku, z testami po każdym kroku. Szczegóły są na stronie [utrzymanie i rozwój](/uslugi/utrzymanie/).
+W pakiecie utrzymania od 300 zł netto miesięcznie mam: aktualizacje zależności, monitoring błędów, kopie zapasowe, drobne zmiany i czas reakcji zapisany w umowie. W cenie są 2 godziny prac, kolejne kosztują 160 zł netto. Przy aplikacjach napisanych w Angularze dochodzą migracje do nowszych wersji, które robię krok po kroku, z testami po każdym kroku. Szczegóły są na stronie [utrzymanie i rozwój](/uslugi/utrzymanie/).
 
 Opieka najbardziej opłaca się, gdy strona przyjmuje zamówienia, rezerwacje albo zgłoszenia, bo godzina przestoju kosztuje wtedy realne pieniądze. Przy statycznej wizytówce, która zmienia się dwa razy w roku, pakiet miesięczny często jest za duży.
 
@@ -59,7 +59,7 @@ Abonament wybierz, gdy:
 - nie chcesz sam pilnować terminów odnowień i aktualizacji,
 - potrzebujesz kogoś, kto odpowie w ustalonym czasie, a nie wtedy, gdy znajdzie wolną chwilę.
 
-Prace na godziny wybierz, gdy strona jest prosta i zmienia się rzadko. Płacisz wtedy tylko za domenę i hosting, a gdy coś trzeba zmienić, zamawiasz konkretną pracę po 140 zł netto za godzinę. Ryzyko jest takie, że przez miesiące nikt nie sprawdza kopii ani aktualizacji, a o problemie dowiadujesz się od klienta.
+Prace na godziny wybierz, gdy strona jest prosta i zmienia się rzadko. Płacisz wtedy tylko za domenę i hosting, a gdy coś trzeba zmienić, zamawiasz konkretną pracę po 160 zł netto za godzinę. Ryzyko jest takie, że przez miesiące nikt nie sprawdza kopii ani aktualizacji, a o problemie dowiadujesz się od klienta.
 
 ## Jak policzyć budżet na rok
 

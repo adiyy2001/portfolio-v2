@@ -65,6 +65,6 @@ Stan na 22.12.2026. Pomiary z własnych zrzutów i kodu. Wpływ: 3 duży, 1 mał
 | 59 | Link z poradnika o aplikacjach | ogólny tekst | „aplikacja webowa na zamówienie” | Search Console, 90 dni | wiem, dokąd prowadzi | 1 | zrobione |
 | 60 | Komunikat po awarii wysyłki | przy wypełnionej pułapce mówił „dziękuję” | zawsze mówi o błędzie i podaje telefon i e-mail | niezależna recenzja | moja wiadomość nie ginie | 3 | zrobione |
 | 61 | Liczenie sekcji po kliknięciu w przycisk | od nowa przy każdym skoku | raz na odsłonę | niezależna recenzja | brak | 2 | zrobione |
-| 62 | Stawka w poradniku | 140 zł, w usługach 160 zł | jedna stawka | raport 12 | ceny się zgadzają | 2 | decyzja właściciela |
+| 62 | Stawka w poradniku | 140 zł, w usługach 160 zł | jedna stawka | raport 12 | ceny się zgadzają | 2 | zrobione, 160 zł, decyzja właściciela 22.12.2026 |
 | 63 | E-mail bez skryptów | ukryty przez ochronę Cloudflare | jawny adres | raport 12 | widzę adres | 2 | decyzja właściciela |
 | 64 | Literówka w opinii stolarza („techczninej”) | jak w oryginale Google | poprawia tylko autor, cytatu nie zmieniam | symulacja 15 | autentyczne | 1 | decyzja właściciela |
