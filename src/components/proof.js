@@ -38,6 +38,8 @@ const formatDate = (iso, lang) => {
 
 export const ratingLine = lang => copy[lang].summary;
 
+export const ratingDate = lang => `(${copy[lang].asOf} ${formatDate(profile.checkedOn, lang)})`;
+
 function Summary({ lang }) {
   const t = copy[lang];
   return (

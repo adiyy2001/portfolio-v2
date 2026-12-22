@@ -6,7 +6,7 @@ import Fit from './fit';
 import GuideShelf from './guides';
 import Hero from './hero';
 import Magnet from './magnet';
-import Proof, { ratingLine } from './proof';
+import Proof, { ratingDate, ratingLine } from './proof';
 import Quote, { shortQuoteId } from './quote';
 import { PriceRack } from './service';
 import Steps from './steps';
@@ -112,7 +112,8 @@ export default function Front({ lang }) {
         <p className="hero__facts">
           <a className="link" href={`#${proofId[lang]}`} data-cta="hero-proof">
             {tie(ratingLine(lang))}
-          </a>
+          </a>{' '}
+          {tie(ratingDate(lang))}
         </p>
         <p className="hero__facts">
           {tie(t.scan[0])}{' '}

@@ -9,11 +9,10 @@ import Reveal from './reveal';
 import Scene from './scene';
 import Split from './split';
 import Steps from './steps';
-import { Tag } from './tags';
 import { briefPath, routes, scanPath, tie } from '../i18n';
 import { phone, serviceKeys, services, servicesIndex } from '../services';
 import Proof from './proof';
-import Quote, { quoteId, shortQuoteId } from './quote';
+import Quote, { shortQuoteId } from './quote';
 
 const copy = {
   pl: {
@@ -211,14 +210,14 @@ function Local({ data }) {
   );
 }
 
-function Contact({ lang, scan, hero = false, target = quoteId[lang] }) {
+function Contact({ lang, scan, target }) {
   const t = copy[lang];
   return (
-    <div className={hero ? 'cta cta--hero' : 'cta'}>
+    <div className="cta cta--hero">
       <Magnet className="btn" href={`#${target}`} data-cta="service-quote">
         {tie(t.write)}
       </Magnet>
-      <a className={hero ? 'btn btn--line' : 'link'} href={phone.href}>
+      <a className="btn btn--line" href={phone.href}>
         {t.call}
       </a>
       {scan && (
@@ -334,27 +333,29 @@ export function ServicesIndex({ lang }) {
         id="svc-h"
         title={t.title}
         size="work"
+        className="hero--front hero--slip hero--service"
+        titleClass="title--front"
         aside={
-          <div className="tags svc-price" role="group" aria-label={t.rateLabel}>
-            <div className="tags__stack">
-              <Tag n={0} tilt={-2}>
-                <div>
-                  <p className="tags__name">{tie(t.rate)}</p>
-                  <p className="tags__role">{tie(t.rateNote)}</p>
-                  <p className="tags__meta">{tie(t.rateMeta)}</p>
-                </div>
-              </Tag>
-            </div>
+          <div className="hero__aside">
+            <Quote lang={lang} short />
           </div>
         }>
+        <dl className="gauge">
+          <div className="gauge__row">
+            <dt>{t.rateLabel}</dt>
+            <dd>
+              <strong>{tie(t.rate)}</strong> {tie(`${t.rateNote}, ${t.rateMeta}`)}
+            </dd>
+          </div>
+        </dl>
+        <Contact lang={lang} target={shortQuoteId[lang]} />
         <p className="lead">{tie(t.lead)}</p>
-        <Contact lang={lang} />
       </Hero>
       <Rack lang={lang} headingId="svc-list-h" title={`${t.label}.`} paper>
         <SitesNote lang={lang} className="rack-svc__brief" />
       </Rack>
       {lang === 'pl' && <GuideShelf />}
-      <Close lang={lang} edition="cli" />
+      <Close lang={lang} edition="cli" dockTarget={shortQuoteId[lang]} />
     </>
   );
 }
@@ -389,7 +390,7 @@ export default function Service({ id, lang }) {
             <dd>{tie(s.time)}</dd>
           </div>
         </dl>
-        <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} hero />
+        <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} />
         <p className="lead">{tie(s.lead)}</p>
       </Hero>
       <Proof lang={lang} />

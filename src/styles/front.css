@@ -1,5 +1,22 @@
-:root {
-  --stitch-in: 4px;
+.ruler {
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--chalk-blue) 0 1px,
+        transparent 1px calc((100% - 1px) / (var(--cols) * 2))
+      )
+      0 0 / 100% 16px no-repeat,
+    repeating-linear-gradient(
+        90deg,
+        var(--chalk-blue) 0 1px,
+        transparent 1px calc((100% - 1px) / (var(--cols) * 10))
+      )
+      0 0 / 100% 8px no-repeat,
+    linear-gradient(var(--chalk-blue), var(--chalk-blue)) 0 0 / 100% 1px no-repeat;
+}
+
+.rack-svc__link::after {
+  inset: 6px;
 }
 
 .hero--front .nw,

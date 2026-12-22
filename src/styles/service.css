@@ -2,16 +2,6 @@
   justify-content: flex-end;
 }
 
-.svc-price .tags__stack {
-  width: min(100%, 300px);
-}
-
-.svc-price .tags__name {
-  font-size: clamp(1.6rem, 2.6vw, 2.25rem);
-  letter-spacing: -0.02em;
-  color: var(--thread);
-}
-
 .close__tel {
   display: inline-block;
   margin-top: 14px;
@@ -226,10 +216,6 @@
 }
 
 @media (max-width: 899px) {
-  .svc-price {
-    justify-content: flex-start;
-    margin-top: 36px;
-  }
 
   .rack-svc__item,
   .rack-svc__item:nth-child(2n) {
@@ -523,20 +509,6 @@ html[lang='en'] .hero--cli .title--sell {
     font-size: 0.95rem;
     text-align: center;
     white-space: nowrap;
-  }
-
-  .hero--cli .cta--hero .cta__scan {
-    flex: 1 1 100%;
-    justify-items: stretch;
-  }
-
-  .hero--cli .cta--hero .cta__scan .btn {
-    text-align: center;
-  }
-
-  .hero--cli .cta__note {
-    justify-self: end;
-    margin-bottom: 0;
   }
 }
 
