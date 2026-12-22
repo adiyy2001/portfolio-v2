@@ -4,13 +4,15 @@ Start: 22.12.2026. Gałąź `redesign/tailor-conversion`, kopia robocza `pf-rede
 
 | Fala | Stan | Data na żywo | Cofnięcie |
 |---|---|---|---|
-| 0 Pomiar i punkt odniesienia | w toku: poprawki w kodzie, testy zielone, przed wydaniem | | |
-| 1 Techniczne SEO i szybkość | czeka na raport 12 | | |
-| 2 Pierwszy ekran, formularz, kontakt | w toku, baza to gotowy krótki formularz z 17.11 | | |
-| 3 Reszta strony głównej i menu | plan | | |
-| 4 Strony usług i realizacje | plan | | |
-| 5 Poradnik, blog, skaner, kontakt, o mnie, EN | plan | | |
-| 6 Detale | plan, `DETALE.md` | | |
+| 0 Pomiar i punkt odniesienia | serwer formularza na żywo, reszta w wydaniu strony | 22.12.2026, 17:11 (serwer formularza) | kopia poprzedniej wersji: `baseline/worker-quote-przed.txt` w folderze danych |
+| 1 Techniczne SEO | w wydaniu | | wycofanie jednego scalenia na `main` i ponowne wdrożenie |
+| 2 Pierwszy ekran, formularz, kontakt | w wydaniu | | jak wyżej |
+| 3 Strona główna i menu | w wydaniu | | jak wyżej |
+| 4 Strony usług i realizacje | w wydaniu | | jak wyżej |
+| 5 Poradnik, blog, skaner, EN | w wydaniu: tytuły, nazwy, linki; bez zmian układu | | jak wyżej |
+| 6 Detale | `DETALE.md`, 64 pozycje | | jak wyżej |
+
+Fale 1 do 6 idą jednym wydaniem, bo dotyczą tych samych plików (pierwszy ekran jest wspólny dla głównej, usług i kontaktu). Jedno wydanie to jedno cofnięcie.
 
 ## Punkt odniesienia, 23.09 do 21.12.2026
 GA4 i Clarity widzą tylko osoby ze zgodą. To wskazówki, nie dowody.
@@ -34,3 +36,6 @@ GA4 i Clarity widzą tylko osoby ze zgodą. To wskazówki, nie dowody.
 
 ## Opinie
 Profil Google, 22.12.2026: 4 opinie, 5,0. Na stronie wolno pokazać dwie z nazwą firmy, zatwierdzone 17.11. Pozostałych nazwisk nie podajemy, jedna może należeć do klienta zanonimizowanej realizacji.
+
+## Wybór układu
+Symulacja na zrzutach, 4 role, wersje bez etykiet: metki cen 4,5 na 5 za zrozumiałość, karta zlecenia 3,75, przymiarka 3,25, wersja dotychczasowa 2,5. Wydany układ łączy metki z kartą zlecenia. Na stronie usługi wygrała tabela miar z kartą: przycisk na 541 px zamiast 935 px przy 1440 px szerokości.
