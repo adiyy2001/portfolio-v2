@@ -1,0 +1,11 @@
+{
+  "page": "https://adrianturbinski.pl/",
+  "reportHost": "ingest.de.sentry.io",
+  "countersKeptOut": [
+    "goatcounter.com",
+    "zgo.at",
+    "googletagmanager.com",
+    "google-analytics.com",
+    "clarity.ms"
+  ]
+}

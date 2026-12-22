@@ -1,0 +1,46 @@
+name: Daily error signal
+
+on:
+  schedule:
+    - cron: '15 6 * * *'
+      timezone: Europe/Warsaw
+    - cron: '15 7 * * *'
+      timezone: Europe/Warsaw
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: error-signal
+
+jobs:
+  signal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check whether today's signal already went out
+        id: today
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          passed=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow error-signal.yml --event schedule \
+            --status success --created ">=$(date -u +%F)" --json databaseId --jq length)
+          echo "passed=$passed" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        if: steps.today.outputs.passed == '0' || github.event_name == 'workflow_dispatch'
+      - uses: actions/setup-node@v7
+        if: steps.today.outputs.passed == '0' || github.event_name == 'workflow_dispatch'
+        with:
+          node-version-file: .nvmrc
+      - name: Raise the test error on the live page
+        if: steps.today.outputs.passed == '0' || github.event_name == 'workflow_dispatch'
+        env:
+          MODE: ${{ vars.ERROR_SIGNAL_SEND == 'on' && '--send' || '--dry-run' }}
+        run: |
+          mkdir "$RUNNER_TEMP/browser" && cd "$RUNNER_TEMP/browser"
+          npm init -y > /dev/null && npm install --silent playwright@1.56.1
+          npx playwright install --with-deps --only-shell chromium > /dev/null
+          PLAYWRIGHT_MODULE="$RUNNER_TEMP/browser/node_modules/playwright/index.mjs" \
+            node "$GITHUB_WORKSPACE/scripts/error-signal.mjs" "$MODE"
