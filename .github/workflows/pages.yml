@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url || steps.deployment_last_retry.outputs.page_url }}
     env:
       GATSBY_TELEMETRY_DISABLED: 1
       GATSBY_TURNSTILE_SITEKEY: 0x4AAAAAAFso8R48jtY5x9o_
@@ -48,6 +48,20 @@ jobs:
           path: public
           include-hidden-files: true
       - id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait for GitHub to list the artifact
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      - name: Wait longer for GitHub to list the artifact
+        if: steps.deployment_retry.outcome == 'failure'
+        run: sleep 60
+      - id: deployment_last_retry
+        if: steps.deployment_retry.outcome == 'failure'
         uses: actions/deploy-pages@v5
       - name: Notify IndexNow
         continue-on-error: true
