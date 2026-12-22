@@ -4,7 +4,7 @@ import { Link } from 'gatsby';
 import { privacyPath, tie } from '../i18n';
 import { phone, serviceKeys, services } from '../services';
 import { subscribeConsent } from '../consent';
-import { readSource } from '../source';
+import { readEntrySource, readSource } from '../source';
 import { track } from '../track';
 
 const endpoint = 'https://api.adrianturbinski.pl/quote';
@@ -91,11 +91,13 @@ const copy = {
   },
 };
 
-const leadSource = heard => {
+const leadDetail = heard => {
   const measured = readSource();
   if (measured && measured !== 'direct') return measured;
   return heard ? `declared:${heard}` : measured;
 };
+
+const leadSource = heard => readEntrySource(leadDetail(heard));
 
 const reachable = contact =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.replace(/\D/g, '').length >= 9;
@@ -142,7 +144,7 @@ export default function Quote({ lang, service = '' }) {
 
   useEffect(() => {
     const sync = () => {
-      sourceField.current.value = readSource();
+      sourceField.current.value = readEntrySource(readSource());
     };
     sync();
     return subscribeConsent(sync);

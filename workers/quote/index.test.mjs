@@ -90,9 +90,38 @@ test('a lead is stored with its source and without contact or message', async ()
   assert.ok(!Object.values(row).includes('Strona dla gabinetu'));
 });
 
+test('the entry label with the ad flag and landing path survives cleaning and reaches the alert', async () => {
+  const { env, sent } = setup();
+  const source = 'ad:yes,land:/uslugi/strony-internetowe/,google/cpc/brand';
+  await worker.fetch(quote({ source }), env);
+  assert.equal(env.LEADS.rows[0].source, source);
+  assert.ok(JSON.stringify(sent[0]).includes(source));
+});
+
+test('a lead without consent has an empty or declared only source and is still accepted and stored', async () => {
+  const { env, sent } = setup();
+  const empty = await worker.fetch(quote({ source: '' }), env);
+  const declared = await worker.fetch(quote({ source: 'declared:friend' }), env);
+  const missing = await worker.fetch(quote(), env);
+  assert.deepEqual([empty.status, declared.status, missing.status], [200, 200, 200]);
+  assert.deepEqual(
+    env.LEADS.rows.map(row => row.source),
+    ['', 'declared:friend', ''],
+  );
+  assert.equal(sent.length, 3);
+});
+
+test('a source with markup or spaces is stripped to the allowed characters and clipped', async () => {
+  const { env } = setup();
+  await worker.fetch(quote({ source: `ad:no,land:/<b>x y</b>${'z'.repeat(400)}` }), env);
+  const stored = env.LEADS.rows[0].source;
+  assert.match(stored, /^[A-Za-z0-9:,/._-]+$/);
+  assert.ok(stored.length <= 200);
+});
+
 test('a bot submission is stored as bot and not sent to Telegram', async () => {
   const { env, sent } = setup();
-  await worker.fetch(quote({ website: 'spam' }), env);
+  await worker.fetch(quote({ website: 'spam', contact: 'abc' }), env);
   assert.equal(sent.length, 0);
   assert.equal(env.LEADS.rows[0].bot, 1);
 });
@@ -182,7 +211,10 @@ test('a normal submission is stored as human and alerted without a bot mark', as
 
 test('a honeypot hit stays silent even when it was also fast', async () => {
   const { env, sent } = setup();
-  const response = await worker.fetch(quote({ website: 'spam', elapsed: 100 }), env);
+  const response = await worker.fetch(
+    quote({ website: 'spam', elapsed: 100, contact: 'abc' }),
+    env,
+  );
   assert.equal(response.status, 200);
   assert.deepEqual(await response.json(), { ok: true });
   assert.equal(sent.length, 0);
@@ -208,7 +240,7 @@ test('the suspect review list returns only suspect rows and the normal list leav
   const { env } = setup();
   await worker.fetch(quote({ elapsed: 9000, source: 'ref:ig' }), env);
   await worker.fetch(quote({ elapsed: 800, source: 'ref:fb' }), env);
-  await worker.fetch(quote({ website: 'spam', source: 'ref:bot' }), env);
+  await worker.fetch(quote({ website: 'spam', contact: 'abc', source: 'ref:bot' }), env);
   const headers = { Authorization: `Bearer ${token}` };
   const normal = await worker.fetch(
     new Request(`${base}/leads?since=2000-01-01T00:00:00Z`, { headers }),
@@ -232,4 +264,65 @@ test('the suspect review list returns only suspect rows and the normal list leav
   );
   const anonymous = await worker.fetch(new Request(`${base}/leads?review=suspect`), env);
   assert.equal(anonymous.status, 401);
+});
+
+test('a filled trap with a reachable contact is stored as suspect and alerts the owner with the trap reason', async () => {
+  const { env, sent } = setup();
+  const response = await worker.fetch(quote({ website: 'spam' }), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(sent.length, 1);
+  const text = sent[0].body.text;
+  assert.match(text, /MOŻLIWY BOT: wypełnione pole pułapki/);
+  assert.match(text, /jan@example\.com/);
+  assert.match(text, /Strona dla gabinetu/);
+  assert.equal(env.LEADS.rows.length, 1);
+  assert.equal(env.LEADS.rows[0].bot, 2);
+});
+
+test('a filled trap with an unreachable contact stays a silent bot and answers with success', async () => {
+  const { env, sent } = setup();
+  const response = await worker.fetch(quote({ website: 'spam', contact: 'x' }), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(sent.length, 0);
+  assert.equal(env.LEADS.rows.length, 1);
+  assert.equal(env.LEADS.rows[0].bot, 1);
+});
+
+test('a filled trap that was also fast sends one alert naming both reasons', async () => {
+  const { env, sent } = setup();
+  const response = await worker.fetch(quote({ website: 'spam', elapsed: 100 }), env);
+  assert.equal(response.status, 200);
+  assert.equal(sent.length, 1);
+  const text = sent[0].body.text;
+  assert.match(text, /wypełnione pole pułapki/);
+  assert.match(text, /100 ms/);
+  assert.equal(env.LEADS.rows[0].bot, 2);
+});
+
+test('the suspect review list returns a filled trap row with a reachable contact', async () => {
+  const { env } = setup();
+  await worker.fetch(quote({ website: 'spam', source: 'ref:trap' }), env);
+  const review = await worker.fetch(
+    new Request(`${base}/leads?review=suspect&since=2000-01-01T00:00:00Z`, {
+      headers: { Authorization: `Bearer ${token}` },
+    }),
+    env,
+  );
+  const body = await review.json();
+  assert.equal(body.review, 'suspect');
+  assert.deepEqual(
+    body.leads.map(lead => lead.source),
+    ['ref:trap'],
+  );
+});
+
+test('a filled trap with a reachable contact still answers with success when the alert cannot be delivered', async () => {
+  const { env, sent } = setup({ telegramOk: false });
+  const response = await worker.fetch(quote({ website: 'spam' }), env);
+  assert.equal(response.status, 200);
+  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(sent.length, 1);
+  assert.equal(env.LEADS.rows[0].bot, 2);
 });

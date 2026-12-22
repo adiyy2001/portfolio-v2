@@ -1,4 +1,5 @@
-import { storedConsent } from './consent';
+import { storedConsent } from './consent.js';
+import { composeSource, observeEntry } from './lead-signals.js';
 
 const clean = value =>
   String(value ?? '')
@@ -23,16 +24,30 @@ const fromReferrer = () => {
 };
 
 let found = '';
+let entry = null;
+let started = false;
+
+export const sourceAllowed = () => storedConsent() === 'granted';
+
+const navigationType = () => window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
 
 export function captureSource() {
-  if (found) return;
+  if (started) return;
+  started = true;
   const params = new URLSearchParams(window.location.search);
   const ref = clean(params.get('ref'));
   found = fromCampaign(params) || (ref ? `ref:${ref}` : fromReferrer());
+  entry = observeEntry({
+    search: window.location.search,
+    pathname: window.location.pathname,
+    referrer: document.referrer,
+    hostname: window.location.hostname,
+    navigation: navigationType(),
+  });
 }
-
-export const sourceAllowed = () => storedConsent() === 'granted';
 
 export function readSource() {
   return sourceAllowed() ? found || 'direct' : '';
 }
+
+export const readEntrySource = detail => composeSource(sourceAllowed() ? entry : null, detail);
