@@ -29,11 +29,21 @@ export default function Privacy() {
           Gdy na stronie wystąpi błąd skryptu, Twoja przeglądarka wysyła raport do Sentry, usługi
           Functional Software, Inc. (USA), która przechowuje zdarzenia w Unii Europejskiej, we
           Frankfurcie. Raport zawiera treść błędu, miejsce w kodzie, adres strony bez parametrów
-          oraz rodzaj przeglądarki i systemu. Sentry nie zapisuje adresu IP i nie dostaje ciasteczek
-          ani identyfikatora użytkownika, a adresy e-mail usuwam z raportu jeszcze w przeglądarce. Z
-          połączenia Sentry ustala tylko przybliżony kraj i miasto. Robię to, żeby szybko naprawiać
-          usterki, w moim prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). Raporty
-          znikają po 30 dniach.
+          oraz rodzaj przeglądarki i systemu. W raportach Sentry nie zapisuje adresu IP i nie
+          dostaje ciasteczek ani identyfikatora użytkownika, a adresy e-mail usuwam z raportu
+          jeszcze w przeglądarce. Z połączenia Sentry ustala tylko przybliżony kraj i miasto. Robię
+          to, żeby szybko naprawiać usterki, w moim prawnie uzasadnionym interesie (art. 6 ust. 1
+          lit. f RODO). Raporty znikają po 30 dniach.
+        </p>
+        <p>
+          Gdy otwierasz stronę, także przed wyborem w banerze, Twoja przeglądarka może pobrać z
+          serwera Sentry (js-de.sentry-cdn.com) mały skrypt, który czeka na ewentualny błąd. Sentry
+          dostaje wtedy Twój adres IP i informacje o przeglądarce. Większą bibliotekę Sentry
+          przeglądarka pobiera dopiero wtedy, gdy wystąpi błąd. Podstawą jest mój prawnie
+          uzasadniony interes w wykrywaniu usterek (art. 6 ust. 1 lit. f RODO). Functional Software,
+          Inc. może przetwarzać te dane w Stanach Zjednoczonych. Firma jest certyfikowana w EU-US
+          Data Privacy Framework, więc przekazanie odbywa się na podstawie decyzji Komisji
+          Europejskiej o odpowiednim stopniu ochrony (art. 45 RODO).
         </p>
         <h2>Formularz wyceny</h2>
         <p>
@@ -230,7 +240,7 @@ export default function Privacy() {
           Możesz poprosić o jej usunięcie albo o wgląd w to, co o Tobie mam, pisząc na
           contact@adrianturbinski.pl. Możesz też złożyć skargę do Prezesa UODO.
         </p>
-        <p>Ostatnia aktualizacja: 18 grudnia 2026.</p>
+        <p>Ostatnia aktualizacja: 22 grudnia 2026.</p>
       </section>
     </>
   );

@@ -28,11 +28,20 @@ export default function Privacy() {
           When a script error happens on this website, your browser sends a report to Sentry, a
           service of Functional Software, Inc. (USA) that stores events in the European Union, in
           Frankfurt. The report holds the error text, the place in the code, the page address
-          without parameters and the browser and system type. Sentry does not store your IP address
-          and gets no cookies or user identifier, and I remove e-mail addresses from the report in
-          the browser before it is sent. From the connection Sentry only works out an approximate
-          country and city. I do this to fix faults quickly, based on my legitimate interest
-          (Article 6(1)(f) GDPR). Reports are deleted after 30 days.
+          without parameters and the browser and system type. In reports Sentry does not store your
+          IP address and gets no cookies or user identifier, and I remove e-mail addresses from the
+          report in the browser before it is sent. From the connection Sentry only works out an
+          approximate country and city. I do this to fix faults quickly, based on my legitimate
+          interest (Article 6(1)(f) GDPR). Reports are deleted after 30 days.
+        </p>
+        <p>
+          When you open a page, also before you make a choice in the banner, your browser may fetch
+          a small script from a Sentry server (js-de.sentry-cdn.com) that waits for a possible
+          error. This request gives Sentry your IP address and browser details. The browser fetches
+          the larger Sentry library only when an error happens. The legal basis is my legitimate
+          interest in finding faults (Article 6(1)(f) GDPR). Functional Software, Inc. may process
+          this data in the United States. It is certified under the EU-US Data Privacy Framework, so
+          the transfer relies on the European Commission adequacy decision (Article 45 GDPR).
         </p>
         <h2>Quote form</h2>
         <p>
@@ -181,7 +190,7 @@ export default function Privacy() {
           contact@adrianturbinski.pl. You can also complain to the Polish data protection authority
           (UODO).
         </p>
-        <p>Last updated: 18 December 2026.</p>
+        <p>Last updated: 22 December 2026.</p>
       </section>
     </>
   );
