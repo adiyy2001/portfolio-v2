@@ -44,3 +44,9 @@ Symulacja na zrzutach, 4 role, wersje bez etykiet: metki cen 4,5 na 5 za zrozumi
 
 - Skaner wraca do menu w polskiej wersji i dostaje własny pas na stronie głównej, pod cennikiem.
 - Realizacja Psi Pawer pokazana w całości: nazwa, logo, zdjęcia i telefon jak na stronie klientki. Cofa to maskowanie z 17 i 18.12.2026. Właściciel potwierdził 22.12.2026, że klientka zgodziła się ustnie. Adres podstrony bez zmian.
+
+## Wydanie, 22.12.2026
+
+- Całość weszła na produkcję jednym wydaniem. Na żywo: 76 z 76 adresów z mapy strony odpowiada, telefon, mail, zgoda i skrypty pomiarowe są w kodzie, jedno oznaczone zgłoszenie testowe z telefonu przyjęte.
+- Cofnięcie: `git revert --no-edit 2594fad..1f28c3c` i push na main, około 5 minut. Usługa formularza ma osobną kopię w `~/reports/adrianturbinski/redesign-2026-12-22/baseline/worker-quote-przed.txt`.
+- Do zrobienia: pomiar szybkości na żywo na nieobciążonym komputerze, odczyt Clarity, ponowny pomiar odpowiedzi systemów AI po 4 do 6 tygodniach.
