@@ -4,9 +4,8 @@ import Hero from './hero';
 import Magnet from './magnet';
 import Reveal from './reveal';
 import Split from './split';
-import { Tag } from './tags';
 import CompanyFacts, { Facts } from './trust';
-import { quoteId } from './quote';
+import Quote, { shortQuoteId } from './quote';
 import { tie } from '../i18n';
 import { phone } from '../services';
 
@@ -16,17 +15,14 @@ const copy = {
   pl: {
     sr: 'Kontakt, ',
     title: 'Napisz | albo zadzwoń.',
-    lead: 'Rozmawiasz bezpośrednio ze mną: telefon, e-mail albo formularz na dole tej strony.',
+    lead: 'Rozmawiasz bezpośrednio ze mną: telefon, e-mail albo krótki formularz.',
     lead2: 'Wycenę na piśmie dostajesz w dwa dni robocze.',
-    quote: 'Wyceń projekt',
+    write: 'Napisz e-mail',
+    hours: 'Godziny pracy: poniedziałek do piątku, 9:00 do 18:00.',
     call: `Zadzwoń: ${phone.intl}`,
-    hoursLabel: 'Godziny pracy',
-    hoursBig: '9:00 do 18:00',
-    hoursRole: 'poniedziałek do piątku',
-    hoursMeta: 'Wrocław i zdalnie',
     detailsTitle: 'Dane kontaktowe.',
     detailsLabel: 'Jak mnie złapać',
-    detailsSide: 'Telefon, e-mail albo formularz niżej.',
+    detailsSide: 'Telefon, e-mail i godziny w jednym miejscu.',
     details: [
       ['Telefon', 'phone'],
       ['E-mail', 'mail'],
@@ -48,17 +44,14 @@ const copy = {
   en: {
     sr: 'Contact, ',
     title: 'Write | or call.',
-    lead: 'You talk to me directly: by phone, by email or with the form at the bottom of this page.',
+    lead: 'You talk to me directly: by phone, by email or with the short form.',
     lead2: 'You get a written quote in two working days.',
-    quote: 'Get a quote',
+    write: 'Send an email',
+    hours: 'Working hours: Monday to Friday, 9:00 to 18:00.',
     call: `Call: ${phone.intl}`,
-    hoursLabel: 'Working hours',
-    hoursBig: '9:00 to 18:00',
-    hoursRole: 'Monday to Friday',
-    hoursMeta: 'Wrocław and remote',
     detailsTitle: 'Contact details.',
     detailsLabel: 'How to reach me',
-    detailsSide: 'Phone, email or the form below.',
+    detailsSide: 'Phone, email and hours in one place.',
     details: [
       ['Phone', 'phone'],
       ['Email', 'mail'],
@@ -102,33 +95,24 @@ export default function Contact({ lang }) {
         sr={t.sr}
         title={t.title}
         size="work"
+        className="hero--front hero--slip"
+        titleClass="title--front"
         aside={
-          <div className="tags svc-price" role="group" aria-label={t.hoursLabel}>
-            <div className="tags__stack">
-              <Tag n={0} tilt={-2}>
-                <div>
-                  <p className="tags__name">{tie(t.hoursBig)}</p>
-                  <p className="tags__role">{tie(t.hoursRole)}</p>
-                  <p className="tags__meta">{tie(t.hoursMeta)}</p>
-                </div>
-              </Tag>
-            </div>
+          <div className="hero__aside">
+            <Quote lang={lang} short />
           </div>
         }>
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(t.lead)}
-        </p>
-        <p className="lead2" data-rise style={{ '--r': 1 }}>
-          {tie(t.lead2)}
-        </p>
-        <div className="cta" data-rise style={{ '--r': 2 }}>
-          <Magnet className="btn" href={`#${quoteId[lang]}`} data-cta="contact-quote">
-            {tie(t.quote)}
+        <p className="lead">{tie(t.lead)}</p>
+        <div className="cta cta--hero">
+          <Magnet className="btn" href={phone.href} data-cta="contact-call">
+            {tie(t.call)}
           </Magnet>
-          <a className="link" href={phone.href}>
-            {t.call}
+          <a className="btn btn--line" href={`mailto:${mail}`} data-cta="contact-mail">
+            {t.write}
           </a>
         </div>
+        <p className="hero__facts">{tie(t.hours)}</p>
+        <p className="hero__facts">{tie(t.lead2)}</p>
       </Hero>
       <section className="paper trust" aria-labelledby="details-h">
         <div className="sec-head">
@@ -157,7 +141,7 @@ export default function Contact({ lang }) {
         </ol>
       </section>
       <CompanyFacts lang={lang} paper />
-      <Close lang={lang} edition="cli" />
+      <Close lang={lang} edition="cli" dockTarget={shortQuoteId[lang]} />
     </>
   );
 }

@@ -15,24 +15,20 @@ export default function Case() {
         title="TailorCloth."
         size="case"
         aside={<Shot lang="pl" sizes="(min-width: 900px) 62vw, 92vw" />}>
-        <Link className="proj__back" to={routes.work.pl} data-rise style={{ '--r': 0 }}>
+        <Link className="proj__back" to={routes.work.pl}>
           <svg viewBox="0 0 28 14" aria-hidden="true">
             <path className="stroke" strokeWidth="1.8" d="M27 7H2M8 1L2 7L8 13" />
           </svg>
           <span>Wszystkie projekty</span>
         </Link>
-        <p className="proj__tag" data-rise style={{ '--r': 1 }}>
-          Strona i platforma zamówień
-        </p>
-        <p className="proj__meta" data-rise style={{ '--r': 2 }}>
-          Firma krawiecka z Krakowa
-        </p>
-        <p className="lead" data-rise style={{ '--r': 3 }}>
+        <p className="proj__tag">Strona i platforma zamówień</p>
+        <p className="proj__meta">Firma krawiecka z Krakowa</p>
+        <p className="lead">
           {tie(
             'Strona na Odoo, własne moduły produktów i platforma zamówień koszul na miarę. Skonfigurowałem całość od systemu zamówień po stronę główną.',
           )}
         </p>
-        <div className="cta" data-rise style={{ '--r': 4 }}>
+        <div className="cta">
           <a
             className="link"
             href="https://tailorcloth.com/"

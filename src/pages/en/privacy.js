@@ -7,7 +7,7 @@ export default function Privacy() {
   return (
     <>
       <Hero id="privacy-h" sr="Privacy policy, " title="Privacy | policy." size="work">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
+        <p className="lead">
           {tie('What this website and my tools do with data, in plain words.')}
         </p>
       </Hero>
@@ -27,22 +27,23 @@ export default function Privacy() {
         <p>
           When a script error happens on this website, your browser sends a report to Sentry, a
           service of Functional Software, Inc. (USA) that stores events in the European Union, in
-          Frankfurt. The report holds the error text, the place in the code, the page address without
-          parameters and the browser and system type. Sentry does not store your IP address and gets
-          no cookies or user identifier, and I remove e-mail addresses from the report in the browser
-          before it is sent. From the connection Sentry only works out an approximate country and
-          city. I do this to fix faults quickly, based on my legitimate interest (Article 6(1)(f)
-          GDPR). Reports are deleted after 30 days.
+          Frankfurt. The report holds the error text, the place in the code, the page address
+          without parameters and the browser and system type. Sentry does not store your IP address
+          and gets no cookies or user identifier, and I remove e-mail addresses from the report in
+          the browser before it is sent. From the connection Sentry only works out an approximate
+          country and city. I do this to fix faults quickly, based on my legitimate interest
+          (Article 6(1)(f) GDPR). Reports are deleted after 30 days.
         </p>
         <h2>Quote form</h2>
         <p>
           The form sends what you type (service, budget, project description and email or phone)
           through Cloudflare Workers to my private Telegram chat. In a Cloudflare D1 database I
           store only the date, language, chosen service, budget, the page the form was sent from,
-          and a promo code, to count requests. I also store the traffic source: taken from the page address if you accepted statistics, or the one you pick yourself in the field &ldquo;How did you find my site?&rdquo;. Your contact details and project
-          description are not stored in any database. Cloudflare and Telegram process the data as
-          providers under their own privacy statements, including outside the European Economic
-          Area.
+          and a promo code, to count requests. I also store the traffic source: taken from the page
+          address if you accepted statistics, or the one you pick yourself in the field &ldquo;How
+          did you find my site?&rdquo;. Your contact details and project description are not stored
+          in any database. Cloudflare and Telegram process the data as providers under their own
+          privacy statements, including outside the European Economic Area.
         </p>
         <p>
           I use this data only to answer your request and prepare an offer. The legal basis is steps

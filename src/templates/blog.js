@@ -9,10 +9,8 @@ export default function Blog() {
   return (
     <>
       <Hero id="blog-h" sr="Blog, " title="Pattern | notes." size="work">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie('What I learn while building web apps and my own tools.')}
-        </p>
-        <p className="lead2" data-rise style={{ '--r': 1 }}>
+        <p className="lead">{tie('What I learn while building web apps and my own tools.')}</p>
+        <p className="lead2">
           {tie(
             'Frontend architecture, Angular, TypeScript and the automation I run for my own work.',
           )}

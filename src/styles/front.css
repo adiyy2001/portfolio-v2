@@ -345,13 +345,13 @@
 
 .gauge {
   max-width: 34rem;
-  margin: 0 0 20px;
+  margin: 0;
   border-bottom: 1px dashed rgba(157, 187, 224, 0.55);
 }
 
 .gauge__row {
   display: grid;
-  grid-template-columns: 6rem minmax(0, 1fr);
+  grid-template-columns: 4.5rem minmax(0, 1fr);
   gap: 16px;
   align-items: baseline;
   padding: 10px 0;
@@ -385,4 +385,23 @@
 
 .cc__name {
   font-size: clamp(1.625rem, 13cqi, 3.6rem);
+}
+
+.hero--service .lead {
+  max-width: 34rem;
+  margin-top: 24px;
+  color: var(--chalk-dim);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+@media (max-width: 899px) {
+  .hero--front .quote--short {
+    margin-inline: 0;
+  }
+
+  .gauge strong {
+    font-size: 1.25rem;
+  }
 }

@@ -26,10 +26,8 @@ export default function Moved({ lang }) {
 
   return (
     <Hero id="moved-h" sr="Adrian Turbiński, " title={t.title} size="cli">
-      <p className="lead" data-rise style={{ '--r': 0 }}>
-        {tie(t.lead)}
-      </p>
-      <div className="cta" data-rise style={{ '--r': 1 }}>
+      <p className="lead">{tie(t.lead)}</p>
+      <div className="cta">
         <Link className="btn" to={target}>
           {tie(t.link)}
         </Link>

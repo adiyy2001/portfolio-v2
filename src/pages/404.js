@@ -95,13 +95,9 @@ function Stitch() {
 export default function NotFound() {
   return (
     <Hero id="nf-h" sr="404. " title="Nie ma takiej strony." size="nf" aside={<Stitch />}>
-      <p className="lead" data-rise style={{ '--r': 0 }}>
-        Tu nic nie uszyłem.
-      </p>
-      <p className="lead2" data-rise style={{ '--r': 1 }}>
-        {tie('Literówka w adresie albo coś przeniosłem.')}
-      </p>
-      <div className="cta" data-rise style={{ '--r': 2 }}>
+      <p className="lead">Tu nic nie uszyłem.</p>
+      <p className="lead2">{tie('Literówka w adresie albo coś przeniosłem.')}</p>
+      <div className="cta">
         <Link className="btn" to={routes.home.pl}>
           Strona główna
         </Link>
@@ -109,7 +105,7 @@ export default function NotFound() {
           Szyte dla rekrutera
         </Link>
       </div>
-      <div className="nf-en" lang="en" data-rise style={{ '--r': 3 }}>
+      <div className="nf-en" lang="en">
         <h2 className="nf-en__head">No such page.</h2>
         <p className="lead2">
           {tie("I haven't sewn anything here. A typo in the address, or I moved something.")}

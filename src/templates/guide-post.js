@@ -19,11 +19,11 @@ export default function GuidePost({ data }) {
   return (
     <article className="post guide" aria-labelledby="post-h">
       <Hero id="post-h" title={post.title} size="post">
-        <div className="answer" data-rise style={{ '--r': 0 }}>
+        <div className="answer">
           <p className="answer__tag">Krótka odpowiedź</p>
           <p className="answer__text">{tie(post.answer)}</p>
         </div>
-        <p className="post__meta" data-rise style={{ '--r': 1 }}>
+        <p className="post__meta">
           <time dateTime={post.date}>{postDate(post.date, 'pl')}</time>
           {post.updated && (
             <span>

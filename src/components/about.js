@@ -141,13 +141,9 @@ export default function About({ lang }) {
   return (
     <>
       <Hero id="about-h" sr={t.sr} title={t.title} size="cli" aside={<Tags lang={lang} />}>
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(t.lead)}
-        </p>
-        <p className="lead2" data-rise style={{ '--r': 1 }}>
-          {tie(t.lead2)}
-        </p>
-        <div className="cta" data-rise style={{ '--r': 2 }}>
+        <p className="lead">{tie(t.lead)}</p>
+        <p className="lead2">{tie(t.lead2)}</p>
+        <div className="cta">
           <Magnet className="btn" href={`#${quoteId[lang]}`} data-cta="about-quote">
             {tie(t.quote)}
           </Magnet>

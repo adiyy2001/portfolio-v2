@@ -25,13 +25,11 @@ export default function Sent({ lang }) {
   const t = copy[lang];
   return (
     <Hero id="sent-h" title={t.title} size="work">
-      <p className="lead" data-rise style={{ '--r': 0 }}>
-        {tie(t.lead)}
-      </p>
-      <p className="lead2" data-rise style={{ '--r': 1 }}>
+      <p className="lead">{tie(t.lead)}</p>
+      <p className="lead2">
         <a href={phone.href}>{tie(t.urgent)}</a>
       </p>
-      <div className="cta" data-rise style={{ '--r': 2 }}>
+      <div className="cta">
         <Link className="btn" to={routes.home[lang]}>
           {tie(t.back)}
         </Link>

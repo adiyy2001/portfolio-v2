@@ -69,17 +69,13 @@ export default function Scanner() {
         title={copy.title}
         size="work"
         aside={<ScanSample />}>
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(copy.lead)}
-        </p>
-        <p className="scan-cta" data-rise style={{ '--r': 1 }}>
+        <p className="lead">{tie(copy.lead)}</p>
+        <p className="scan-cta">
           <a className="btn" href="#skan" data-cta="scan-hero">
             {copy.cta}
           </a>
         </p>
-        <p className="lead2" data-rise style={{ '--r': 2 }}>
-          {tie(copy.lead2)}
-        </p>
+        <p className="lead2">{tie(copy.lead2)}</p>
       </Hero>
       <section className="scan-sec" aria-labelledby="scan-form-h">
         <div className="sec-head">

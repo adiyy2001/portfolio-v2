@@ -63,27 +63,17 @@ export default function Repo({ data, lang }) {
         title={`${data.name}.`}
         size="repo"
         titleClass={data.name.length > 11 ? 'title--long' : undefined}>
-        <Link className="proj__back" to={routes.work[lang]} data-rise style={{ '--r': 0 }}>
+        <Link className="proj__back" to={routes.work[lang]}>
           <svg viewBox="0 0 28 14" aria-hidden="true">
             <path className="stroke" strokeWidth="1.8" d="M27 7H2M8 1L2 7L8 13" />
           </svg>
           <span>{ui.back}</span>
         </Link>
-        <p className="proj__tag" data-rise style={{ '--r': 1 }}>
-          {ui.tag}
-        </p>
-        <p className="proj__meta" data-rise style={{ '--r': 2 }}>
-          {tie(t.meta)}
-        </p>
-        <p className="lead" data-rise style={{ '--r': 3 }}>
-          {tie(t.lead)}
-        </p>
-        {t.model && (
-          <p className="lead2" data-rise style={{ '--r': 4 }}>
-            {tie(t.model)}
-          </p>
-        )}
-        <div className="cta" data-rise style={{ '--r': 5 }}>
+        <p className="proj__tag">{ui.tag}</p>
+        <p className="proj__meta">{tie(t.meta)}</p>
+        <p className="lead">{tie(t.lead)}</p>
+        {t.model && <p className="lead2">{tie(t.model)}</p>}
+        <div className="cta">
           <Magnet className="btn" href={data.demo} {...out}>
             {ui.demo}
           </Magnet>

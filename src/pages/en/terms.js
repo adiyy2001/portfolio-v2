@@ -7,7 +7,7 @@ export default function Terms() {
   return (
     <>
       <Hero id="terms-h" sr="Terms of service, " title="Terms of | service." size="work">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
+        <p className="lead">
           {tie('The rules for this website and my publishing tools, in plain words.')}
         </p>
       </Hero>

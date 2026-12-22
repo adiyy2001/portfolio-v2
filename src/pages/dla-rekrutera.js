@@ -21,27 +21,24 @@ export default function Recruiter() {
         size="rec"
         contact="Wrocław, contact@adrianturbinski.pl, linkedin.com/in/adrianturbinski, github.com/adiyy2001"
         aside={<Card lang="pl" />}>
-        <p className="lead" data-rise style={{ '--r': 0 }}>
+        <p className="lead">
           {tie(
             'Angular, TypeScript, RxJS i Node.js od 2019 roku. W PSE Innowacje buduję aplikację do modelowania i wizualizacji linii wysokiego napięcia.',
           )}
         </p>
-        <p className="lead2" data-rise style={{ '--r': 1 }}>
+        <p className="lead2">
           {tie(
             'Projektuję architekturę frontu i back-endu, prowadziłem mały zespół, wdrażam nowych inżynierów.',
           )}
         </p>
-        <div className="cta" data-rise style={{ '--r': 2 }}>
+        <div className="cta">
           <Magnet className="btn" href="mailto:contact@adrianturbinski.pl">
             Napisz do mnie
           </Magnet>
           <button type="button" className="btn btn--line" onClick={() => window.print()}>
             CV do druku
           </button>
-          <a
-            className="link"
-            href="https://www.linkedin.com/in/adrianturbinski"
-            rel="noopener">
+          <a className="link" href="https://www.linkedin.com/in/adrianturbinski" rel="noopener">
             LinkedIn
           </a>
         </div>

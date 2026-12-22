@@ -14,10 +14,8 @@ export default function Post({ data }) {
   return (
     <article className="post" aria-labelledby="post-h">
       <Hero id="post-h" title={post.title} size="post">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(post.description)}
-        </p>
-        <p className="post__meta" data-rise style={{ '--r': 1 }}>
+        <p className="lead">{tie(post.description)}</p>
+        <p className="post__meta">
           <time dateTime={post.date}>{postDate(post.date)}</time>
           <span>{timeToRead} min read</span>
         </p>

@@ -16,12 +16,8 @@ export default function Guide() {
   return (
     <>
       <Hero id="guide-h" sr="Poradnik, " title={copy.title} size="work">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(copy.lead)}
-        </p>
-        <p className="lead2" data-rise style={{ '--r': 1 }}>
-          {tie(copy.lead2)}
-        </p>
+        <p className="lead">{tie(copy.lead)}</p>
+        <p className="lead2">{tie(copy.lead2)}</p>
       </Hero>
       <section className="guide-list" aria-label="Artykuły">
         <Guides guides={guides} />

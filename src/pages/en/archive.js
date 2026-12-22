@@ -8,10 +8,10 @@ export default function Archive() {
   return (
     <>
       <Hero id="work-h" sr="Projects, " title="From the | workshop." size="work">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
+        <p className="lead">
           {tie('One client project, six public repositories and ten sample websites.')}
         </p>
-        <p className="lead2" data-rise style={{ '--r': 1 }}>
+        <p className="lead2">
           {tie(
             'I built the client project with a team. The repositories are mine, and the websites are my designs for made-up businesses.',
           )}

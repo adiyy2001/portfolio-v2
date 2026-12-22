@@ -7,7 +7,7 @@ export default function Privacy() {
   return (
     <>
       <Hero id="privacy-h" sr="Polityka prywatności, " title="Polityka | prywatności." size="work">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
+        <p className="lead">
           {tie('Co ta strona i moje narzędzia robią z danymi, prostymi słowami.')}
         </p>
       </Hero>
@@ -32,18 +32,19 @@ export default function Privacy() {
           oraz rodzaj przeglądarki i systemu. Sentry nie zapisuje adresu IP i nie dostaje ciasteczek
           ani identyfikatora użytkownika, a adresy e-mail usuwam z raportu jeszcze w przeglądarce. Z
           połączenia Sentry ustala tylko przybliżony kraj i miasto. Robię to, żeby szybko naprawiać
-          usterki, w moim prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). Raporty znikają
-          po 30 dniach.
+          usterki, w moim prawnie uzasadnionym interesie (art. 6 ust. 1 lit. f RODO). Raporty
+          znikają po 30 dniach.
         </p>
         <h2>Formularz wyceny</h2>
         <p>
           Formularz przesyła to, co w nim wpiszesz (usługę, budżet, opis projektu i e-mail lub
           telefon), przez Cloudflare Workers do mojego prywatnego czatu w Telegramie. W bazie
           Cloudflare D1 zapisuję tylko datę, język, wybraną usługę, budżet, stronę, z której wysłano
-          formularz i kod promocyjny, żeby liczyć zapytania. Zapisuję też źródło wejścia: z adresu strony, jeśli zgodziłeś się na statystyki, albo to, które sam wskażesz w polu „Skąd wiesz o mojej stronie?”. Twojego kontaktu ani
-          opisu projektu nie zapisuję w żadnej bazie. Cloudflare i Telegram przetwarzają dane jako
-          dostawcy według własnych polityk prywatności, także poza Europejskim Obszarem
-          Gospodarczym.
+          formularz i kod promocyjny, żeby liczyć zapytania. Zapisuję też źródło wejścia: z adresu
+          strony, jeśli zgodziłeś się na statystyki, albo to, które sam wskażesz w polu „Skąd wiesz
+          o mojej stronie?”. Twojego kontaktu ani opisu projektu nie zapisuję w żadnej bazie.
+          Cloudflare i Telegram przetwarzają dane jako dostawcy według własnych polityk prywatności,
+          także poza Europejskim Obszarem Gospodarczym.
         </p>
         <p>
           Używam tych danych tylko do odpowiedzi na zapytanie i przygotowania oferty. Podstawą są

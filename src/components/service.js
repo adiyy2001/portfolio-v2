@@ -224,14 +224,14 @@ function PriceTag({ s, n = 0, tilt = -2 }) {
   );
 }
 
-function Contact({ lang, scan, target = quoteId[lang] }) {
+function Contact({ lang, scan, hero = false, target = quoteId[lang] }) {
   const t = copy[lang];
   return (
-    <div className="cta" data-rise style={{ '--r': 1 }}>
+    <div className={hero ? 'cta cta--hero' : 'cta'}>
       <Magnet className="btn" href={`#${target}`} data-cta="service-quote">
         {tie(t.write)}
       </Magnet>
-      <a className="link" href={phone.href}>
+      <a className={hero ? 'btn btn--line' : 'link'} href={phone.href}>
         {t.call}
       </a>
       {scan && (
@@ -360,9 +360,7 @@ export function ServicesIndex({ lang }) {
             </div>
           </div>
         }>
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(t.lead)}
-        </p>
+        <p className="lead">{tie(t.lead)}</p>
         <Contact lang={lang} />
       </Hero>
       <Rack lang={lang} headingId="svc-list-h" title={`${t.label}.`} paper>
@@ -415,8 +413,8 @@ export default function Service({ id, lang, layout = 'slip' }) {
             </div>
           </dl>
         )}
+        <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} hero />
         <p className="lead">{tie(s.lead)}</p>
-        <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} />
       </Hero>
       {slip ? (
         <Proof lang={lang} />

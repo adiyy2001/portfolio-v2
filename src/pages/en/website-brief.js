@@ -106,10 +106,8 @@ export default function WebsiteBrief() {
   return (
     <article className="post brief" aria-labelledby="brief-h">
       <Hero id="brief-h" kicker={copy.kicker} title={copy.title} size="post">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(brief.lead)}
-        </p>
-        <div className="cta" data-rise style={{ '--r': 1 }}>
+        <p className="lead">{tie(brief.lead)}</p>
+        <div className="cta">
           <a className="btn" href={files.pdf} download data-cta="brief-pdf">
             {tie(copy.pdf)}
           </a>
@@ -117,7 +115,7 @@ export default function WebsiteBrief() {
             {tie(copy.csv)}
           </a>
         </div>
-        <p className="post__meta" data-rise style={{ '--r': 2 }}>
+        <p className="post__meta">
           <span>{copy.free}</span>
           <time dateTime={published}>{postDate(published)}</time>
         </p>

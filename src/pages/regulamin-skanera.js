@@ -11,7 +11,7 @@ export default function ScannerTerms() {
         sr="Regulamin skanera dostępności, "
         title="Regulamin | skanera."
         size="work">
-        <p className="lead" data-rise style={{ '--r': 0 }}>
+        <p className="lead">
           {tie('Zasady bezpłatnego skanera dostępności na tej stronie, prostymi słowami.')}
         </p>
       </Hero>
