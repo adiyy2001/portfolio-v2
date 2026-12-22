@@ -65,6 +65,7 @@ export const ui = {
       blog: 'blog',
       brief: 'brief',
       guide: 'poradnik',
+      scan: 'skaner',
       services: 'usługi',
       'svc-apps': 'aplikacje',
       'svc-sites': 'strony',
@@ -149,6 +150,7 @@ export function locate(path) {
   if (path === briefPath) return { lang: 'en', view: 'brief' };
   if (path.startsWith(blogPath)) return { lang: 'en', view: 'blog' };
   if (path.startsWith(guidePath)) return { lang: 'pl', view: 'guide' };
+  if (path === scanPath) return { lang: 'pl', view: 'scan' };
   return { lang: path.startsWith('/en/') ? 'en' : 'pl', view: null };
 }
 
