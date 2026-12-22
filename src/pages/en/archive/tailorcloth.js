@@ -52,7 +52,7 @@ export const Head = () => (
   <Seo
     lang="en"
     view="case"
-    title="TailorCloth: a made-to-measure order platform on Odoo, Adrian Turbiński"
-    description="Case study: an Odoo website, product modules and a seven-step order platform for made-to-measure shirts for a tailoring company from Kraków. Configured end to end."
+    title="TailorCloth: a made-to-measure order platform on Odoo"
+    description="Case study: an Odoo website and a seven-step order platform for made-to-measure shirts, built for a tailoring company from Kraków."
   />
 );

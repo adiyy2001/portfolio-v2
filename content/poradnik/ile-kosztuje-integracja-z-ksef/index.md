@@ -1,6 +1,6 @@
 ---
 title: 'Ile kosztuje integracja z KSeF własnego systemu albo sklepu?'
-description: 'Ile kosztuje integracja z KSeF: wysyłka faktur, odbiór, ERP. Moje ceny, cenniki innych wykonawców z listopada 2026 i przypadki, w których wystarczy bramka za kilkadziesiąt złotych.'
+description: 'Ile kosztuje integracja z KSeF: moje ceny, cenniki innych wykonawców z listopada 2026 i przypadki, w których wystarczy tania bramka.'
 answer: 'Ile kosztuje integracja z KSeF? U mnie wysyłka faktur z własnego systemu albo sklepu kosztuje od 6 000 zł netto, wysyłka z odbiorem faktur kosztowych od 12 000 zł, a ERP połączony z kilkoma systemami od 20 000 zł. Gotowa bramka to 10 do 100 zł miesięcznie i wystarczy firmie, która fakturuje w popularnym programie.'
 date: '2026-11-10T12:00:00+01:00'
 slug: 'ile-kosztuje-integracja-z-ksef'

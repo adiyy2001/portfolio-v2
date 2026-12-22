@@ -1,5 +1,6 @@
 ---
 title: 'Jak pojawić się w Google Maps: wizytówka firmy, opinie i podstrony usług'
+seoTitle: 'Jak pojawić się w Google Maps: wizytówka firmy i opinie'
 description: 'Jak pojawić się w Google Maps i wyszukiwaniu lokalnym: wizytówka firmy, opinie klientów i podstrony usług. Co zrobić krok po kroku.'
 answer: 'Załóż i zweryfikuj bezpłatny Profil Firmy w Google z prawdziwymi danymi, zbieraj opinie od klientów przez link lub kod QR i dodaj na stronie osobną podstronę dla każdej usługi. Miejsca w wynikach lokalnych nie da się kupić ani o nie poprosić.'
 date: '2026-10-27T16:59:03+01:00'

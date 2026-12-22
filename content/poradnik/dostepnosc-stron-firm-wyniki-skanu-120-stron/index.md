@@ -1,6 +1,7 @@
 ---
 title: 'Dostępność stron firm z pięciu miast: wyniki skanu 120 stron (listopad 2026)'
-description: 'Wyniki własnego skanu dostępności 120 stron głównych firm lokalnych z pięciu miast: ile stron ma błędy WCAG, jakie są najczęstsze i ile ma deklarację dostępności. Metoda i ograniczenia.'
+seoTitle: 'Dostępność stron firm: wyniki skanu 120 stron z pięciu miast'
+description: 'Skan dostępności 120 stron firm lokalnych z pięciu miast: ile stron ma błędy WCAG, jakie są najczęstsze i ile ma deklarację dostępności.'
 answer: 'Przeskanowałem strony główne 120 firm lokalnych z pięciu dużych miast. Automat wykrył błędy dostępności na 117 z nich, czyli 97,5 procent, a mediana to 3 naruszone reguły na stronę. Najczęściej zawodzi kontrast tekstu (83,3 procent stron) i nazwy linków dla czytnika ekranu (66,7 procent). Deklarację dostępności znalazłem na 1 stronie.'
 date: '2026-11-10T18:00:00+01:00'
 slug: 'dostepnosc-stron-firm-wyniki-skanu-120-stron'

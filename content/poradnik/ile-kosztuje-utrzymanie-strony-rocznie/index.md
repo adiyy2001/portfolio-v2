@@ -1,5 +1,6 @@
 ---
 title: 'Ile kosztuje utrzymanie strony internetowej rocznie: domena, hosting, SSL i opieka'
+seoTitle: 'Ile kosztuje utrzymanie strony internetowej rocznie?'
 description: 'Ile kosztuje utrzymanie strony internetowej rocznie: domena, hosting, SSL i opieka. Co jest obowiązkowe, a co opcjonalne, i kiedy wybrać abonament.'
 answer: 'Domena i hosting to zwykle kilkaset złotych rocznie, SSL często jest w cenie hostingu. Opieka nad stroną zaczyna się u mnie od 300 zł netto miesięcznie, z dwiema godzinami prac. Gdy strona rzadko się zmienia, możesz płacić tylko za domenę i hosting, a prace zlecać po 140 zł netto za godzinę.'
 date: '2026-11-12T16:22:10+01:00'

@@ -183,23 +183,25 @@ const graph = ({
       },
       sameAs: ['https://maps.google.com/?cid=14709967096891217800', ...profiles],
       serviceType: serviceKeys.map(key => services[key][lang].name),
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: servicesIndex[lang].label,
-        url: url(routes.services[lang]),
-        itemListElement: serviceKeys.map(key => ({
-          '@type': 'Offer',
-          url: url(routes[`svc-${key}`][lang]),
-          priceCurrency: 'PLN',
-          price: amount(services[key][lang].price),
-          itemOffered: {
-            '@type': 'Service',
-            '@id': url(`${routes[`svc-${key}`][lang]}#service`),
-            name: services[key][lang].name,
-            description: services[key][lang].short,
-          },
-        })),
-      },
+      hasOfferCatalog: isOffer(view)
+        ? {
+            '@type': 'OfferCatalog',
+            name: servicesIndex[lang].label,
+            url: url(routes.services[lang]),
+            itemListElement: serviceKeys.map(key => ({
+              '@type': 'Offer',
+              url: url(routes[`svc-${key}`][lang]),
+              priceCurrency: 'PLN',
+              price: amount(services[key][lang].price),
+              itemOffered: {
+                '@type': 'Service',
+                '@id': url(`${routes[`svc-${key}`][lang]}#service`),
+                name: services[key][lang].name,
+                description: services[key][lang].short,
+              },
+            })),
+          }
+        : undefined,
     });
   }
   if (service) {
@@ -386,6 +388,7 @@ export default function Seo({
   `);
   const url = to => site.siteMetadata.siteUrl + withPrefix(to);
   const pair = routes[view];
+  const paired = pair && view !== 'rec';
   const blog = view === 'blog';
   const shared = !noindex;
   const canonical = pair ? pair[lang] : path;
@@ -408,9 +411,9 @@ export default function Seo({
       <link rel="icon" href={withPrefix('/favicon.svg')} type="image/svg+xml" />
       <link rel="apple-touch-icon" href={withPrefix('/apple-touch-icon.png')} />
       {canonical && <link rel="canonical" href={url(canonical)} />}
-      {pair && <link rel="alternate" hrefLang="pl" href={url(pair.pl)} />}
-      {pair && <link rel="alternate" hrefLang="en" href={url(pair.en)} />}
-      {pair && <link rel="alternate" hrefLang="x-default" href={url(pair.pl)} />}
+      {paired && <link rel="alternate" hrefLang="pl" href={url(pair.pl)} />}
+      {paired && <link rel="alternate" hrefLang="en" href={url(pair.en)} />}
+      {paired && <link rel="alternate" hrefLang="x-default" href={url(pair.pl)} />}
       {blog && (
         <link
           rel="alternate"

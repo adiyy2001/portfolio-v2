@@ -4,7 +4,7 @@ import Contents, { withAnchors } from '../components/contents';
 import Hero from '../components/hero';
 import Seo from '../components/seo';
 import { postDate, postPath } from '../components/posts';
-import { blogPath, routes, tie } from '../i18n';
+import { blogPath, routes, signedTitle, tie } from '../i18n';
 
 const focusableCode = html => html.replace(/<pre(?=[\s>])/g, '<pre tabindex="0"');
 
@@ -77,7 +77,7 @@ export const Head = ({ data }) => {
       lang="en"
       view="blog"
       path={postPath(post.slug)}
-      title={`${post.title}, Adrian Turbiński`}
+      title={signedTitle(post.title)}
       description={post.description}
       post={{
         headline: post.title,

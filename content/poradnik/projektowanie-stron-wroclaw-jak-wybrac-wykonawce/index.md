@@ -1,5 +1,6 @@
 ---
 title: 'Projektowanie stron we Wrocławiu: jak wybrać wykonawcę i ocenić ofertę'
+seoTitle: 'Projektowanie stron Wrocław: jak wybrać wykonawcę i ofertę'
 description: 'Projektowanie stron we Wrocławiu: jak wybrać wykonawcę, co sprawdzić w ofercie, od czego zależy cena i ile trwa realizacja strony firmowej.'
 answer: 'Wybierz wykonawcę, który pokaże działające strony, poda zakres i cenę na piśmie oraz termin liczony od dostarczenia treści. U mnie strona firmowa do 5 podstron kosztuje od 3 500 zł netto i powstaje w 2 do 4 tygodni. Spotkanie we Wrocławiu pomaga, ale nie jest konieczne.'
 date: '2026-11-25T20:01:36+01:00'

@@ -101,7 +101,7 @@ export const services = {
       title: 'Apps | made to order.',
       seoTitle: 'Custom web applications, Wrocław, Adrian Turbiński',
       description:
-        'Custom web applications for companies in Poland and the EU: client portals, booking, internal tools. Front end, back end and deployment from one developer, from PLN 18,000 net.',
+        'Custom web applications for companies in Poland and the EU: client portals, booking, internal tools. From one developer, from PLN 18,000 net.',
       lead: 'A client portal, a booking system or a tool that replaces the spreadsheet passed around by email. I build the whole thing: interface, server, database and deployment.',
       body: 'I write Angular and TypeScript, the server in Node.js, data in PostgreSQL. I have built apps since 2019, including ones where a single screen draws hundreds of elements.',
       price: 'from PLN 18,000',
@@ -637,7 +637,7 @@ export const services = {
       sr: '',
       kicker: 'From product to checkout',
       title: 'Online stores | in Wrocław.',
-      seoTitle: 'Online stores in Wrocław, building an e-commerce shop, Adrian Turbiński',
+      seoTitle: 'Online stores in Wrocław, e-commerce shop, Adrian Turbiński',
       description:
         'Online stores for companies in Wrocław and across Poland: product page, cart, checkout, WCAG 2.1 AA. From PLN 4,500 net, written quote in two working days.',
       lead: 'An online shop for companies in Wrocław and across Poland, from the product page through the cart to the checkout. Prices start at PLN 4,500 net and depend on the number of products and variants, payments, delivery and accounting. You get a written quote in two working days.',
@@ -724,7 +724,7 @@ export const services = {
       scan: 'Zrób darmowy skan',
       seoTitle: 'Audyt dostępności WCAG strony, cena, Wrocław, Adrian Turbiński',
       description:
-        'Audyt WCAG 2.1 AA i dostępności cyfrowej stron internetowych i aplikacji: test z klawiaturą i czytnikiem ekranu, raport z poprawkami, Europejski akt o dostępności. Cena od 1 900 zł netto.',
+        'Audyt WCAG 2.1 AA stron i aplikacji od 1 900 zł netto: test z klawiaturą i czytnikiem ekranu, raport z poprawkami, Europejski akt o dostępności.',
       lead: 'Sprawdzam stronę albo aplikację pod WCAG 2.1 na poziomie AA i poprawiam to, co znajdę. Po teście automatem siadam do klawiatury i czytnika ekranu.',
       body: 'Robiłem to w interfejsach pełnych diagramów i tabel, gdzie automat nie widzi połowy problemów. Raport piszę tak, żeby programista wiedział, co zmienić, a zarząd, co jest pilne.',
       price: 'od 1 900 zł',
@@ -794,7 +794,7 @@ export const services = {
       title: 'Accessibility | for every figure.',
       seoTitle: 'WCAG accessibility audit and fixes, Adrian Turbiński',
       description:
-        'WCAG 2.1 AA accessibility audits for sites and apps: keyboard and screen reader testing, a report with fixes, help with the European Accessibility Act. From PLN 1,900 net.',
+        'WCAG 2.1 AA audits for sites and apps from PLN 1,900 net: keyboard and screen reader testing, a report with fixes, European Accessibility Act.',
       lead: 'I check a site or an app against WCAG 2.1 level AA and fix what I find. After the automated scan I go through it with a keyboard and a screen reader.',
       body: "I've done it in interfaces full of diagrams and tables, where automated tools miss half the problems. I write the report so a developer knows what to change and management knows what is urgent.",
       price: 'from PLN 1,900',
@@ -862,7 +862,7 @@ export const services = {
       title: 'Utrzymanie | i poprawki.',
       seoTitle: 'Opieka nad stroną www i aplikacją, cennik, Adrian Turbiński',
       description:
-        'Opieka nad stroną internetową i utrzymanie aplikacji webowych: aktualizacje, migracje Angulara, poprawki błędów, kopie zapasowe i nowe funkcje. Od 300 zł netto miesięcznie.',
+        'Opieka nad stroną internetową i aplikacją od 300 zł netto miesięcznie: aktualizacje, poprawki błędów, kopie zapasowe, migracje Angulara, nowe funkcje.',
       lead: 'Aktualizacje, poprawki błędów, kopie zapasowe i nowe funkcje. Także w aplikacjach, których nie pisałem, i w starszych wersjach Angulara.',
       body: 'Zaczynam od przeglądu kodu i listy ryzyk, żeby było jasne, co jest pilne, a co może poczekać. Potem pracujemy w stałym, miesięcznym rytmie.',
       price: 'od 300 zł',
@@ -989,7 +989,7 @@ export const automation = {
       title: 'Automatyzacja | bez ręcznej roboty.',
       seoTitle: 'Automatyzacja procesów, n8n, cena, Wrocław, Adrian Turbiński',
       description:
-        'Automatyzacja procesów w małej i średniej firmie: faktury z maila do księgowości, zapytania do CRM, raporty z kilku systemów. n8n na serwerze klienta albo własny kod. Od 3 500 zł netto, opieka od 300 zł miesięcznie.',
+        'Automatyzacja procesów w firmie od 3 500 zł netto: faktury z maila do księgowości, zapytania do CRM, raporty z kilku systemów. n8n albo własny kod.',
       lead: 'Faktury z maila same trafiają do księgowości. Zapytanie z formularza ląduje w CRM i dostaje odpowiedź. Raport z trzech systemów składa się sam w poniedziałek rano. Buduję to w n8n na twoim serwerze albo we własnym kodzie, kiedy n8n nie wystarcza.',
       body: 'Przed wdrożeniem mierzymy, ile minut zajmuje jedna operacja ręcznie. Po wdrożeniu liczymy, ile operacji poszło samo i ile razy ktoś musiał wkroczyć. Pracuję na danych osobowych tylko z umową powierzenia, a modele językowe wybieram z rezydencją danych w Unii.',
       price: 'od 3 500 zł',
@@ -1103,9 +1103,9 @@ export const automation = {
       name: 'Process automation',
       short: 'Invoices, email, reports and data between systems without retyping.',
       title: 'Automation | without the hand work.',
-      seoTitle: 'Business process automation with n8n and custom code, Adrian Turbiński',
+      seoTitle: 'Business process automation: n8n and custom code',
       description:
-        'Process automation for small and medium companies: invoices from email to accounting, enquiries into the CRM, reports from several systems. n8n on your server or custom code. From PLN 3,500 net, care from PLN 300 a month.',
+        'Process automation from PLN 3,500 net: invoices from email to accounting, enquiries into the CRM, reports from several systems. n8n or custom code.',
       lead: 'Invoices from email land in accounting on their own. An enquiry from the form goes into the CRM and gets a reply. A report from three systems builds itself on Monday morning. I build it in n8n on your server, or in custom code when n8n is not enough.',
       body: 'Before the build we time how long one operation takes by hand. After it we count how many ran on their own and how often someone had to step in. Personal data goes only under a data processing agreement, and I pick language models with EU data residency.',
       price: 'from PLN 3,500',
@@ -1224,7 +1224,7 @@ export const automation = {
       title: 'KSeF i integracje | bez przepisywania.',
       seoTitle: 'Integracja KSeF ze sklepem i ERP, cena, Wrocław, Adrian Turbiński',
       description:
-        'Integracja KSeF z własnym systemem, sklepem internetowym, ERP albo Odoo oraz integracje między systemami firmy. Wysyłka i odbiór faktur, tryb offline24, kody QR. Od 6 000 zł netto, opieka od 300 zł miesięcznie.',
+        'Integracja KSeF z własnym systemem, sklepem, ERP albo Odoo od 6 000 zł netto. Wysyłka i odbiór faktur, tryb offline24, kody QR, integracje systemów.',
       lead: 'Faktura wystawiona w twoim systemie sama trafia do KSeF i wraca z numerem i kodem QR. Zamówienie ze sklepu ląduje w magazynie i w księgowości bez przepisywania. Łączę systemy, które już masz, zamiast zmuszać cię do zmiany programu.',
       body: 'Integracje robię od 2019 roku: Node.js, Java, PostgreSQL, Oracle, Odoo. Dla krawieckiej firmy TailorCloth zbudowałem na Odoo obsługę magazynu i faktur. KSeF 2.0 znam od strony API: uwierzytelnienie, schemat FA(3), tryb offline24, obsługa błędów.',
       price: 'od 6 000 zł',
@@ -1343,10 +1343,9 @@ export const automation = {
       short:
         'Your shop, ERP, accounting and own system connected to KSeF e-invoicing and to each other.',
       title: 'KSeF and integrations | without retyping.',
-      seoTitle:
-        'KSeF e-invoicing and system integrations for companies in Poland, Adrian Turbiński',
+      seoTitle: 'KSeF e-invoicing and system integrations in Poland',
       description:
-        'Integration of the Polish KSeF e-invoicing system with your own software, online shop, ERP or Odoo, and integrations between company systems. Sending and receiving invoices, offline24 mode, QR codes. From PLN 6,000 net.',
+        'KSeF e-invoicing integration with your own software, online shop, ERP or Odoo from PLN 6,000 net. Sending and receiving invoices, offline24 mode, QR codes.',
       lead: 'An invoice issued in your system goes to KSeF on its own and comes back with its number and QR code. An order from the shop lands in the warehouse and in accounting without retyping. I connect the systems you already have instead of making you switch.',
       body: 'I have built integrations since 2019: Node.js, Java, PostgreSQL, Oracle, Odoo. For the tailoring company TailorCloth I built warehouse and invoice handling on Odoo. I know KSeF 2.0 from the API side: authentication, the FA(3) schema, offline24 mode, error handling.',
       price: 'from PLN 6,000',
@@ -1472,7 +1471,7 @@ export const automation = {
       title: 'Asystent AI | na stronę firmy.',
       seoTitle: 'Asystent AI i chatbot na stronę, cena, Wrocław, Adrian Turbiński',
       description:
-        'Asystent AI na stronę firmy: odpowiada z bazy wiedzy, zapisuje na termin, zbiera zapytania i przekazuje rozmowę człowiekowi. Przedstawia się jako AI zgodnie z AI Act, dane w Unii, WCAG 2.1 AA. Od 5 000 zł netto plus od 300 zł miesięcznie.',
+        'Asystent AI na stronę firmy od 5 000 zł netto plus od 300 zł miesięcznie: odpowiada z bazy wiedzy, zapisuje na termin, przekazuje rozmowę człowiekowi.',
       lead: 'Klient pyta o cenę o 22:40 i dostaje odpowiedź z twojego cennika. Zapisuje się na termin bez telefonu. Gdy pytanie wykracza poza bazę wiedzy, asystent mówi to wprost i przekazuje rozmowę tobie. Od pierwszego zdania wiadomo, że to AI.',
       body: 'Asystent odpowiada tylko z treści, które mu dasz: strona, cennik, FAQ, regulamin. Nie zmyśla, bo przy braku odpowiedzi ma oddać głos człowiekowi. Modele działają z rezydencją danych w Unii, umowę powierzenia podpisujemy, a log rozmów zostaje u ciebie. Widget działa z klawiatury i czytnika ekranu.',
       price: 'od 5 000 zł',
@@ -1596,10 +1595,9 @@ export const automation = {
       name: 'AI website assistant',
       short: 'Answers from your knowledge base, books appointments and hands the chat to a person.',
       title: 'AI assistant | for a company website.',
-      seoTitle:
-        'AI website assistant and chatbot with bookings and a knowledge base, Adrian Turbiński',
+      seoTitle: 'AI website assistant with bookings and a knowledge base',
       description:
-        'An AI assistant for a company website: answers from your knowledge base, books appointments, collects enquiries and hands the chat to a person. Says it is AI as the EU AI Act requires, data in the EU, WCAG 2.1 AA. From PLN 5,000 net plus from PLN 300 a month.',
+        'AI assistant for a company website from PLN 5,000 net plus from PLN 300 a month: answers from your knowledge base, books appointments, hands chats over.',
       lead: 'A customer asks about a price at 10:40 pm and gets an answer from your price list. They book an appointment without a phone call. When a question goes beyond the knowledge base, the assistant says so and hands the chat to you. From the first line it is clear this is AI.',
       body: 'The assistant answers only from the content you give it: the website, price list, FAQ, terms. It does not make things up, because when it has no answer it hands over to a person. Models with EU data residency, a data processing agreement, the chat log stays with you. The widget works with a keyboard and a screen reader.',
       price: 'from PLN 5,000',
@@ -1733,7 +1731,7 @@ export const servicesIndex = {
     title: 'Usługi | i cennik.',
     seoTitle: 'Cennik: strony, aplikacje, KSeF, WCAG, Wrocław, Adrian Turbiński',
     description:
-      'Usługi programisty freelancera z Wrocławia: aplikacje webowe, strony internetowe, sklepy internetowe, automatyzacja procesów, integracje i KSeF, asystent AI, audyt dostępności WCAG i utrzymanie. Ceny od, netto, faktura B2B.',
+      'Usługi i ceny od, netto: strony internetowe, sklepy, aplikacje webowe, automatyzacja, KSeF, asystent AI, audyt WCAG i utrzymanie. Freelancer z Wrocławia.',
     lead: 'Osiem rzeczy, które robię dla firm. Ceny to punkt startowy dla typowego zakresu, dokładną wycenę dostajesz na piśmie po rozmowie.',
     rate: '160 zł / godz.',
     rateNote: 'netto, prace rozliczane godzinowo',
@@ -1744,9 +1742,9 @@ export const servicesIndex = {
   },
   en: {
     title: 'Services | and prices.',
-    seoTitle: 'Services and prices: web apps, websites, automation, KSeF, WCAG, Adrian Turbiński',
+    seoTitle: 'Services and prices: websites, web apps, KSeF, WCAG',
     description:
-      'Services of a freelance developer from Wrocław: web applications, websites, online stores, process automation, integrations and KSeF e-invoicing, AI assistants, WCAG accessibility audits and maintenance. Starting prices, net, B2B invoice.',
+      'Services and starting prices, net: websites, online stores, web apps, automation, KSeF, AI assistants, WCAG audits and maintenance. Freelancer, Wrocław.',
     lead: 'Eight things I do for companies. The prices are a starting point for a typical scope, you get an exact written quote after a call.',
     rate: 'PLN 160 / hour',
     rateNote: 'net, for hourly work',

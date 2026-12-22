@@ -156,3 +156,10 @@ const orphan = /(^|\s)([A-Za-zĄąĆćĘęŁłŃńÓóŚśŹźŻż])\s/g;
 export function tie(text) {
   return text.replace(orphan, '$1$2 ').replace(orphan, '$1$2 ');
 }
+
+const titleMax = 65;
+
+export const signedTitle = title => {
+  const signed = `${title}, Adrian Turbiński`;
+  return signed.length <= titleMax ? signed : title;
+};

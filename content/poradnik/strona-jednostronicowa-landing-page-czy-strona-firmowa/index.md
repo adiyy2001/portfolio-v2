@@ -1,5 +1,6 @@
 ---
 title: 'Strona jednostronicowa, landing page czy strona firmowa: co lepiej sprzedaje?'
+seoTitle: 'Strona jednostronicowa, landing page czy strona firmowa?'
 description: 'Strona jednostronicowa, landing page czy strona firmowa? Wyjaśniam różnice i podpowiadam, który typ strony wybrać dla swojej firmy.'
 answer: 'Jedna usługa i jedno działanie, na przykład telefon lub formularz, wystarczą do strony jednostronicowej albo landing page. Kilka usług i klienci szukający w Google różnych fraz wymagają strony firmowej. Strona do 5 podstron kosztuje u mnie od 3 500 zł netto.'
 date: '2026-11-04T20:02:50+01:00'

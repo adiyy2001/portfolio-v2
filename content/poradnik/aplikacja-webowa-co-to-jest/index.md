@@ -1,5 +1,6 @@
 ---
 title: 'Aplikacja webowa: co to jest i czym różni się od strony internetowej?'
+seoTitle: 'Aplikacja webowa: co to jest i czym różni się od strony?'
 description: 'Aplikacja webowa, co to jest, czym różni się od strony internetowej i od aplikacji mobilnej. Przykłady aplikacji webowych dla firm, ceny i czas realizacji.'
 answer: 'Aplikacja webowa to program, który działa w przeglądarce, bez instalowania czegokolwiek. Strona internetowa głównie pokazuje treści, a w aplikacji webowej ludzie pracują: logują się, wprowadzają dane, obsługują zamówienia albo rezerwacje. Przykłady to bankowość internetowa, poczta w przeglądarce albo panel klienta w firmie.'
 date: '2026-10-26T21:05:00+01:00'

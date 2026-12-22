@@ -1,6 +1,7 @@
 ---
 title: 'Jak połączyć własny program albo sklep z KSeF: API, tokeny, certyfikaty i tryby offline'
-description: 'Jak podłączyć własny system do KSeF przez API 2.0: token czy certyfikat, struktura FA(3), środowiska testowe, limity, tryby offline i kody QR. Stan na listopad 2026.'
+seoTitle: 'Jak połączyć własny program z KSeF: API, tokeny, certyfikaty'
+description: 'Jak podłączyć własny system do KSeF przez API 2.0: token czy certyfikat, struktura FA(3), limity, tryby offline i kody QR.'
 answer: 'Własny program albo sklep łączy się z KSeF przez publiczne API 2.0. Potrzebujesz tokena albo certyfikatu KSeF, faktur zapisanych w strukturze FA(3) i testów na środowisku testowym. Jeśli system ma wystawiać faktury także bez połączenia z KSeF, dochodzi drugi certyfikat i dwa kody QR.'
 date: '2026-11-10T12:30:00+01:00'
 slug: 'jak-polaczyc-wlasny-program-z-ksef'

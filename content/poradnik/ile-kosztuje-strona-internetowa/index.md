@@ -1,6 +1,6 @@
 ---
 title: 'Ile kosztuje strona internetowa w 2026 roku?'
-description: 'Ile kosztuje strona internetowa dla firmy, ile jej utrzymanie, a ile strona na WordPressie albo ze sklepem. Konkretne ceny od programisty z Wrocławia i to, co na nie wpływa.'
+description: 'Ile kosztuje strona internetowa dla firmy, sklep i utrzymanie. Konkretne ceny od programisty z Wrocławia i to, co na nie wpływa.'
 answer: 'Ile kosztuje strona internetowa? U mnie strona firmowa do 5 podstron kosztuje od 3 500 zł netto, a strona z blogiem albo w kilku językach od 7 000 zł netto. Do tego dochodzi domena z hostingiem, zwykle kilkaset złotych rocznie, i opcjonalna opieka od 300 zł netto miesięcznie.'
 date: '2026-10-26T21:00:00+01:00'
 slug: 'ile-kosztuje-strona-internetowa'

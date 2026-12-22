@@ -11,6 +11,7 @@ exports.createSchemaCustomization = ({ actions }) => {
     }
     type MarkdownRemarkFrontmatter {
       title: String
+      seoTitle: String
       slug: String
       tags: [String]
       showInProjects: Boolean

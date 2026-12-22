@@ -9,7 +9,7 @@ import Seo from '../components/seo';
 import Split from '../components/split';
 import { postDate } from '../components/posts';
 import { quoteId } from '../components/quote';
-import { routes, tie } from '../i18n';
+import { routes, signedTitle, tie } from '../i18n';
 import { services } from '../services';
 
 export default function GuidePost({ data }) {
@@ -82,7 +82,7 @@ export const Head = ({ data }) => {
       lang="pl"
       view="guide"
       path={guidePostPath(post.slug)}
-      title={`${post.title}, Adrian Turbiński`}
+      title={signedTitle(post.seoTitle ?? post.title)}
       description={post.description}
       post={{
         headline: post.title,
@@ -103,6 +103,7 @@ export const query = graphql`
       timeToRead
       frontmatter {
         title
+        seoTitle
         description
         answer
         service
