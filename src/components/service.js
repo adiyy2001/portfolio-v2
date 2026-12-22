@@ -14,7 +14,7 @@ import { briefPath, routes, scanPath, tie } from '../i18n';
 import { phone, serviceKeys, services, servicesIndex } from '../services';
 import Proof from './proof';
 import Quick from './quick';
-import { quoteId, shortQuoteId } from './quote';
+import Quote, { quoteId, shortQuoteId } from './quote';
 
 const copy = {
   pl: {
@@ -32,6 +32,7 @@ const copy = {
     rackLead: 'Ceny od, netto, dla typowego zakresu. Dokładną wycenę dostajesz na piśmie.',
     all: 'Wszystkie usługi i ceny',
     price: 'Cena',
+    time: 'Termin',
     packagesTitle: 'Pakiety.',
     popular: 'Najczęściej',
     excludedTitle: 'Poza ceną',
@@ -55,6 +56,7 @@ const copy = {
     rackLead: 'Starting prices, net, for a typical scope. You get an exact written quote.',
     all: 'All services and prices',
     price: 'Price',
+    time: 'Delivery',
     packagesTitle: 'Packages.',
     popular: 'Most often',
     excludedTitle: 'Not in the price',
@@ -372,9 +374,10 @@ export function ServicesIndex({ lang }) {
   );
 }
 
-export default function Service({ id, lang }) {
+export default function Service({ id, lang, layout = 'slip' }) {
   const s = services[id][lang];
   const t = copy[lang];
+  const slip = layout === 'slip';
   return (
     <>
       <Hero
@@ -383,23 +386,45 @@ export default function Service({ id, lang }) {
         kicker={s.kicker}
         title={s.title}
         size="work"
-        className="hero--landing"
-        titleClass="title--landing"
+        className={slip ? 'hero--front hero--slip hero--service' : 'hero--landing'}
+        titleClass={slip ? 'title--front' : 'title--landing'}
         aside={
-          <div className="tags svc-price" role="group" aria-label={t.price}>
-            <div className="tags__stack">
-              <PriceTag s={s} />
+          slip ? (
+            <div className="hero__aside">
+              <Quote lang={lang} service={id} short />
             </div>
-          </div>
+          ) : (
+            <div className="tags svc-price" role="group" aria-label={t.price}>
+              <div className="tags__stack">
+                <PriceTag s={s} />
+              </div>
+            </div>
+          )
         }>
-        <p className="lead" data-rise style={{ '--r': 0 }}>
-          {tie(s.lead)}
-        </p>
+        {slip && (
+          <dl className="gauge">
+            <div className="gauge__row">
+              <dt>{t.price}</dt>
+              <dd>
+                <strong>{tie(s.price)}</strong> {tie(s.priceNote)}
+              </dd>
+            </div>
+            <div className="gauge__row">
+              <dt>{t.time}</dt>
+              <dd>{tie(s.time)}</dd>
+            </div>
+          </dl>
+        )}
+        <p className="lead">{tie(s.lead)}</p>
         <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} />
       </Hero>
-      <Quick lang={lang} service={id}>
+      {slip ? (
         <Proof lang={lang} />
-      </Quick>
+      ) : (
+        <Quick lang={lang} service={id}>
+          <Proof lang={lang} />
+        </Quick>
+      )}
       {id === 'apps' && <Scene lang={lang} />}
       <section className="paper fit" aria-labelledby="svc-in-h">
         <div className="fit__grid">

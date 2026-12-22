@@ -26,9 +26,7 @@ const copy = {
     lead: [
       'Strona do 5 podstron ',
       'od 3 500 zł netto',
-      ', sklep ',
-      'od 4 500 zł netto',
-      '. Wycenę na piśmie dostajesz w dwa dni robocze.',
+      ', w cenie projekt, SEO i wizytówka Google. Wycenę na piśmie dostajesz w dwa dni robocze.',
     ],
     cta: 'Wyceń projekt',
     call: `Zadzwoń: ${phone.label}`,
@@ -48,9 +46,7 @@ const copy = {
     lead: [
       'A site of up to 5 pages ',
       'from PLN 3,500 net',
-      ', an online shop ',
-      'from PLN 4,500 net',
-      '. You get a written quote in two working days.',
+      ', with design, SEO and a Google Business Profile included. You get a written quote in two working days.',
     ],
     cta: 'Get a quote',
     call: `Call ${phone.intl}`,

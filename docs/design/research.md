@@ -10,7 +10,7 @@ Stan na 22.12.2026. Pełne notatki: `~/reports/adrianturbinski/redesign-2026-12-
 | Liczba pól waży więcej niż liczba kroków | [Baymard, kasy sklepów](https://baymard.com/research-articles/checkout-flow-average-form-fields) | A, inny typ formularza | krótki formularz bez podziału na kroki |
 | Przyklejony pasek nie może zasłaniać pola z fokusem | [WCAG 2.2, 2.4.11](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html) | A | pasek kontaktu chowa się przy formularzu |
 | Konkurenci z Wrocławia mają miasto w tytule lub nagłówku (6 z 6), oceny lub liczby (5 z 6), czas odpowiedzi (5 z 6) | notatka 01 | C | miasto nad nagłówkiem i w tytule, 5,0 z 4 opinii, „dwa dni robocze” przy formularzu |
-| Jawne ceny nas wyróżniają, ale progi wejścia konkurencji bywają niższe | notatki 01 i 02 | C | ceny na pierwszym ekranie, wyjaśnione co jest w cenie; progów nie zmieniam |
+| Jawne ceny nas nie wyróżniają: pokazują je 4 z 6 sprawdzonych konkurentów, a progi wejścia bywają niższe | weryfikacja 14 (obaliła wcześniejsze twierdzenie) | B | na pierwszym ekranie obok ceny to, co jest w cenie; progów nie zmieniam |
 | Żaden sprawdzony konkurent nie łączy podpisanej opinii z mierzalnym wynikiem | notatki 01 i 02 | C | opinie z nazwą firmy obok realizacji z pomiarem przed i po |
 | Firmy pytają, co obejmuje cena, kto ma domenę i dostępy, co z poprawkami i zaliczką | notatka 04 | C | na cenę i własność odpowiadamy; zaliczka i gwarancja to decyzja właściciela |
 | Wyniki FAQ w Google już się nie pokazują | notatka 06, wpis Google z maja 2026 | A | pytania zostają dla ludzi, nie liczymy na dodatkowe miejsce w wynikach |
