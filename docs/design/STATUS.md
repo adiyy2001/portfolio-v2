@@ -39,3 +39,8 @@ Profil Google, 22.12.2026: 4 opinie, 5,0. Na stronie wolno pokazać dwie z nazw�
 
 ## Wybór układu
 Symulacja na zrzutach, 4 role, wersje bez etykiet: metki cen 4,5 na 5 za zrozumiałość, karta zlecenia 3,75, przymiarka 3,25, wersja dotychczasowa 2,5. Wydany układ łączy metki z kartą zlecenia. Na stronie usługi wygrała tabela miar z kartą: przycisk na 541 px zamiast 935 px przy 1440 px szerokości.
+
+## Decyzje właściciela, 22.12.2026 po południu
+
+- Skaner wraca do menu w polskiej wersji i dostaje własny pas na stronie głównej, pod cennikiem.
+- Realizacja Psi Pawer pokazana w całości: nazwa, logo, zdjęcia i telefon jak na stronie klientki. Cofa to maskowanie z 17 i 18.12.2026. Adres podstrony bez zmian.

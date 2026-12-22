@@ -32,6 +32,7 @@ export const ui = {
     menuServices: 'Usługi',
     menuWork: 'Realizacje',
     menuContact: 'Kontakt',
+    menuScan: 'Skaner',
     edFor: 'Szyte dla:',
     edRec: 'rekrutera',
     edCli: 'klienta',

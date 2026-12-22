@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'gatsby';
 import { useGuides } from './guides';
 import { usePosts } from './posts';
-import { blogPath, guidePath, routes, ui } from '../i18n';
+import { blogPath, guidePath, routes, scanPath, ui } from '../i18n';
 import { letters, needle } from '../wordmark';
 
 export default function Header({ lang, view }) {
@@ -52,6 +52,15 @@ export default function Header({ lang, view }) {
               {t.menuWork}
             </Link>
           </>
+        )}
+        {client && t.menuScan && (
+          <Link
+            className="top__blog"
+            to={scanPath}
+            data-cta="nav-scan"
+            aria-current={view === 'scan' ? 'page' : undefined}>
+            {t.menuScan}
+          </Link>
         )}
         {showGuide && (
           <Link

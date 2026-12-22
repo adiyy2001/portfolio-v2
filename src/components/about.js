@@ -65,7 +65,7 @@ const copy = {
       },
       {
         to: '/archive/behawiorystka-psow/',
-        name: 'Behawiorystka psów',
+        name: 'Psi Pawer',
         place: 'Wrocław',
         short: 'Przeróbka strony na Wixie: nowy krój, czytelna oferta i pomiary przed i po.',
         meta: 'behawiorystka psów',
@@ -125,7 +125,7 @@ const copy = {
       },
       {
         to: '/archive/behawiorystka-psow/',
-        name: 'Dog behaviourist',
+        name: 'Psi Pawer',
         place: 'Wrocław',
         short:
           'A rework of a website on Wix: a new typeface, a clear offer and measurements before and after. The page is in Polish.',

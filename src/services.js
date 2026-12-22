@@ -306,7 +306,7 @@ export const services = {
           lead: 'Realizacje dla firm z Wrocławia:',
           items: [
             ['ReWektor', '/archive/rewektor/'],
-            ['Behawiorystka psów', '/archive/behawiorystka-psow/'],
+            ['Psi Pawer', '/archive/behawiorystka-psow/'],
             ['Enter Auto', '/archive/enterauto/'],
           ],
         },

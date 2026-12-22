@@ -6,7 +6,9 @@ import Split from './split';
 import { routes, tie } from '../i18n';
 import { duration, ease, instant, spring } from '../motion';
 
-const media = name => withPrefix(`/media/behawiorystka/${name}`);
+const media = name => withPrefix(`/media/psipawer/${name}`);
+
+const live = 'https://psipawer.wixsite.com/psi-pawer';
 
 const rows = [
   {
@@ -55,15 +57,15 @@ const rows = [
 const labels = [
   {
     side: 'Stara metka',
-    title: '[nazwa] | szkolenie psów | konsultacje behawioralne | Wrocław, Poland',
-    desc: '[nazwa] - Twoja droga do zrozumienia i wsparcia Twojego psa (szkolenie psów, psie przedszkole, treningi indywidualne i grupowe). Certyfikowana trenerka i behawiorystka…',
+    title: 'Psi Pawer | szkolenie psów | konsultacje behawioralne | Wrocław, Poland',
+    desc: 'Psi Pawer - Twoja droga do zrozumienia i wsparcia Twojego psa (szkolenie psów, psie przedszkole, treningi indywidualne i grupowe). Certyfikowana trenerka i behawiorystka…',
     count: '71 znaków tytułu, 375 znaków opisu',
     data: 'Dane strukturalne: LocalBusiness tylko na stronie głównej',
   },
   {
     side: 'Nowa metka',
-    title: 'Szkolenie psów i behawiorystka, Wrocław | [nazwa]',
-    desc: '[imię i nazwisko], behawiorystka psów. Pracuję we Wrocławiu i okolicach z psami agresywnymi, lękliwymi i nadmiernie pobudliwymi oraz prowadzę zajęcia.',
+    title: 'Szkolenie psów i behawiorystka, Wrocław | Psi Pawer',
+    desc: 'Joanna Kostrzanowska, behawiorystka psów. Pracuję we Wrocławiu i okolicach z psami agresywnymi, lękliwymi i nadmiernie pobudliwymi oraz prowadzę zajęcia.',
     count: '51 znaków tytułu, 153 znaki opisu',
     data: 'Dane strukturalne: osoba i 12 usług z cenami',
   },
@@ -75,9 +77,9 @@ const pairs = [
     before: 'tel-home-przed.webp',
     after: 'tel-home-po.webp',
     altBefore:
-      'Stara strona główna na telefonie: zamazane logo, ikony mediów, hasło firmy i przycisk Zadzwoń',
+      'Stara strona główna na telefonie: logo, ikony mediów, hasło Psi Pawer zamieniam problemy w wyzwania i przycisk Zadzwoń',
     altAfter:
-      'Nowa strona główna na telefonie: duży nagłówek o pracy z trudnymi psami, przycisk Umów konsultację i zamazany numer telefonu',
+      'Nowa strona główna na telefonie: nagłówek Pracuję z wariatami, dla których często jestem ostatnią szansą, przycisk Umów konsultację i numer telefonu',
   },
   {
     name: 'Konsultacja, telefon',
@@ -85,7 +87,7 @@ const pairs = [
     after: 'tel-konsultacja-po.webp',
     altBefore: 'Stara strona konsultacji na telefonie: długi wyjustowany tekst, ceny na samym dole',
     altAfter:
-      'Nowa strona konsultacji na telefonie: dwie ramki z cenami 280 zł i 230 zł, przycisk Zapisz się i zamazany numer telefonu',
+      'Nowa strona konsultacji na telefonie: dwie ramki z cenami 280 zł i 230 zł, przycisk Zapisz się i numer telefonu',
   },
 ];
 
@@ -169,7 +171,7 @@ function Seam() {
           src={media('home-po.webp')}
           width="1200"
           height="1250"
-          alt="Nowa strona główna na komputerze: czarne kontury, różowe wstawki i duży nagłówek o pracy z trudnymi psami"
+          alt="Nowa strona główna Psi Pawer na komputerze: czarne kontury, różowe wstawki i nagłówek Pracuję z wariatami, dla których często jestem ostatnią szansą"
           fetchpriority="high"
           decoding="async"
         />
@@ -178,7 +180,7 @@ function Seam() {
           src={media('home-przed.webp')}
           width="1200"
           height="1250"
-          alt="Stara strona główna na komputerze: różowy pas z hasłem firmy, trzy białe karty i drobny tekst"
+          alt="Stara strona główna Psi Pawer na komputerze: różowy pas z hasłem zamieniam problemy w wyzwania, trzy białe karty i drobny tekst"
           decoding="async"
           style={{ clipPath: clip }}
         />
@@ -274,17 +276,20 @@ export default function Alteration() {
             <span>Wszystkie projekty</span>
           </Link>
           <h1 className="title title--case alt-hero__title" id="alt-h" tabIndex={-1}>
-            <Split text="Trenerka psów." />
+            <Split text="Psi Pawer." />
           </h1>
         </div>
         <div className="alt-hero__text">
           <p className="proj__tag">Przeróbka strony</p>
-          <p className="proj__meta">{tie('Behawiorystka z Wrocławia, strona na Wixie')}</p>
+          <p className="proj__meta">{tie('Behawiorystka psów z Wrocławia, strona na Wixie')}</p>
           <p className="lead alt-hero__lead">
             {tie(
               'Starej strony nie wyrzuciłem. Wziąłem ją do przeróbki: nowy krój, czytelna oferta i lżejszy kod, dalej na Wixie.',
             )}
           </p>
+          <a className="link" href={live} target="_blank" rel="noopener noreferrer">
+            {tie('Nowa strona, adres roboczy')}
+          </a>
         </div>
         <Seam />
       </section>
@@ -317,7 +322,7 @@ export default function Alteration() {
           </p>
           <p className="alt-ticket__pin">
             {tie(
-              'Nowa wersja była mierzona na adresie roboczym, bo domena firmy nadal pokazuje starą stronę.',
+              'Nowa wersja była mierzona na adresie roboczym, bo domena psipawer.pl nadal pokazuje starą stronę.',
             )}
           </p>
         </Reveal>
@@ -330,7 +335,7 @@ export default function Alteration() {
           </h2>
           <p className="sec-head__side">
             {tie(
-              'Tytuł i opis, które widać w Google. Stara metka mówiła wszystko naraz, nowa mówi kto, co i gdzie. Nazwę firmy zastąpiłem znacznikiem, liczba znaków dotyczy oryginału. Lighthouse SEO: 100 przed i 100 po.',
+              'Tytuł i opis, które widać w Google. Stara metka mówiła wszystko naraz, nowa mówi kto, co i gdzie. Lighthouse SEO: 100 przed i 100 po.',
             )}
           </p>
         </div>

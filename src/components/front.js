@@ -8,6 +8,7 @@ import Hero from './hero';
 import Magnet from './magnet';
 import Proof, { ratingDate, ratingLine } from './proof';
 import Quote, { shortQuoteId } from './quote';
+import ScanOffer from './scan-offer';
 import { PriceRack } from './service';
 import Steps from './steps';
 import Tags, { Tag } from './tags';
@@ -125,6 +126,7 @@ export default function Front({ lang }) {
       <Proof lang={lang} id={proofId[lang]} aside={<Tags lang={lang} />} />
       <Case lang={lang} />
       <PriceRack lang={lang} />
+      {lang === 'pl' && <ScanOffer />}
       <Steps lang={lang} items={services.sites[lang].steps} />
       <Wzornik lang={lang} />
       <Fit lang={lang} />
