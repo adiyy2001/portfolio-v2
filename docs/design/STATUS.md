@@ -49,4 +49,5 @@ Symulacja na zrzutach, 4 role, wersje bez etykiet: metki cen 4,5 na 5 za zrozumi
 
 - Całość weszła na produkcję jednym wydaniem. Na żywo: 76 z 76 adresów z mapy strony odpowiada, telefon, mail, zgoda i skrypty pomiarowe są w kodzie, jedno oznaczone zgłoszenie testowe z telefonu przyjęte.
 - Cofnięcie: `git revert --no-edit 2594fad..1f28c3c` i push na main, około 5 minut. Usługa formularza ma osobną kopię w `~/reports/adrianturbinski/redesign-2026-12-22/baseline/worker-quote-przed.txt`.
-- Do zrobienia: pomiar szybkości na żywo na nieobciążonym komputerze, odczyt Clarity, ponowny pomiar odpowiedzi systemów AI po 4 do 6 tygodniach.
+- Do zrobienia: pomiar PageSpeed na żywo po odnowieniu limitu, odczyt Clarity, ponowny pomiar odpowiedzi systemów AI po 4 do 6 tygodniach.
+- Szybkość starej i nowej wersji w równych warunkach (serwer domowy, telefon z wolnym łączem, mediana z 5): strona główna 604 i 628 ms, strony internetowe 560 i 572 ms do największego elementu, przesunięcia układu do 0,001. Różnica w granicach szumu.
