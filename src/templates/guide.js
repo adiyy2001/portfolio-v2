@@ -32,7 +32,7 @@ export const Head = () => (
     lang="pl"
     view="guide"
     path={guidePath}
-    title="Poradnik dla firm: strony internetowe i aplikacje webowe, Adrian Turbiński"
+    title="Poradnik dla firm: strony internetowe i aplikacje webowe"
     description="Krótkie odpowiedzi na pytania o strony internetowe i aplikacje webowe dla firm: ceny, utrzymanie, czas realizacji i wybór wykonawcy."
   />
 );

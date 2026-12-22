@@ -67,7 +67,6 @@ export default function Proof({ lang, id, aside }) {
       id={id}
       role="group"
       aria-label={t.label}>
-      {aside}
       <ul className="proof__list">
         {reviews.map(review => (
           <li className="proof__item" key={review.company}>
@@ -89,6 +88,7 @@ export default function Proof({ lang, id, aside }) {
       </ul>
       <p className="proof__source">{tie(t.source)}</p>
       <Summary lang={lang} />
+      {aside}
     </div>
   );
 }

@@ -144,7 +144,7 @@ const signalTimeline = {
     ],
   },
   en: {
-    title: 'signal-timeline: undo and branching history for NgRx SignalStore, Adrian Turbiński',
+    title: 'signal-timeline: undo and branching history for NgRx SignalStore',
     description:
       'An Angular library with undo, transactions, a branching history tree and time travel for NgRx SignalStore. Live demo, code, npm and measured numbers.',
     meta: 'Undo and history for SignalStore',

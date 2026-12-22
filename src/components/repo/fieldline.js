@@ -141,7 +141,7 @@ const fieldline = {
     ],
   },
   en: {
-    title: 'fieldline: fields around high-voltage lines in WebGPU, Adrian Turbiński',
+    title: 'fieldline: fields around high-voltage lines in WebGPU',
     description:
       'Electric and magnetic fields around high-voltage lines computed on the GPU with WebGPU: exposure contours and a phasing optimizer. Live demo, code and measured numbers.',
     meta: 'Fields around high-voltage lines',

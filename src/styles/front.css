@@ -76,6 +76,7 @@
   .hero--front {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: auto auto 1fr auto;
     column-gap: clamp(32px, 4vw, 72px);
   }
 
@@ -355,6 +356,7 @@
   }
 
   .gauge strong {
+    display: block;
     font-size: 1.25rem;
   }
 }
@@ -366,4 +368,13 @@
 .hero__aside .quote__area {
   height: 74px;
   min-height: 74px;
+}
+
+.quote .quote__field {
+  padding: 9px 12px;
+  background: rgba(59, 13, 24, 0.06);
+}
+
+.quote .quote__field:hover {
+  background: rgba(59, 13, 24, 0.09);
 }

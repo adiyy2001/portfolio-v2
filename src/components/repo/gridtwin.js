@@ -149,7 +149,7 @@ const gridtwin = {
     ],
   },
   en: {
-    title: 'gridtwin: a grid digital twin in Angular and Java, Adrian Turbiński',
+    title: 'gridtwin: a grid digital twin in Angular and Java',
     description:
       'Digital twin for a small transmission network. Single-line diagram. 3D view of the substation. AC power flow. N-1 study. Cascade study. Live demonstration with code and measured numbers.',
     meta: 'A digital twin of a transmission network',

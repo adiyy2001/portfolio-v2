@@ -139,7 +139,7 @@ const eventhorizon = {
     ],
   },
   en: {
-    title: 'eventhorizon: a black hole in WebGPU and Angular, Adrian Turbiński',
+    title: 'eventhorizon: a black hole in WebGPU and Angular',
     description:
       'A real-time WebGPU ray tracer for a Schwarzschild black hole: bent light, the photon ring and an accretion disk. Live demo, code and measured numbers.',
     meta: 'A black hole in real time',

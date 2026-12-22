@@ -143,7 +143,7 @@ const coschema = {
     ],
   },
   en: {
-    title: 'coschema: a collaborative diagram editor in Angular, Adrian Turbiński',
+    title: 'coschema: a collaborative diagram editor in Angular',
     description:
       'A real-time collaborative diagram editor: live cursors, offline editing, per-user undo and a convergence simulator. Live demo, code and measured numbers.',
     meta: 'Collaborative diagram editing',
