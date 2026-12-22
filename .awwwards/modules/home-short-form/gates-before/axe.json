@@ -1,0 +1,20 @@
+[
+  {
+    "route": "/",
+    "violations": [],
+    "focusable": 152,
+    "under24px": 19,
+    "landmarks": 4,
+    "h1": 1,
+    "skipLink": true
+  },
+  {
+    "route": "/en/",
+    "violations": [],
+    "focusable": 135,
+    "under24px": 19,
+    "landmarks": 4,
+    "h1": 1,
+    "skipLink": true
+  }
+]

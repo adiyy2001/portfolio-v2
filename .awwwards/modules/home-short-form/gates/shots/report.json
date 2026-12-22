@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "home-1440",
+    "route": "/",
+    "width": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 17422,
+    "title": "Strony internetowe i aplikacje webowe dla firm, Wrocław, Adrian Turbiński",
+    "h1": "Adrian Turbiński. Strony i sklepy internetowe we Wrocławiu.",
+    "hscroll": false,
+    "fullMode": "tiles",
+    "canvases": [],
+    "errors": []
+  },
+  {
+    "tag": "en-1440",
+    "route": "/en/",
+    "width": 1440,
+    "sw": 1440,
+    "cw": 1440,
+    "sh": 13670,
+    "title": "Freelance web developer in Wrocław: apps and sites, Adrian Turbiński",
+    "h1": "Adrian Turbiński, Websites and shops in Wrocław.",
+    "hscroll": false,
+    "fullMode": "tiles",
+    "canvases": [],
+    "errors": []
+  },
+  {
+    "tag": "home-390",
+    "route": "/",
+    "width": 390,
+    "sw": 390,
+    "cw": 390,
+    "sh": 20509,
+    "title": "Strony internetowe i aplikacje webowe dla firm, Wrocław, Adrian Turbiński",
+    "h1": "Adrian Turbiński. Strony i sklepy internetowe we Wrocławiu.",
+    "hscroll": false,
+    "fullMode": "tiles",
+    "canvases": [],
+    "errors": []
+  },
+  {
+    "tag": "en-390",
+    "route": "/en/",
+    "width": 390,
+    "sw": 390,
+    "cw": 390,
+    "sh": 15292,
+    "title": "Freelance web developer in Wrocław: apps and sites, Adrian Turbiński",
+    "h1": "Adrian Turbiński, Websites and shops in Wrocław.",
+    "hscroll": false,
+    "fullMode": "tiles",
+    "canvases": [],
+    "errors": []
+  }
+]

@@ -1,0 +1,170 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "mode": "reduced",
+    "noScroll": false,
+    "signals": {
+      "entrance": false,
+      "feedback": false,
+      "reveal": false,
+      "linked": false,
+      "responsive": false,
+      "vocabulary": false
+    },
+    "met": 0,
+    "need": 4,
+    "pass": true,
+    "canvasLive": false,
+    "entrance": {
+      "elements": 0,
+      "spreadMs": 0
+    },
+    "feedback": {
+      "elements": 0
+    },
+    "reveal": {
+      "elements": 0
+    },
+    "linked": {
+      "scrubbed": 0,
+      "scrollDriven": 0,
+      "pinned": 0
+    },
+    "responsive": {
+      "pointer": 0,
+      "ambient": 0,
+      "videos": 0
+    },
+    "kinds": [],
+    "layoutAnimations": [],
+    "movers": [],
+    "violations": []
+  },
+  {
+    "route": "/en/",
+    "width": 1440,
+    "mode": "reduced",
+    "noScroll": false,
+    "signals": {
+      "entrance": false,
+      "feedback": false,
+      "reveal": false,
+      "linked": false,
+      "responsive": false,
+      "vocabulary": false
+    },
+    "met": 0,
+    "need": 4,
+    "pass": true,
+    "canvasLive": false,
+    "entrance": {
+      "elements": 0,
+      "spreadMs": 0
+    },
+    "feedback": {
+      "elements": 0
+    },
+    "reveal": {
+      "elements": 0
+    },
+    "linked": {
+      "scrubbed": 0,
+      "scrollDriven": 0,
+      "pinned": 0
+    },
+    "responsive": {
+      "pointer": 0,
+      "ambient": 0,
+      "videos": 0
+    },
+    "kinds": [],
+    "layoutAnimations": [],
+    "movers": [],
+    "violations": []
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "mode": "reduced",
+    "noScroll": false,
+    "signals": {
+      "entrance": false,
+      "feedback": false,
+      "reveal": false,
+      "linked": false,
+      "responsive": false,
+      "vocabulary": false
+    },
+    "met": 0,
+    "need": 4,
+    "pass": true,
+    "canvasLive": false,
+    "entrance": {
+      "elements": 0,
+      "spreadMs": 0
+    },
+    "feedback": {
+      "elements": 0
+    },
+    "reveal": {
+      "elements": 0
+    },
+    "linked": {
+      "scrubbed": 0,
+      "scrollDriven": 0,
+      "pinned": 0
+    },
+    "responsive": {
+      "pointer": 0,
+      "ambient": 0,
+      "videos": 0
+    },
+    "kinds": [],
+    "layoutAnimations": [],
+    "movers": [],
+    "violations": []
+  },
+  {
+    "route": "/en/",
+    "width": 390,
+    "mode": "reduced",
+    "noScroll": false,
+    "signals": {
+      "entrance": false,
+      "feedback": false,
+      "reveal": false,
+      "linked": false,
+      "responsive": false,
+      "vocabulary": false
+    },
+    "met": 0,
+    "need": 4,
+    "pass": true,
+    "canvasLive": false,
+    "entrance": {
+      "elements": 0,
+      "spreadMs": 0
+    },
+    "feedback": {
+      "elements": 0
+    },
+    "reveal": {
+      "elements": 0
+    },
+    "linked": {
+      "scrubbed": 0,
+      "scrollDriven": 0,
+      "pinned": 0
+    },
+    "responsive": {
+      "pointer": 0,
+      "ambient": 0,
+      "videos": 0
+    },
+    "kinds": [],
+    "layoutAnimations": [],
+    "movers": [],
+    "violations": []
+  }
+]

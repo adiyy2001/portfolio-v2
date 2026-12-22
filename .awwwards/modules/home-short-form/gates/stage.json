@@ -1,0 +1,90 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "overlaps": 4,
+    "stackP90": 2,
+    "graphicShare": 0.5,
+    "typeRatio": 6.3,
+    "plainTileShare": 0.91,
+    "identicalTileShare": 0.64,
+    "tiles": 11,
+    "rotated": 3,
+    "signals": {
+      "overlap": true,
+      "layers": false,
+      "graphic": true,
+      "type": true,
+      "tiles": false,
+      "variety": false
+    },
+    "met": 3,
+    "pass": false
+  },
+  {
+    "route": "/",
+    "width": 390,
+    "overlaps": 10,
+    "stackP90": 3,
+    "graphicShare": 0.517,
+    "typeRatio": 2.68,
+    "plainTileShare": 0.8,
+    "identicalTileShare": 0.4,
+    "tiles": 5,
+    "rotated": 3,
+    "signals": {
+      "overlap": true,
+      "layers": true,
+      "graphic": true,
+      "type": true,
+      "tiles": false,
+      "variety": true
+    },
+    "met": 5,
+    "pass": true
+  },
+  {
+    "route": "/en/",
+    "width": 1440,
+    "overlaps": 4,
+    "stackP90": 2,
+    "graphicShare": 0.5,
+    "typeRatio": 7.56,
+    "plainTileShare": 0.91,
+    "identicalTileShare": 0.64,
+    "tiles": 11,
+    "rotated": 3,
+    "signals": {
+      "overlap": true,
+      "layers": false,
+      "graphic": true,
+      "type": true,
+      "tiles": false,
+      "variety": false
+    },
+    "met": 3,
+    "pass": false
+  },
+  {
+    "route": "/en/",
+    "width": 390,
+    "overlaps": 8,
+    "stackP90": 3,
+    "graphicShare": 0.53,
+    "typeRatio": 2.68,
+    "plainTileShare": 0.8,
+    "identicalTileShare": 0.4,
+    "tiles": 5,
+    "rotated": 3,
+    "signals": {
+      "overlap": true,
+      "layers": true,
+      "graphic": true,
+      "type": true,
+      "tiles": false,
+      "variety": true
+    },
+    "met": 5,
+    "pass": true
+  }
+]

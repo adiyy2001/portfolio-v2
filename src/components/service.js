@@ -11,7 +11,9 @@ import Steps from './steps';
 import { Tag } from './tags';
 import { briefPath, routes, scanPath, tie } from '../i18n';
 import { phone, serviceKeys, services, servicesIndex } from '../services';
-import { quoteId } from './quote';
+import Proof from './proof';
+import Quick from './quick';
+import { quoteId, shortQuoteId } from './quote';
 
 const copy = {
   pl: {
@@ -235,11 +237,11 @@ function PriceTag({ s, n = 0, tilt = -2 }) {
   );
 }
 
-function Contact({ lang, scan }) {
+function Contact({ lang, scan, target = quoteId[lang] }) {
   const t = copy[lang];
   return (
     <div className="cta" data-rise style={{ '--r': 1 }}>
-      <Magnet className="btn" href={`#${quoteId[lang]}`} data-cta="service-quote">
+      <Magnet className="btn" href={`#${target}`} data-cta="service-quote">
         {tie(t.write)}
       </Magnet>
       <a className="link" href={phone.href}>
@@ -342,9 +344,12 @@ export function ServicesIndex({ lang }) {
   );
 }
 
+const landing = ['sites', 'shop'];
+
 export default function Service({ id, lang }) {
   const s = services[id][lang];
   const t = copy[lang];
+  const quick = landing.includes(id);
   return (
     <>
       <Hero
@@ -353,6 +358,8 @@ export default function Service({ id, lang }) {
         kicker={s.kicker}
         title={s.title}
         size="work"
+        className={quick ? 'hero--landing' : undefined}
+        titleClass={quick ? 'title--landing' : undefined}
         aside={
           <div className="tags svc-price" role="group" aria-label={t.price}>
             <div className="tags__stack">
@@ -363,8 +370,13 @@ export default function Service({ id, lang }) {
         <p className="lead" data-rise style={{ '--r': 0 }}>
           {tie(s.lead)}
         </p>
-        <Contact lang={lang} scan={s.scan} />
+        <Contact lang={lang} scan={s.scan} target={quick ? shortQuoteId[lang] : undefined} />
       </Hero>
+      {quick && (
+        <Quick lang={lang} service={id}>
+          <Proof lang={lang} />
+        </Quick>
+      )}
       <section className="paper fit" aria-labelledby="svc-in-h">
         <div className="fit__grid">
           <div className="fit__text">

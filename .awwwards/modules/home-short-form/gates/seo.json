@@ -1,0 +1,242 @@
+[
+  {
+    "check": "robots-present",
+    "status": "PASS",
+    "detail": "",
+    "route": ""
+  },
+  {
+    "check": "robots-search-allowed",
+    "status": "PASS",
+    "detail": "search and AI search agents allowed",
+    "route": ""
+  },
+  {
+    "check": "robots-training-decision",
+    "status": "WARN",
+    "detail": "no explicit decision on AI training crawlers, see GEO in reference/cookbook/ai-search.md",
+    "route": ""
+  },
+  {
+    "check": "robots-sitemap",
+    "status": "PASS",
+    "detail": "https://adrianturbinski.pl/sitemap-index.xml",
+    "route": ""
+  },
+  {
+    "check": "sitemap-present",
+    "status": "PASS",
+    "detail": "75 URL(s)",
+    "route": ""
+  },
+  {
+    "check": "sitemap-urls-live",
+    "status": "PASS",
+    "detail": "30 checked",
+    "route": ""
+  },
+  {
+    "check": "sitemap-excludes-noindex",
+    "status": "PASS",
+    "detail": "no noindex route listed",
+    "route": ""
+  },
+  {
+    "check": "sitemap-covers-routes",
+    "status": "PASS",
+    "detail": "every tested route listed",
+    "route": ""
+  },
+  {
+    "check": "status-200",
+    "status": "PASS",
+    "detail": "200",
+    "route": "/"
+  },
+  {
+    "check": "lang",
+    "status": "PASS",
+    "detail": "pl",
+    "route": "/"
+  },
+  {
+    "check": "title",
+    "status": "WARN",
+    "detail": "73 chars",
+    "route": "/"
+  },
+  {
+    "check": "description",
+    "status": "PASS",
+    "detail": "145 chars",
+    "route": "/"
+  },
+  {
+    "check": "viewport",
+    "status": "PASS",
+    "detail": "width=device-width, initial-scale=1, shrink-to-fit=no",
+    "route": "/"
+  },
+  {
+    "check": "ui-no-long-dashes",
+    "status": "PASS",
+    "detail": "none",
+    "route": "/"
+  },
+  {
+    "check": "indexable",
+    "status": "PASS",
+    "detail": "no robots meta",
+    "route": "/"
+  },
+  {
+    "check": "canonical",
+    "status": "PASS",
+    "detail": "https://adrianturbinski.pl/",
+    "route": "/"
+  },
+  {
+    "check": "open-graph",
+    "status": "PASS",
+    "detail": "complete",
+    "route": "/"
+  },
+  {
+    "check": "h1",
+    "status": "PASS",
+    "detail": "1 h1",
+    "route": "/"
+  },
+  {
+    "check": "heading-order",
+    "status": "PASS",
+    "detail": "no skips",
+    "route": "/"
+  },
+  {
+    "check": "img-alt",
+    "status": "PASS",
+    "detail": "0 without alt",
+    "route": "/"
+  },
+  {
+    "check": "img-size",
+    "status": "PASS",
+    "detail": "0 without width and height",
+    "route": "/"
+  },
+  {
+    "check": "crawlable-links",
+    "status": "PASS",
+    "detail": "112 real links, 0 without href",
+    "route": "/"
+  },
+  {
+    "check": "content-in-initial-html",
+    "status": "PASS",
+    "detail": "163% of the rendered words are in the HTML before JS, AI crawlers do not run JS",
+    "route": "/"
+  },
+  {
+    "check": "hreflang",
+    "status": "PASS",
+    "detail": "pl, en, x-default",
+    "route": "/"
+  },
+  {
+    "check": "status-200",
+    "status": "PASS",
+    "detail": "200",
+    "route": "/en/"
+  },
+  {
+    "check": "lang",
+    "status": "PASS",
+    "detail": "en",
+    "route": "/en/"
+  },
+  {
+    "check": "title",
+    "status": "WARN",
+    "detail": "68 chars",
+    "route": "/en/"
+  },
+  {
+    "check": "description",
+    "status": "PASS",
+    "detail": "155 chars",
+    "route": "/en/"
+  },
+  {
+    "check": "viewport",
+    "status": "PASS",
+    "detail": "width=device-width, initial-scale=1, shrink-to-fit=no",
+    "route": "/en/"
+  },
+  {
+    "check": "ui-no-long-dashes",
+    "status": "PASS",
+    "detail": "none",
+    "route": "/en/"
+  },
+  {
+    "check": "indexable",
+    "status": "PASS",
+    "detail": "no robots meta",
+    "route": "/en/"
+  },
+  {
+    "check": "canonical",
+    "status": "PASS",
+    "detail": "https://adrianturbinski.pl/en/",
+    "route": "/en/"
+  },
+  {
+    "check": "open-graph",
+    "status": "PASS",
+    "detail": "complete",
+    "route": "/en/"
+  },
+  {
+    "check": "h1",
+    "status": "PASS",
+    "detail": "1 h1",
+    "route": "/en/"
+  },
+  {
+    "check": "heading-order",
+    "status": "PASS",
+    "detail": "no skips",
+    "route": "/en/"
+  },
+  {
+    "check": "img-alt",
+    "status": "PASS",
+    "detail": "0 without alt",
+    "route": "/en/"
+  },
+  {
+    "check": "img-size",
+    "status": "PASS",
+    "detail": "0 without width and height",
+    "route": "/en/"
+  },
+  {
+    "check": "crawlable-links",
+    "status": "PASS",
+    "detail": "95 real links, 0 without href",
+    "route": "/en/"
+  },
+  {
+    "check": "content-in-initial-html",
+    "status": "PASS",
+    "detail": "191% of the rendered words are in the HTML before JS, AI crawlers do not run JS",
+    "route": "/en/"
+  },
+  {
+    "check": "hreflang",
+    "status": "PASS",
+    "detail": "pl, en, x-default",
+    "route": "/en/"
+  }
+]

@@ -12,6 +12,8 @@ const mail = 'contact@adrianturbinski.pl';
 
 export const quoteId = { pl: 'wycena', en: 'quote' };
 
+export const shortQuoteId = { pl: 'wycena-krotka', en: 'quote-short' };
+
 const copy = {
   pl: {
     label: 'Formularz wyceny',
@@ -44,6 +46,8 @@ const copy = {
     codeHint: 'Jeśli masz kod od mnie, wpisz go tutaj.',
     contactError: 'Podaj e-mail albo numer telefonu, żebym mógł odpowiedzieć.',
     send: 'Wyślij zapytanie',
+    shortLabel: 'Krótki formularz kontaktu',
+    shortMessage: 'Napisz, w czym mogę pomóc',
     sending: 'Wysyłam…',
     privacy: 'Dane z formularza służą tylko do odpowiedzi na zapytanie.',
     privacyLink: 'Polityka prywatności',
@@ -79,6 +83,8 @@ const copy = {
     codeHint: 'If you have a code from me, enter it here.',
     contactError: 'Add an email or a phone number so I can reply.',
     send: 'Send the request',
+    shortLabel: 'Short contact form',
+    shortMessage: 'How can I help',
     sending: 'Sending…',
     privacy: 'Form data is used only to answer your request.',
     privacyLink: 'Privacy policy',
@@ -127,9 +133,9 @@ function Chips({ name, legend, optional, options, value, onChange }) {
   );
 }
 
-export default function Quote({ lang, service = '' }) {
+export default function Quote({ lang, service = '', short = false }) {
   const t = copy[lang];
-  const id = quoteId[lang];
+  const id = short ? shortQuoteId[lang] : quoteId[lang];
   const opened = useRef(0);
   const [picked, setPicked] = useState(services[service]?.[lang].name ?? '');
   const [budget, setBudget] = useState('');
@@ -167,7 +173,11 @@ export default function Quote({ lang, service = '' }) {
   const start = () => {
     if (opened.current) return;
     opened.current = Date.now();
-    track('form_start', { form: 'quote', page: window.location.pathname });
+    track('form_start', {
+      form: 'quote',
+      variant: short ? 'short' : 'full',
+      page: window.location.pathname,
+    });
   };
 
   const submit = async event => {
@@ -178,7 +188,12 @@ export default function Quote({ lang, service = '' }) {
     if (!reachable(contact)) {
       flushSync(() => setInvalid(true));
       form.elements.contact.focus();
-      track('form_error', { reason: 'contact', form: 'quote', page: window.location.pathname });
+      track('form_error', {
+        reason: 'contact',
+        form: 'quote',
+        variant: short ? 'short' : 'full',
+        page: window.location.pathname,
+      });
       return;
     }
     setInvalid(false);
@@ -205,6 +220,7 @@ export default function Quote({ lang, service = '' }) {
       setState('sent');
       track('generate_lead', {
         form: 'quote',
+        variant: short ? 'short' : 'full',
         service: picked || 'none',
         budget: lead.budget || 'none',
         page: lead.page,
@@ -218,12 +234,22 @@ export default function Quote({ lang, service = '' }) {
       `mailto:${mail}?subject=${encodeURIComponent(t.subject)}&body=${encodeURIComponent(body)}`,
     );
     setState('failed');
-    track('form_error', { reason: 'delivery', form: 'quote', page: lead.page });
+    track('form_error', {
+      reason: 'delivery',
+      form: 'quote',
+      variant: short ? 'short' : 'full',
+      page: lead.page,
+    });
   };
 
   if (state === 'sent') {
     return (
-      <div className="quote quote--sent" id={id} role="status" ref={sentNode} tabIndex={-1}>
+      <div
+        className={short ? 'quote quote--sent quote--short' : 'quote quote--sent'}
+        id={id}
+        role="status"
+        ref={sentNode}
+        tabIndex={-1}>
         <p className="quote__head">
           <span>{t.slip}</span>
         </p>
@@ -236,11 +262,11 @@ export default function Quote({ lang, service = '' }) {
   return (
     <form
       data-clarity-mask="True"
-      className="quote"
+      className={short ? 'quote quote--short' : 'quote'}
       id={id}
       action={endpoint}
       method="post"
-      aria-label={t.label}
+      aria-label={short ? t.shortLabel : t.label}
       onFocus={start}
       onSubmit={submit}
       noValidate>
@@ -248,13 +274,15 @@ export default function Quote({ lang, service = '' }) {
         <span>{t.slip}</span>
         <span className="quote__promise">{tie(t.promise)}</span>
       </p>
-      <Chips
-        name="service"
-        legend={t.service}
-        options={serviceOptions}
-        value={picked}
-        onChange={setPicked}
-      />
+      {!short && (
+        <Chips
+          name="service"
+          legend={t.service}
+          options={serviceOptions}
+          value={picked}
+          onChange={setPicked}
+        />
+      )}
       <div className="quote__row">
         <label className="quote__label" htmlFor={`${id}-contact`}>
           {t.contact}
@@ -280,7 +308,7 @@ export default function Quote({ lang, service = '' }) {
       </div>
       <div className="quote__row">
         <label className="quote__label" htmlFor={`${id}-message`}>
-          {t.message}
+          {short ? t.shortMessage : t.message}
           <span className="quote__optional"> ({t.optional})</span>
         </label>
         <textarea
@@ -292,23 +320,27 @@ export default function Quote({ lang, service = '' }) {
           placeholder={t.messageHint}
         />
       </div>
-      <Chips
-        name="budget"
-        legend={t.budget}
-        optional={t.optional}
-        options={budgetOptions}
-        value={budget}
-        onChange={setBudget}
-      />
-      <Chips
-        name="heard"
-        legend={t.heard}
-        optional={t.optional}
-        options={t.heards}
-        value={heard}
-        onChange={setHeard}
-      />
-      {coded ? (
+      {!short && (
+        <>
+          <Chips
+            name="budget"
+            legend={t.budget}
+            optional={t.optional}
+            options={budgetOptions}
+            value={budget}
+            onChange={setBudget}
+          />
+          <Chips
+            name="heard"
+            legend={t.heard}
+            optional={t.optional}
+            options={t.heards}
+            value={heard}
+            onChange={setHeard}
+          />
+        </>
+      )}
+      {short ? null : coded ? (
         <div className="quote__row">
           <label className="quote__label" htmlFor={`${id}-code`}>
             {t.code}

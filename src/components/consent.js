@@ -49,7 +49,7 @@ export default function Consent({ lang }) {
           {tie(t.text)} <Link to={privacyPath[lang]}>{t.policy}</Link>
         </p>
         <div className="consent__actions">
-          <button type="button" className="btn btn--line" onClick={() => saveConsent('denied')}>
+          <button type="button" className="btn" onClick={() => saveConsent('denied')}>
             {t.reject}
           </button>
           <button type="button" className="btn" onClick={() => saveConsent('granted')}>

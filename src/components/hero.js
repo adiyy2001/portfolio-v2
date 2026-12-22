@@ -9,12 +9,15 @@ export default function Hero({
   title,
   size,
   titleClass,
+  className,
   contact,
   aside,
   children,
 }) {
   return (
-    <section className={`hero hero--${size}`} aria-labelledby={id}>
+    <section
+      className={className ? `hero hero--${size} ${className}` : `hero hero--${size}`}
+      aria-labelledby={id}>
       {kicker && <p className="hero__kicker">{kicker}</p>}
       <h1 id={id} tabIndex={-1}>
         {sr && <span className="sr">{sr}</span>}

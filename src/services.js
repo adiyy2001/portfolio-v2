@@ -173,7 +173,7 @@ export const services = {
       short: 'Strona firmowa, która ładuje się szybko i da się ją znaleźć.',
       sr: '',
       kicker: 'Skrojone na miarę',
-      title: 'Strony internetowe | Wrocław.',
+      title: 'Strony internetowe | we Wrocławiu.',
       seoTitle: 'Strony internetowe Wrocław, cena od 3 500 zł netto',
       description:
         'Strony internetowe dla firm z Wrocławia: cena od 3 500 zł netto za stronę do 5 podstron, gotowa w 2 do 4 tygodni. Projekt, SEO, wizytówka Google i WCAG w cenie.',
@@ -461,7 +461,7 @@ export const services = {
       short: 'Sklep od karty produktu po kasę, dla firm z Wrocławia i z całej Polski.',
       sr: '',
       kicker: 'Od karty produktu do kasy',
-      title: 'Sklepy internetowe | Wrocław.',
+      title: 'Sklepy internetowe | we Wrocławiu.',
       seoTitle: 'Sklepy internetowe Wrocław, tworzenie sklepów, od 4 500 zł',
       description:
         'Tworzenie sklepów internetowych dla firm z Wrocławia: karta produktu, koszyk i kasa. Strona ze sklepem, cena od 4 500 zł netto, wycena w 2 dni robocze.',

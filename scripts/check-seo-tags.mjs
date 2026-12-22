@@ -172,6 +172,13 @@ const leaks = [
   ...listAll(root).filter(file => textFile.test(file)),
   ...(existsSync(ogDir) ? listAll(ogDir) : []),
 ].filter(file => readFileSync(file).includes(oldAddress));
+const reviewMarkup = /AggregateRating|"@type"\s*:\s*"Review"/;
+const withReviewMarkup = files.filter(file =>
+  reviewMarkup.test(readFileSync(join(root, file), 'utf8')),
+);
+withReviewMarkup.forEach(file =>
+  console.error(`${file}\n  carries AggregateRating or Review structured data`),
+);
 leaks.forEach(file => console.error(`${file}\n  contains the old address ${oldAddress}`));
 
 for (const [file, missing, problems] of failures) {
@@ -181,14 +188,14 @@ for (const [file, missing, problems] of failures) {
 }
 stale.forEach(rule => console.error(`exception ${rule.match} matches no file, remove it`));
 
-if (failures.length || stale.length || leaks.length) {
+if (failures.length || stale.length || leaks.length || withReviewMarkup.length) {
   console.error(
     `\ncheck-seo-tags: ${failures.length} of ${checked} checked pages fail, ` +
-      `${leaks.length} files carry the old address`,
+      `${leaks.length} files carry the old address, ${withReviewMarkup.length} carry review markup`,
   );
   process.exit(1);
 }
 console.log(
   `check-seo-tags: all ${checked} checked pages have og, twitter:card, canonical and JSON-LD` +
-    ` (${files.length - checked} files skipped as listed exceptions), no ${oldAddress} left`,
+    ` (${files.length - checked} files skipped as listed exceptions), no ${oldAddress} left, no review markup`,
 );

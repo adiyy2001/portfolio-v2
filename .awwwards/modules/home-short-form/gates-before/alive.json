@@ -1,0 +1,115 @@
+[
+  {
+    "route": "/",
+    "width": 1440,
+    "mode": "default",
+    "noScroll": false,
+    "signals": {
+      "entrance": true,
+      "feedback": true,
+      "reveal": true,
+      "linked": true,
+      "responsive": true,
+      "vocabulary": true
+    },
+    "met": 6,
+    "need": 4,
+    "pass": true,
+    "canvasLive": false,
+    "entrance": {
+      "elements": 84,
+      "spreadMs": 1438
+    },
+    "feedback": {
+      "elements": 4
+    },
+    "reveal": {
+      "elements": 24
+    },
+    "linked": {
+      "scrubbed": 3,
+      "scrollDriven": 0,
+      "pinned": 0
+    },
+    "responsive": {
+      "pointer": 1,
+      "ambient": 0,
+      "videos": 0
+    },
+    "kinds": [
+      "depth3d",
+      "draw",
+      "fade",
+      "layout",
+      "other",
+      "pointer",
+      "rotate",
+      "scale",
+      "scrub",
+      "shift",
+      "tone"
+    ],
+    "layoutAnimations": [
+      "height on section#przod-tyl.scene",
+      "height on div.scene__stage"
+    ],
+    "violations": []
+  },
+  {
+    "route": "/en/",
+    "width": 1440,
+    "mode": "default",
+    "noScroll": false,
+    "signals": {
+      "entrance": true,
+      "feedback": true,
+      "reveal": true,
+      "linked": true,
+      "responsive": true,
+      "vocabulary": true
+    },
+    "met": 6,
+    "need": 4,
+    "pass": true,
+    "canvasLive": false,
+    "entrance": {
+      "elements": 78,
+      "spreadMs": 1425
+    },
+    "feedback": {
+      "elements": 5
+    },
+    "reveal": {
+      "elements": 30
+    },
+    "linked": {
+      "scrubbed": 8,
+      "scrollDriven": 0,
+      "pinned": 5
+    },
+    "responsive": {
+      "pointer": 1,
+      "ambient": 0,
+      "videos": 0
+    },
+    "kinds": [
+      "depth3d",
+      "draw",
+      "fade",
+      "layout",
+      "other",
+      "pin",
+      "pointer",
+      "rotate",
+      "scale",
+      "scrub",
+      "shift",
+      "tone"
+    ],
+    "layoutAnimations": [
+      "height on section#front-back.scene",
+      "height on div.scene__stage"
+    ],
+    "violations": []
+  }
+]
