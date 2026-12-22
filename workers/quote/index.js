@@ -139,10 +139,11 @@ const suspectReason = elapsed => {
   return '';
 };
 
-async function notify(env, lead, reason) {
+async function notify(env, lead, reason, stored) {
   const lines = [
     `Nowe zapytanie o wycenę (${lead.lang.toUpperCase()})`,
     ...(reason ? [`MOŻLIWY BOT: ${reason}. Treść przeszła pozostałe kontrole, sprawdź ją.`] : []),
+    ...(stored ? [] : ['UWAGA: zapytania nie zapisano w bazie, nie wejdzie do statystyk.']),
     `Usługa: ${lead.service || 'nie wybrano'}`,
     `Budżet: ${lead.budget || 'nie podano'}`,
     `Kontakt: ${lead.contact}`,
@@ -213,9 +214,12 @@ export default {
     ]
       .filter(Boolean)
       .join(', ');
-    await store(env, lead, reason ? verdict.suspect : verdict.human).catch(() => {});
-    const delivered = await notify(env, lead, reason).catch(() => false);
-    if (!delivered && !trapFilled)
+    const stored = await store(env, lead, reason ? verdict.suspect : verdict.human).then(
+      () => true,
+      () => false,
+    );
+    const delivered = await notify(env, lead, reason, stored).catch(() => false);
+    if (!delivered)
       return html ? failPage(lang) : json({ ok: false, error: 'delivery' }, 502, origin);
     if (html) return Response.redirect(sentPage[lang], 303);
     return json({ ok: true }, 200, origin);

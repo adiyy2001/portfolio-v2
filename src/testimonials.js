@@ -3,8 +3,8 @@ export const quotesApproved = true;
 export const profile = {
   href: 'https://maps.google.com/?cid=14709967096891217800',
   rating: { pl: '5,0', en: '5.0' },
-  count: 2,
-  checkedOn: '2026-11-17',
+  count: 4,
+  checkedOn: '2026-12-22',
 };
 
 export const reviews = [

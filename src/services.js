@@ -1,6 +1,6 @@
 export const phone = { href: 'tel:+48731985567', label: '731 985 567', intl: '+48 731 985 567' };
 
-export const serviceKeys = ['apps', 'sites', 'shop', 'flow', 'integ', 'bot', 'wcag', 'care'];
+export const serviceKeys = ['sites', 'shop', 'apps', 'flow', 'integ', 'bot', 'wcag', 'care'];
 
 export const automationKeys = ['flow', 'integ', 'bot'];
 

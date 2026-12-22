@@ -36,6 +36,8 @@ const formatDate = (iso, lang) => {
     : `${Number(day)} ${months[Number(month) - 1]} ${year}`;
 };
 
+export const ratingLine = lang => copy[lang].summary;
+
 function Summary({ lang }) {
   const t = copy[lang];
   return (
@@ -50,7 +52,7 @@ function Summary({ lang }) {
   );
 }
 
-export default function Proof({ lang }) {
+export default function Proof({ lang, id, aside }) {
   const t = copy[lang];
   if (!quotesApproved) {
     return (
@@ -60,7 +62,12 @@ export default function Proof({ lang }) {
     );
   }
   return (
-    <div className="proof" role="group" aria-label={t.label}>
+    <div
+      className={aside ? 'proof proof--with' : 'proof'}
+      id={id}
+      role="group"
+      aria-label={t.label}>
+      {aside}
       <ul className="proof__list">
         {reviews.map(review => (
           <li className="proof__item" key={review.company}>

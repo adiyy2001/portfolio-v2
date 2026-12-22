@@ -6,6 +6,7 @@ import GuideShelf from './guides';
 import Hero from './hero';
 import Magnet from './magnet';
 import Reveal from './reveal';
+import Scene from './scene';
 import Split from './split';
 import Steps from './steps';
 import { Tag } from './tags';
@@ -36,8 +37,6 @@ const copy = {
     excludedTitle: 'Poza ceną',
     measureTitle: 'Co mierzymy.',
     measureLead: 'Przed startem spisujemy liczby, po miesiącu liczymy je drugi raz.',
-    scanLead: 'Masz już stronę? Sprawdź ją najpierw',
-    scanLink: 'darmowym skanem dostępności',
     sitesLead: 'Szukasz strony dla firmy? Zobacz',
     sitesLink: 'strony internetowe Wrocław, od 3 500 zł netto',
   },
@@ -74,20 +73,6 @@ function BriefNote({ lang, className }) {
       {tie(t.briefLead)}{' '}
       <Link className="link" to={briefPath} data-cta="brief-link">
         {t.briefLink}
-      </Link>
-      .
-    </p>
-  );
-}
-
-function ScanNote({ lang, className }) {
-  const t = copy[lang];
-  if (!t.scanLead) return null;
-  return (
-    <p className={className}>
-      {tie(t.scanLead)}{' '}
-      <Link className="link" to={scanPath} data-cta="rack-scan">
-        {tie(t.scanLink)}
       </Link>
       .
     </p>
@@ -288,24 +273,67 @@ function Rack({ lang, current, headingId, title, label, lead, paper, children })
   );
 }
 
-export function ServiceRack({ lang }) {
+const leadKeys = ['sites', 'shop', 'apps'];
+
+export function PriceRack({ lang }) {
   const t = copy[lang];
   return (
-    <Rack
-      lang={lang}
-      headingId="rack-svc-h"
-      title={t.rackTitle}
-      label={t.rackLabel}
-      lead={t.rackLead}>
+    <section className="rack-svc rack-svc--front" aria-labelledby="rack-svc-h">
+      <div className="sec-head">
+        <h2 className="h2" id="rack-svc-h">
+          <Split text={t.rackTitle} onView />
+          <span className="h2__label">{t.rackLabel}</span>
+        </h2>
+        <p className="sec-head__side">{tie(t.rackLead)}</p>
+      </div>
+      <ul className="rack-svc__list rack-svc__list--main">
+        {leadKeys.map((key, i) => {
+          const s = services[key][lang];
+          return (
+            <li className="rack-svc__item" key={key} style={{ '--i': i }}>
+              <Link
+                className="rack-svc__link"
+                to={routes[`svc-${key}`][lang]}
+                data-cta={`rack-${key}`}>
+                <span className="rack-svc__name">{tie(s.name)}</span>
+                <span className="rack-svc__short">{tie(s.short)}</span>
+                <span className="rack-svc__price">
+                  {tie(s.price)} <small>{tie(s.priceNote)}</small>
+                  <small>{tie(s.time)}</small>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <ul className="measures">
+        {serviceKeys
+          .filter(key => !leadKeys.includes(key))
+          .map(key => {
+            const s = services[key][lang];
+            return (
+              <li key={key}>
+                <Link
+                  className="measures__row"
+                  to={routes[`svc-${key}`][lang]}
+                  data-cta={`rack-${key}`}>
+                  <span className="measures__name">{tie(s.name)}</span>
+                  <span className="measures__short">{tie(s.short)}</span>
+                  <span className="measures__price">
+                    {tie(s.price)} <small>{tie(s.priceNote)}</small>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+      </ul>
       <p className="rack-svc__all">
         <Link className="link" to={routes.services[lang]}>
           {tie(t.all)}
         </Link>
       </p>
       <BriefNote lang={lang} className="rack-svc__brief" />
-      <ScanNote lang={lang} className="rack-svc__brief" />
-      <SitesNote lang={lang} className="rack-svc__brief" />
-    </Rack>
+    </section>
   );
 }
 
@@ -344,12 +372,9 @@ export function ServicesIndex({ lang }) {
   );
 }
 
-const landing = ['sites', 'shop'];
-
 export default function Service({ id, lang }) {
   const s = services[id][lang];
   const t = copy[lang];
-  const quick = landing.includes(id);
   return (
     <>
       <Hero
@@ -358,8 +383,8 @@ export default function Service({ id, lang }) {
         kicker={s.kicker}
         title={s.title}
         size="work"
-        className={quick ? 'hero--landing' : undefined}
-        titleClass={quick ? 'title--landing' : undefined}
+        className="hero--landing"
+        titleClass="title--landing"
         aside={
           <div className="tags svc-price" role="group" aria-label={t.price}>
             <div className="tags__stack">
@@ -370,13 +395,12 @@ export default function Service({ id, lang }) {
         <p className="lead" data-rise style={{ '--r': 0 }}>
           {tie(s.lead)}
         </p>
-        <Contact lang={lang} scan={s.scan} target={quick ? shortQuoteId[lang] : undefined} />
+        <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} />
       </Hero>
-      {quick && (
-        <Quick lang={lang} service={id}>
-          <Proof lang={lang} />
-        </Quick>
-      )}
+      <Quick lang={lang} service={id}>
+        <Proof lang={lang} />
+      </Quick>
+      {id === 'apps' && <Scene lang={lang} />}
       <section className="paper fit" aria-labelledby="svc-in-h">
         <div className="fit__grid">
           <div className="fit__text">
@@ -501,7 +525,7 @@ export default function Service({ id, lang }) {
         </div>
       </section>
       <Rack lang={lang} current={id} headingId="svc-more-h" title={t.moreTitle} />
-      <Close lang={lang} edition="cli" service={id} />
+      <Close lang={lang} edition="cli" service={id} dockTarget={shortQuoteId[lang]} />
     </>
   );
 }

@@ -1523,12 +1523,6 @@ html[lang='en'] .title--home {
   }
 }
 
-@keyframes rise-word {
-  from {
-    transform: translateY(112%);
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0.01;
@@ -1586,19 +1580,9 @@ html[lang='en'] .title--home {
   animation: drop 0.75s cubic-bezier(0.5, 0, 0.2, 1) 0.55s both;
 }
 
-.hero .title .wi {
-  animation: rise-word 1s var(--ease) both;
-  animation-delay: calc(var(--enter) + 0.12s + var(--i) * 0.09s);
-}
-
 .hero .ruler {
   animation: unroll 1.2s var(--ease) both;
   animation-delay: calc(var(--enter) + 0.45s);
-}
-
-.hero [data-rise] {
-  animation: rise 0.9s var(--ease) both;
-  animation-delay: calc(var(--enter) + 0.6s + var(--r, 0) * 0.1s);
 }
 
 .hero .label {

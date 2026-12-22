@@ -50,4 +50,5 @@ export function readSource() {
   return sourceAllowed() ? found || 'direct' : '';
 }
 
-export const readEntrySource = detail => composeSource(sourceAllowed() ? entry : null, detail);
+export const readEntrySource = detail => 
+  composeSource(sourceAllowed() && entry ? { ad: entry.ad } : null, detail);

@@ -7,7 +7,7 @@ import { tie } from '../i18n';
 export default function Archive() {
   return (
     <>
-      <Hero id="work-h" sr="Projekty, " title="Z warsztatu." size="work">
+      <Hero id="work-h" sr="Realizacje, " title="Z warsztatu." size="work">
         <p className="lead" data-rise style={{ '--r': 0 }}>
           {tie(
             'Sześć wdrożeń dla firm, sześć publicznych repozytoriów i dziesięć przykładowych stron.',

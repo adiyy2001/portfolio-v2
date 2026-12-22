@@ -30,7 +30,10 @@ export const observeEntry = ({ search, pathname, referrer, hostname, navigation 
   return entry;
 };
 
-export const entryLabel = entry => (entry ? `ad:${entry.ad},land:${entry.landing}` : '');
+export const entryLabel = entry => {
+  if (!entry) return '';
+  return entry.landing ? `ad:${entry.ad},land:${entry.landing}` : `ad:${entry.ad}`;
+};
 
 export const composeSource = (entry, detail) =>
   [entryLabel(entry), detail].filter(Boolean).join(',');

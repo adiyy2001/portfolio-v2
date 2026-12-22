@@ -18,8 +18,10 @@ import './src/styles/tailor.css';
 import './src/styles/olla.css';
 import './src/styles/trust.css';
 import './src/styles/clientcase.css';
+import './src/styles/front.css';
 import { keepScroll } from './src/components/layout';
 import { notePage, startAdCount } from './src/adcount';
+import { pageChanged } from './src/section-view';
 import { captureSource } from './src/source';
 import { trackClicks, trackPage, watchPage } from './src/track';
 
@@ -68,7 +70,7 @@ export const onRouteUpdate = ({ location, prevLocation }) => {
     trackPage();
     notePage();
   }
-  watchPage();
+  if (pageChanged(location, prevLocation)) watchPage();
 };
 
 export const shouldUpdateScroll = ({ routerProps, prevRouterProps, getSavedScrollPosition }) => {

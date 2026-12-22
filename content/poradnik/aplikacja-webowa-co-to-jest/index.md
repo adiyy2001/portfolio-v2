@@ -69,4 +69,4 @@ Pierwsza wersja aplikacji webowej kosztuje u mnie od 18 000 zł netto. Cena roś
 
 Zaczynamy od rozmowy o tym, kto będzie używał aplikacji i co ma w niej zrobić. Wycenę dostajesz na piśmie w ciągu dwóch dni roboczych. Potem co tydzień lub dwa oglądasz działającą wersję pod adresem testowym, a płacisz po etapach za to, co już działa. Piszę w Angularze i TypeScripcie, serwer w Node.js, dane trzymam w PostgreSQL. Dostępność według WCAG 2.1 AA jest od startu.
 
-Więcej o zakresie i etapach jest na stronie [aplikacje webowe](/uslugi/aplikacje-webowe/).
+Zakres, etapy i cena od 18 000 zł netto są na stronie [aplikacja webowa na zamówienie](/uslugi/aplikacje-webowe/).

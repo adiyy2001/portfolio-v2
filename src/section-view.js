@@ -9,3 +9,6 @@ export function sectionSeen({ isIntersecting, intersectionRatio, intersectionRec
   const screen = rootBounds?.height ?? 0;
   return screen > 0 && intersectionRect.height >= screen * screenShare;
 }
+
+export const pageChanged = (location, prevLocation) =>
+  !prevLocation || prevLocation.pathname !== location.pathname;

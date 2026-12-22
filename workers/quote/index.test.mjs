@@ -134,6 +134,7 @@ test('a storage failure does not block the Telegram delivery', async () => {
   const response = await worker.fetch(quote({ source: 'ref:ig' }), env);
   assert.equal(response.status, 200);
   assert.equal(sent.length, 1);
+  assert.match(JSON.stringify(sent[0]), /nie zapisano w bazie/);
 });
 
 test('the lead list needs the bearer token', async () => {
@@ -318,11 +319,11 @@ test('the suspect review list returns a filled trap row with a reachable contact
   );
 });
 
-test('a filled trap with a reachable contact still answers with success when the alert cannot be delivered', async () => {
+test('a filled trap with a reachable contact is reported as failed when the alert cannot be delivered', async () => {
   const { env, sent } = setup({ telegramOk: false });
   const response = await worker.fetch(quote({ website: 'spam' }), env);
-  assert.equal(response.status, 200);
-  assert.deepEqual(await response.json(), { ok: true });
+  assert.equal(response.status, 502);
+  assert.deepEqual(await response.json(), { ok: false, error: 'delivery' });
   assert.equal(sent.length, 1);
   assert.equal(env.LEADS.rows[0].bot, 2);
 });

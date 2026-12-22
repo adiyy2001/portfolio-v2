@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { sectionSeen, sectionSteps } from './section-view.js';
+import { pageChanged, sectionSeen, sectionSteps } from './section-view.js';
 
 const entry = (section, visible, screen = 800) => ({
   isIntersecting: visible > 0,
@@ -27,4 +27,11 @@ test('a section outside the screen never counts', () => {
 test('a section up to ten screens tall crosses a step after it fills half of the screen', () => {
   const tall = 8000;
   assert.ok(sectionSteps.some(step => step * tall >= 400 && step * tall <= 800));
+});
+
+test('a jump to the form on the same page does not restart section counting', () => {
+  const home = { pathname: '/', hash: '' };
+  assert.equal(pageChanged(home, undefined), true);
+  assert.equal(pageChanged({ pathname: '/', hash: '#wycena' }, home), false);
+  assert.equal(pageChanged({ pathname: '/kontakt/', hash: '' }, home), true);
 });

@@ -46,7 +46,7 @@ test('without consent the source field keeps the value from before the ad marker
   assert.deepEqual(writes, []);
 });
 
-test('with stored consent the ad marker and landing path are added in front of the measured source', async () => {
+test('with stored consent the ad marker is added in front of the measured source', async () => {
   const { writes } = setupWindow({
     search: '?gclid=abc&utm_source=google&utm_medium=cpc',
     pathname: '/uslugi/strony-internetowe/',
@@ -56,7 +56,7 @@ test('with stored consent the ad marker and landing path are added in front of t
   source.captureSource();
   assert.equal(
     source.readEntrySource(source.readSource()),
-    'ad:yes,land:/uslugi/strony-internetowe/,google/cpc/',
+    'ad:yes,google/cpc/',
   );
   assert.deepEqual(writes, []);
 });
@@ -69,7 +69,7 @@ test('consent given after load adds the marker, and writes only the consent key'
   assert.equal(source.readEntrySource(source.readSource()), '');
   assert.deepEqual(writes, []);
   consent.saveConsent('granted');
-  assert.equal(source.readEntrySource(source.readSource()), 'ad:yes,land:/,google/cpc/');
+  assert.equal(source.readEntrySource(source.readSource()), 'ad:yes,google/cpc/');
   assert.deepEqual(writes, ['consent']);
 });
 
@@ -88,10 +88,10 @@ test('a declared answer is kept next to the marker when the visitor consented bu
   setupWindow({ search: '', pathname: '/wycena/', consent: 'granted' });
   const source = await freshSource();
   source.captureSource();
-  assert.equal(source.readEntrySource('declared:friend'), 'ad:no,land:/wycena/,declared:friend');
+  assert.equal(source.readEntrySource('declared:friend'), 'ad:no,declared:friend');
 });
 
-test('an ad arrival without consent keeps its marker and landing path across client side navigation until consent is granted', async () => {
+test('an ad arrival without consent keeps its marker across client side navigation until consent is granted', async () => {
   const { win, writes } = setupWindow({
     search: '?gclid=x',
     pathname: '/uslugi/strony-internetowe/',
@@ -105,7 +105,7 @@ test('an ad arrival without consent keeps its marker and landing path across cli
   consent.saveConsent('granted');
   assert.equal(
     source.readEntrySource(source.readSource()),
-    'ad:yes,land:/uslugi/strony-internetowe/,google/cpc/',
+    'ad:yes,google/cpc/',
   );
   assert.deepEqual(writes, ['consent']);
 });
@@ -134,5 +134,5 @@ test('a reload that still carries the click id keeps the ad marker', async () =>
   setupWindow({ search: '?gclid=x', pathname: '/', consent: 'granted', navigation: 'reload' });
   const source = await freshSource();
   source.captureSource();
-  assert.match(source.readEntrySource(source.readSource()), /^ad:yes,land:\//);
+  assert.match(source.readEntrySource(source.readSource()), /^ad:yes,google/);
 });

@@ -65,10 +65,10 @@ export default function Footer({ lang }) {
         <Link to={routes.work[lang]}>{t.footerWork}</Link>
         <Link to={routes.about[lang]}>{t.footerAbout}</Link>
         <Link to={routes.contact[lang]}>{t.footerContact}</Link>
-        {hasGuide && <Link to={guidePath}>Poradnik</Link>}
+        {hasGuide && <Link to={guidePath}>Poradnik dla firm</Link>}
         {hasBlog && (
           <Link to={blogPath} hrefLang="en">
-            Blog
+            {t.footerBlog}
           </Link>
         )}
         <a href="mailto:contact@adrianturbinski.pl">{t.footerMail}</a>

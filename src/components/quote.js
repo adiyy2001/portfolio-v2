@@ -375,7 +375,7 @@ export default function Quote({ lang, service = '', short = false }) {
         </label>
       </div>
       <input type="hidden" name="lang" value={lang} />
-      <input type="hidden" name="source" ref={sourceField} defaultValue="direct" />
+      <input type="hidden" name="source" ref={sourceField} defaultValue="" />
       <div className="quote__foot">
         <button className="btn btn--wool" type="submit" disabled={state === 'sending'}>
           {state === 'sending' ? t.sending : tie(t.send)}
