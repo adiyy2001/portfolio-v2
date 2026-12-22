@@ -163,3 +163,5 @@ export const signedTitle = title => {
   const signed = `${title}, Adrian Turbiński`;
   return signed.length <= titleMax ? signed : title;
 };
+
+export const brandsId = 'marki';

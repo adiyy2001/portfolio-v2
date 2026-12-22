@@ -218,7 +218,9 @@ export default function Works({ groups, t, lang }) {
   return (
     <div className="wk" ref={box}>
       <div className="wk__head">
-        <h3 className="wk__h">{tie(t.more)}</h3>
+        <h2 className="wk__h" id="brands-h">
+          {tie(t.more)}
+        </h2>
         <div className="wk__tabs" role="tablist" aria-label={t.kinds}>
           {groups.map((group, i) => {
             const on = i === active;

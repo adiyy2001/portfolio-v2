@@ -2,6 +2,7 @@ import React, { useRef } from 'react';
 import { Link, withPrefix } from 'gatsby';
 import { m, useReducedMotion } from 'framer-motion';
 import { cases } from './also';
+import Brands from './brands';
 import Cases from './cases';
 import Repos from './repos';
 import Reveal from './reveal';
@@ -269,6 +270,7 @@ export default function Work({ lang }) {
         </ul>
         <p className="work__status">{tie(t.status)}</p>
       </section>
+      <Brands lang={lang} />
       <div className="work__end">
         <Link className="cross" to={wzornik}>
           <span>{tie(t.more)}</span>
