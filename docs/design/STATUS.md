@@ -43,4 +43,4 @@ Symulacja na zrzutach, 4 role, wersje bez etykiet: metki cen 4,5 na 5 za zrozumi
 ## Decyzje właściciela, 22.12.2026 po południu
 
 - Skaner wraca do menu w polskiej wersji i dostaje własny pas na stronie głównej, pod cennikiem.
-- Realizacja Psi Pawer pokazana w całości: nazwa, logo, zdjęcia i telefon jak na stronie klientki. Cofa to maskowanie z 17 i 18.12.2026. Adres podstrony bez zmian.
+- Realizacja Psi Pawer pokazana w całości: nazwa, logo, zdjęcia i telefon jak na stronie klientki. Cofa to maskowanie z 17 i 18.12.2026. Właściciel potwierdził 22.12.2026, że klientka zgodziła się ustnie. Adres podstrony bez zmian.

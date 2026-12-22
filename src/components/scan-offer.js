@@ -19,7 +19,7 @@ export default function ScanOffer() {
         </h2>
         <p className="lead">
           {tie(
-            'Sprawdź za darmo, co utrudnia klientom czytanie, klikanie i wypełnianie formularzy. Podajesz adres strony i e-mail, a po kilkunastu minutach dostajesz raport.',
+            'Sprawdź za darmo, co utrudnia klientom czytanie, klikanie i wypełnianie formularzy. Podajesz adres strony, a po kilkunastu minutach dostajesz raport mailem.',
           )}
         </p>
         <ul className="scan-offer__facts">
