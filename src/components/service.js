@@ -13,7 +13,6 @@ import { Tag } from './tags';
 import { briefPath, routes, scanPath, tie } from '../i18n';
 import { phone, serviceKeys, services, servicesIndex } from '../services';
 import Proof from './proof';
-import Quick from './quick';
 import Quote, { quoteId, shortQuoteId } from './quote';
 
 const copy = {
@@ -212,18 +211,6 @@ function Local({ data }) {
   );
 }
 
-function PriceTag({ s, n = 0, tilt = -2 }) {
-  return (
-    <Tag n={n} tilt={tilt}>
-      <div>
-        <p className="tags__name">{tie(s.price)}</p>
-        <p className="tags__role">{tie(s.priceNote)}</p>
-        <p className="tags__meta">{tie(s.time)}</p>
-      </div>
-    </Tag>
-  );
-}
-
 function Contact({ lang, scan, hero = false, target = quoteId[lang] }) {
   const t = copy[lang];
   return (
@@ -372,10 +359,9 @@ export function ServicesIndex({ lang }) {
   );
 }
 
-export default function Service({ id, lang, layout = 'slip' }) {
+export default function Service({ id, lang }) {
   const s = services[id][lang];
   const t = copy[lang];
-  const slip = layout === 'slip';
   return (
     <>
       <Hero
@@ -384,45 +370,29 @@ export default function Service({ id, lang, layout = 'slip' }) {
         kicker={s.kicker}
         title={s.title}
         size="work"
-        className={slip ? 'hero--front hero--slip hero--service' : 'hero--landing'}
-        titleClass={slip ? 'title--front' : 'title--landing'}
+        className="hero--front hero--slip hero--service"
+        titleClass="title--front"
         aside={
-          slip ? (
-            <div className="hero__aside">
-              <Quote lang={lang} service={id} short />
-            </div>
-          ) : (
-            <div className="tags svc-price" role="group" aria-label={t.price}>
-              <div className="tags__stack">
-                <PriceTag s={s} />
-              </div>
-            </div>
-          )
+          <div className="hero__aside">
+            <Quote lang={lang} service={id} short />
+          </div>
         }>
-        {slip && (
-          <dl className="gauge">
-            <div className="gauge__row">
-              <dt>{t.price}</dt>
-              <dd>
-                <strong>{tie(s.price)}</strong> {tie(s.priceNote)}
-              </dd>
-            </div>
-            <div className="gauge__row">
-              <dt>{t.time}</dt>
-              <dd>{tie(s.time)}</dd>
-            </div>
-          </dl>
-        )}
+        <dl className="gauge">
+          <div className="gauge__row">
+            <dt>{t.price}</dt>
+            <dd>
+              <strong>{tie(s.price)}</strong> {tie(s.priceNote)}
+            </dd>
+          </div>
+          <div className="gauge__row">
+            <dt>{t.time}</dt>
+            <dd>{tie(s.time)}</dd>
+          </div>
+        </dl>
         <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} hero />
         <p className="lead">{tie(s.lead)}</p>
       </Hero>
-      {slip ? (
-        <Proof lang={lang} />
-      ) : (
-        <Quick lang={lang} service={id}>
-          <Proof lang={lang} />
-        </Quick>
-      )}
+      <Proof lang={lang} />
       {id === 'apps' && <Scene lang={lang} />}
       <section className="paper fit" aria-labelledby="svc-in-h">
         <div className="fit__grid">

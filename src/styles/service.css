@@ -492,64 +492,10 @@ html[lang='en'] .hero--cli .title--sell {
   --ts: 8.4vw;
 }
 
-.hero--landing .svc-price .tags__meta {
-  display: none;
-}
-
 @media (max-width: 899px) {
-  .hero--landing {
-    padding-top: 96px;
-    padding-bottom: 24px;
-  }
-
-  .hero--landing .hero__body {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    padding-top: 18px;
-  }
-
-  .hero--landing .svc-price {
-    order: -2;
-    margin-top: 0;
-  }
-
-  .hero--landing .hero__text {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .hero--landing .cta {
-    order: -1;
-  }
-
-  .hero--landing .svc-price .tags__stack {
-    width: 100%;
-  }
-
-  .hero--landing .lead {
-    margin-top: 18px;
-    font-size: 1.05rem;
-    line-height: 1.4;
-  }
-
-  .hero--landing .cta {
-    margin-top: 0;
-    gap: 6px 20px;
-  }
-
-  .hero--landing .cta .btn {
-    flex: 1 1 100%;
-    text-align: center;
-  }
-
   .hero--cli .title--sell,
   html[lang='en'] .hero--cli .title--sell {
     --ts: 11vw;
-  }
-
-  .hero--landing .title--landing {
-    --ts: 9.4vw;
   }
 
   .hero--cli {
