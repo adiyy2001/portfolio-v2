@@ -133,7 +133,7 @@ async function listLeads(request, env, url) {
 }
 
 const suspectReason = elapsed => {
-  if (!Number.isFinite(elapsed)) return '';
+  if (!Number.isFinite(elapsed)) return 'wysłane poza stroną albo bez skryptów';
   if (elapsed <= 0) return 'brak pomiaru czasu wypełnienia';
   if (elapsed < minFillMs) return `formularz wypełniony w ${elapsed} ms, próg ${minFillMs} ms`;
   return '';

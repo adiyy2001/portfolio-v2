@@ -1,4 +1,5 @@
 import { noteEvent } from './adcount';
+import { sectionSeen, sectionSteps } from './section-view.js';
 import { clickEvents } from './lead-signals';
 
 const counted = new Set([
@@ -45,7 +46,7 @@ export function watchPage() {
   const sections = new IntersectionObserver(
     entries => {
       entries
-        .filter(entry => entry.isIntersecting)
+        .filter(sectionSeen)
         .forEach(entry => {
           const section = entry.target.getAttribute('aria-labelledby') || entry.target.id;
           sections.unobserve(entry.target);
@@ -55,7 +56,7 @@ export function watchPage() {
           }
         });
     },
-    { threshold: 0.35 },
+    { threshold: sectionSteps },
   );
   document
     .querySelectorAll('main section[aria-labelledby], main section[id]')
