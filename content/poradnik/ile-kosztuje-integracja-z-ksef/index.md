@@ -3,6 +3,7 @@ title: 'Ile kosztuje integracja z KSeF własnego systemu albo sklepu?'
 description: 'Ile kosztuje integracja z KSeF: moje ceny, cenniki innych wykonawców z listopada 2026 i przypadki, w których wystarczy tania bramka.'
 answer: 'Ile kosztuje integracja z KSeF? U mnie wysyłka faktur z własnego systemu albo sklepu kosztuje od 6 000 zł netto, wysyłka z odbiorem faktur kosztowych od 12 000 zł, a ERP połączony z kilkoma systemami od 20 000 zł. Gotowa bramka to 10 do 100 zł miesięcznie i wystarczy firmie, która fakturuje w popularnym programie.'
 date: '2026-11-10T12:00:00+01:00'
+updated: '2026-12-23T11:07:00+01:00'
 slug: 'ile-kosztuje-integracja-z-ksef'
 service: 'integ'
 tags: ['KSeF', 'integracje', 'cennik']
@@ -10,11 +11,11 @@ faq:
   - q: 'Czy do KSeF wystarczy gotowa bramka?'
     a: 'Często tak. Jeśli wystawiasz faktury w popularnym programie albo w sklepie na WooCommerce, gotowy konektor za 10 do 100 zł miesięcznie załatwia wysyłkę. Integracja na zamówienie ma sens, gdy faktury powstają we własnym systemie albo dane muszą przejść przez kilka programów.'
   - q: 'Ile trwa integracja z KSeF?'
-    a: 'Sama wysyłka faktur zajmuje mi 2 do 3 tygodni, wysyłka z odbiorem 4 do 6 tygodni, a ERP z kilkoma systemami 6 do 10 tygodni. Na rynku podaje się od 6 do 16 tygodni dla integracji własnego systemu.'
+    a: 'Sama wysyłka faktur zajmuje mi 2 do 3 tygodni, wysyłka z odbiorem 4 do 6 tygodni, a ERP z kilkoma systemami do 6 tygodni. Na rynku podaje się od 6 do 16 tygodni dla integracji własnego systemu.'
   - q: 'Ile kosztuje utrzymanie integracji z KSeF?'
     a: 'U mnie od 300 zł netto miesięcznie, z dwiema godzinami pracy w cenie. Opłata pokrywa monitoring i poprawki po zmianach w API KSeF.'
   - q: 'Czy za błędy w KSeF grożą już kary?'
-    a: 'Za rok 2026 kar nie ma. Miały ruszyć 1 stycznia 2027, ale 6 listopada 2026 Sejm uchwalił ustawę, która odracza je do końca 2027 roku. Ustawa czeka jeszcze na Senat i prezydenta. Sam obowiązek wystawiania faktur w KSeF się nie zmienia.'
+    a: 'Za rok 2026 kar nie ma. Miały ruszyć 1 stycznia 2027, ale 16 grudnia 2026 prezydent podpisał ustawę, która odracza je do końca 2027 roku. Sam obowiązek wystawiania faktur w KSeF się nie zmienia.'
 ---
 
 Cena zależy od tego, w którą stronę idą faktury i ile systemów bierze w tym udział. Niżej są moje ceny, cenniki innych wykonawców sprawdzone 10 listopada 2026 i przypadki, w których integracja na zamówienie w ogóle nie jest potrzebna. Wszystkie kwoty są netto.
@@ -23,11 +24,11 @@ Cena zależy od tego, w którą stronę idą faktury i ile systemów bierze w ty
 
 Mam trzy wielkości projektu:
 
-| Zakres                                                                           | Cena         | Czas            |
-| -------------------------------------------------------------------------------- | ------------ | --------------- |
-| Wysyłka faktur z jednego systemu do KSeF, numer KSeF i kod QR wracają do systemu | od 6 000 zł  | 2 do 3 tygodni  |
-| Wysyłka i odbiór faktur kosztowych, powiadomienia, obsługa awarii                | od 12 000 zł | 4 do 6 tygodni  |
-| ERP, także Odoo, połączony z kilkoma systemami, z kolejkami i panelem błędów     | od 20 000 zł | 6 do 10 tygodni |
+| Zakres                                                                           | Cena         | Czas           |
+| -------------------------------------------------------------------------------- | ------------ | -------------- |
+| Wysyłka faktur z jednego systemu do KSeF, numer KSeF i kod QR wracają do systemu | od 6 000 zł  | 2 do 3 tygodni |
+| Wysyłka i odbiór faktur kosztowych, powiadomienia, obsługa awarii                | od 12 000 zł | 4 do 6 tygodni |
+| ERP, także Odoo, połączony z kilkoma systemami, z kolejkami i panelem błędów     | od 20 000 zł | do 6 tygodni   |
 
 W każdej cenie są testy na środowisku testowym KSeF i 30 dni poprawek po starcie. Kod i dostępy zostają u Ciebie. Rozbudowę istniejącej integracji albo naprawę cudzej liczę po 160 zł za godzinę.
 
@@ -80,7 +81,7 @@ Opieka kosztuje u mnie od 300 zł miesięcznie i obejmuje monitoring, poprawki p
 
 Największe firmy wystawiają faktury w KSeF od 1 lutego 2026, pozostałe od 1 kwietnia 2026. Firmy, które fakturują do 10 000 zł brutto miesięcznie, mają czas do końca 2026 roku, a od 1 stycznia 2027 wyjątku już nie ma. Odbierać faktury przez KSeF musi każdy od 1 lutego 2026.
 
-Jeśli korzystasz z wyjątku do 10 000 zł, zostało Ci kilka tygodni. Wysyłkę z jednego systemu da się w tym czasie zrobić, większy zakres już nie.
+Jeśli korzystasz z wyjątku do 10 000 zł, masz czas do 31 grudnia 2026. Sama wysyłka zajmuje mi 2 do 3 tygodni, więc na początek stycznia przygotuj Aplikację Podatnika albo gotową bramkę.
 
 ## Jak dostać dokładną wycenę
 
@@ -90,7 +91,7 @@ Napisz albo zadzwoń i powiedz, w czym powstają faktury, ile ich jest miesięcz
 
 - Zakres obowiązkowego KSeF (Ministerstwo Finansów), https://ksef.podatki.gov.pl/informacje-ogolne-ksef-20/zakres-obowiazkowego-ksef/, stan na 2026-11-10
 - Etapy wdrożenia KSeF (Ministerstwo Finansów), https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/, stan na 2026-11-10
-- Proces legislacyjny, druk 3245 (Sejm RP), https://api.sejm.gov.pl/sejm/term10/processes/3245, stan na 2026-11-10
+- Proces legislacyjny, druk 3245 (Sejm RP), https://api.sejm.gov.pl/sejm/term10/processes/3245, stan na 2026-12-23
 - Rada Ministrów za odroczeniem kar za błędy w KSeF (Ministerstwo Finansów), https://www.gov.pl/web/finanse/rada-ministrow-za-odroczeniem-kar-za-bledy-w-ksef-i-przedluzeniem-odwrotnego-obciazenia-vat, stan na 2026-11-10
 - Cennik integracji (Codeport), https://codeport.pl/integracje, stan na 2026-11-10
 - Cennik (KC Mobile), https://kcmobile.pl/cennik/, stan na 2026-11-10

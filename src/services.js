@@ -1273,7 +1273,7 @@ export const automation = {
         {
           name: 'Rozszerzony',
           price: 'od 20 000 zł',
-          time: '6 do 10 tygodni',
+          time: 'do 6 tygodni',
           text: 'ERP, w tym Odoo, połączony z kilkoma systemami. Kolejki i ponawianie, panel błędów dla pracownika, monitoring, dokumentacja i przekazanie zespołowi.',
           items: ['ERP z kilkoma systemami', 'kolejki i panel błędów', 'monitoring i dokumentacja'],
         },
@@ -1318,7 +1318,7 @@ export const automation = {
         ],
         [
           'Od kiedy KSeF jest obowiązkowy?',
-          'Od 1 lutego 2026 dla firm, które w 2024 roku sprzedały za ponad 200 mln zł, od 1 kwietnia 2026 dla pozostałych czynnych podatników VAT. Do końca 2026 roku wyjątek mają firmy, które fakturują nie więcej niż 10 tys. zł brutto miesięcznie: dla nich obowiązek zaczyna się 1 stycznia 2027. Kary za błędy w KSeF miały ruszyć 1 stycznia 2027. Sejm uchwalił 6 listopada 2026 ustawę, która odracza je do końca 2027 roku. Ustawa czeka na Senat i prezydenta, a sam obowiązek się nie zmienia.',
+          'Od 1 lutego 2026 dla firm, które w 2024 roku sprzedały za ponad 200 mln zł, od 1 kwietnia 2026 dla pozostałych czynnych podatników VAT. Do końca 2026 roku wyjątek mają firmy, które fakturują nie więcej niż 10 tys. zł brutto miesięcznie: dla nich obowiązek zaczyna się 1 stycznia 2027. Kary za błędy w KSeF miały ruszyć 1 stycznia 2027. Prezydent podpisał 16 grudnia 2026 ustawę, która odracza je do końca 2027 roku. Sam obowiązek się nie zmienia.',
         ],
         [
           'Czy mogę podpiąć KSeF do własnego programu albo sklepu?',
@@ -1394,7 +1394,7 @@ export const automation = {
         {
           name: 'Extended',
           price: 'from PLN 20,000',
-          time: '6 to 10 weeks',
+          time: 'up to 6 weeks',
           text: 'An ERP, Odoo included, connected to several systems. Queues and retries, an error panel for staff, monitoring, documentation and a handover to your team.',
           items: [
             'ERP with several systems',
@@ -1439,7 +1439,7 @@ export const automation = {
       faq: [
         [
           'What is KSeF?',
-          'Krajowy System e-Faktur, the Polish national e-invoicing system. Since 1 February 2026 the largest firms (2024 sales above PLN 200 million) have to issue invoices through it, since 1 April 2026 the other VAT payers, and from 1 January 2027 also firms invoicing up to PLN 10,000 gross a month. Penalties for errors were due on 1 January 2027. On 6 November 2026 the Sejm passed an act that defers them until the end of 2027. The act still needs the Senate and the president, and the obligation itself does not change. Invoices get a KSeF number and a QR code.',
+          'Krajowy System e-Faktur, the Polish national e-invoicing system. Since 1 February 2026 the largest firms (2024 sales above PLN 200 million) have to issue invoices through it, since 1 April 2026 the other VAT payers, and from 1 January 2027 also firms invoicing up to PLN 10,000 gross a month. Penalties for errors were due on 1 January 2027. On 16 December 2026 the president signed an act that defers them until the end of 2027. The obligation itself does not change. Invoices get a KSeF number and a QR code.',
         ],
         [
           'How much does a KSeF integration cost?',
