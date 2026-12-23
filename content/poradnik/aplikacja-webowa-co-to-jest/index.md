@@ -4,7 +4,7 @@ seoTitle: 'Aplikacja webowa: co to jest i czym różni się od strony?'
 description: 'Aplikacja webowa, czyli internetowa: co to jest i czym różni się od strony i aplikacji mobilnej. Rodzaje, przykłady dla firm, ceny i czas realizacji.'
 answer: 'Aplikacja webowa to program, który działa w przeglądarce, bez instalowania czegokolwiek. Strona internetowa głównie pokazuje treści, a w aplikacji webowej ludzie pracują: logują się, wprowadzają dane, obsługują zamówienia albo rezerwacje. Przykłady to bankowość internetowa, poczta w przeglądarce albo panel klienta w firmie.'
 date: '2026-10-26T21:05:00+01:00'
-updated: '2026-12-23T08:30:00+01:00'
+updated: '2026-12-23T10:45:00+01:00'
 slug: 'aplikacja-webowa-co-to-jest'
 service: 'apps'
 tags: ['aplikacje webowe']
@@ -14,7 +14,7 @@ faq:
   - q: 'Ile kosztuje aplikacja webowa?'
     a: 'Pierwsza wersja zaczyna się u mnie od 18 000 zł netto. Cena rośnie z liczbą ról użytkowników, integracji i ekranów. Po rozmowie dostajesz wycenę na piśmie, z podziałem na etapy.'
   - q: 'Ile trwa zrobienie aplikacji webowej?'
-    a: 'Prosty panel to zwykle 6 do 8 tygodni, większy system 3 do 4 miesięcy. Pierwszą działającą wersję zobaczysz po około dwóch tygodniach.'
+    a: 'Prosta aplikacja to zwykle 3 do 4 tygodni, większy system około 2 miesięcy. Pierwszą działającą wersję zobaczysz po około dwóch tygodniach.'
   - q: 'Do kogo należy kod aplikacji?'
     a: 'Do Ciebie. Repozytorium, dokumentacja i dostępy są Twoje od pierwszego dnia, więc możesz później przekazać aplikację innemu zespołowi.'
 ---
@@ -37,7 +37,7 @@ Wiele firm ma jedno i drugie. Strona przyciąga klientów z Google, a aplikacja 
 | Logowanie      | zwykle brak               | konta i role użytkowników              |
 | Dane           | treści wpisane raz        | baza danych zmieniana codziennie       |
 | Cena u mnie    | od 3 500 zł netto         | od 18 000 zł netto                     |
-| Czas           | 2 do 4 tygodni            | 6 do 12 tygodni                        |
+| Czas           | 2 do 4 tygodni            | 3 do 8 tygodni                         |
 
 ## Rodzaje aplikacji webowych
 
@@ -78,7 +78,7 @@ Najczęściej wtedy, gdy zespół zaczyna tonąć w arkuszach i mailach. Znaki, 
 
 ## Ile kosztuje i jak powstaje
 
-Pierwsza wersja aplikacji webowej kosztuje u mnie od 18 000 zł netto. Cena rośnie z liczbą ról użytkowników, integracji i ekranów. Prosty panel zajmuje zwykle 6 do 8 tygodni, większy system 3 do 4 miesięcy.
+Pierwsza wersja aplikacji webowej kosztuje u mnie od 18 000 zł netto. Cena rośnie z liczbą ról użytkowników, integracji i ekranów. Prosta aplikacja zajmuje zwykle 3 do 4 tygodni, większy system około 2 miesięcy.
 
 Zaczynamy od rozmowy o tym, kto będzie używał aplikacji i co ma w niej zrobić. Wycenę dostajesz na piśmie w ciągu dwóch dni roboczych. Potem co tydzień lub dwa oglądasz działającą wersję pod adresem testowym, a płacisz po etapach za to, co już działa. Piszę w Angularze i TypeScripcie, serwer w Node.js, dane trzymam w PostgreSQL. Dostępność według WCAG 2.1 AA jest od startu.
 

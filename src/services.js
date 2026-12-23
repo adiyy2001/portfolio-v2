@@ -20,7 +20,7 @@ export const services = {
       body: 'Piszę w Angularze i TypeScripcie, serwer w Node.js, dane w PostgreSQL. Aplikacje od 2019 roku, także takie, w których jeden ekran rysuje setki elementów.',
       price: 'od 18 000 zł',
       priceNote: 'netto, pierwsza wersja',
-      time: '6 do 12 tygodni',
+      time: '3 do 8 tygodni',
       includes: [
         'zakres i wycena na piśmie',
         'logowanie i role',
@@ -67,7 +67,7 @@ export const services = {
         ],
         [
           'Ile trwa zrobienie aplikacji?',
-          'Prosty panel to zwykle 6 do 8 tygodni, większy system 3 do 4 miesięcy. Pierwszą działającą wersję zobaczysz po około dwóch tygodniach.',
+          'Prosta aplikacja to zwykle 3 do 4 tygodni, większy system około 2 miesięcy. Pierwszą działającą wersję zobaczysz po około dwóch tygodniach.',
         ],
         [
           'Czy muszę być z Wrocławia?',
@@ -106,7 +106,7 @@ export const services = {
       body: 'I write Angular and TypeScript, the server in Node.js, data in PostgreSQL. I have built apps since 2019, including ones where a single screen draws hundreds of elements.',
       price: 'from PLN 18,000',
       priceNote: 'net, first version',
-      time: '6 to 12 weeks',
+      time: '3 to 8 weeks',
       includes: [
         'written scope and quote',
         'sign-in and roles',
@@ -149,7 +149,7 @@ export const services = {
         ],
         [
           'How long does it take?',
-          'A simple panel usually takes 6 to 8 weeks, a larger system 3 to 4 months. You see the first working version after about two weeks.',
+          'A simple app usually takes 3 to 4 weeks, a larger system about 2 months. You see the first working version after about two weeks.',
         ],
         [
           'Do you work with companies outside Poland?',
