@@ -26,7 +26,7 @@ const ways = [
     kind: 'online',
     label: 'Wycena online',
     name: 'Wyślij zapytanie',
-    text: 'Formularz ma 15 pól, ale obowiązkowe są tylko telefon i e-mail. Zdjęcia auta można dołączyć do sześciu pól.',
+    text: 'W formularzu obowiązkowe są tylko telefon i e-mail. Można od razu dołączyć zdjęcia auta.',
     to: `${live}wycena-online/`,
     link: 'enterauto.pl/wycena-online',
   },
@@ -62,7 +62,7 @@ const groups = [
   {
     name: 'O aucie',
     fields: [
-      { name: 'Marka', span: 2, hint: 'lista 67 pozycji z Pozostałe' },
+      { name: 'Marka', span: 2 },
       { name: 'Model', span: 2 },
       { name: 'Rok produkcji', span: 2, hint: '2026 do 1999 i starszy' },
       { name: 'Paliwo', span: 6, pills: ['Benzyna', 'LPG', 'Diesel', 'Hybryda', 'Elektryczny'] },
@@ -89,7 +89,7 @@ const groups = [
 const short = ['Imię', 'Numer', 'Miejscowość', 'Marka, model, rocznik', 'Zdjęcie'];
 
 const views = [
-  { id: 'all', label: 'Wszystkie', count: 15 },
+  { id: 'all', label: 'Wszystkie', count: 20 },
   { id: 'must', label: 'Wymagane', count: 2 },
   { id: 'photos', label: 'Zdjęcia', count: 6 },
 ];
@@ -182,7 +182,7 @@ function FormAnatomy() {
           <span>
             {view === 'all' && 'pól w formularzu wyceny'}
             {view === 'must' && 'pola obowiązkowe: telefon i e-mail'}
-            {view === 'photos' && 'miejsc na zdjęcia w jednym polu'}
+            {view === 'photos' && 'pól na zdjęcia'}
           </span>
         </p>
         <div className="ea-form__tabs" role="group" aria-label="Pokaż pola">
@@ -380,7 +380,7 @@ export default function EnterAuto() {
           </h2>
           <p className="sec-head__side">
             {tie(
-              'Marka z listy 67 pozycji, rok od 2026 do 1999, paliwo, skrzynia, przebieg i do sześciu pól na zdjęcia. Obowiązkowe są tylko telefon i e-mail.',
+              'Marka, model, rok od 2026 do 1999 i starszy, paliwo, skrzynia, przebieg i do sześciu pól na zdjęcia. Obowiązkowe są tylko telefon i e-mail.',
             )}
           </p>
         </div>
