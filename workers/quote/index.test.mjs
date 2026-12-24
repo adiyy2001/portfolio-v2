@@ -23,17 +23,12 @@ function fakeD1() {
     get rows() {
       return db.prepare('SELECT * FROM leads ORDER BY id').all();
     },
-    fill(count, bot, at = new Date().toISOString()) {
-      for (let i = 0; i < count; i += 1)
-        db.prepare('INSERT INTO leads (at, lang, bot) VALUES (?, ?, ?)').run(at, 'pl', bot);
-    },
     prepare: sql => ({
       bind(...values) {
         const statement = { sql, values };
         return { ...statement, run: async () => run(statement), all: async () => run(statement) };
       },
     }),
-    batch: async statements => statements.map(run),
   };
 }
 
@@ -401,13 +396,6 @@ test('trap submissions stop filling the database at the ceiling', async () => {
   assert.equal(sent.length, 0);
 });
 
-test('submissions older than a day do not count to the ceiling', async () => {
-  const { env, sent } = setup();
-  env.LEADS.fill(500, 0, new Date(Date.now() - 25 * 3600000).toISOString());
-  assert.deepEqual(await send(env, 1), [200]);
-  assert.equal(sent[0].body.disable_notification, false);
-});
-
 test('a broken limiter and a broken database still deliver the lead', async () => {
   const { env, sent } = setup();
   env.LIMITER = {
@@ -448,25 +436,10 @@ test('the refusal over the limit can be read by the page, so the form shows the 
   assert.deepEqual(await response.json(), { ok: false, error: 'limit' });
 });
 
-test('a flood from many addresses is stopped before it can use up the database', async () => {
-  const { env, sent } = setup();
-  env.LIMITER = limiter(5);
-  env.TOTAL_LIMITER = limiter(10);
-  let batches = 0;
-  const { batch } = env.LEADS;
-  env.LEADS.batch = statements => {
-    batches += 1;
-    return batch(statements);
-  };
-  for (let i = 0; i < 200; i += 1) await worker.fetch(from(`203.0.113.${i}`), env);
-  assert.equal(batches, 10);
-  assert.equal(sent.length, 10);
-});
-
 test('a flood while the database is down cannot flood the alerts', async () => {
   const { env, sent } = setup();
   env.UNSAVED_LIMITER = limiter(2);
-  env.LEADS.batch = async () => {
+  env.LEADS.prepare = () => {
     throw new Error('quota');
   };
   const statuses = await send(env, 100);
@@ -474,11 +447,64 @@ test('a flood while the database is down cannot flood the alerts', async () => {
   assert.deepEqual(statuses.slice(0, 3), [200, 200, 429]);
 });
 
-test('the daily count reads only the rows of its own kind', () => {
-  const db = new DatabaseSync(':memory:');
-  db.exec(schema);
-  const [plan] = db
-    .prepare("EXPLAIN QUERY PLAN SELECT COUNT(*) FROM leads WHERE at > '2026' AND bot = 0")
-    .all();
-  assert.match(plan.detail, /leads_bot_at \(bot=\? AND at>\?\)/);
+test('the ceiling of one day does not carry over to the next', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-12-24T12:00:00Z') });
+  const { env, sent } = setup();
+  await send(env, 150);
+  assert.equal(sent.length, 100);
+  t.mock.timers.setTime(new Date('2026-12-25T12:00:00Z').getTime());
+  assert.deepEqual(await send(env, 1), [200]);
+  assert.equal(sent.at(-1).body.disable_notification, false);
+});
+
+test('a refused submission does not make the database scan or write leads', async () => {
+  const { env } = setup();
+  await send(env, 100);
+  const used = [];
+  const { prepare } = env.LEADS;
+  env.LEADS.prepare = sql => {
+    used.push(sql);
+    return prepare(sql);
+  };
+  await send(env, 50);
+  assert.equal(used.length, 50);
+  assert.ok(used.every(sql => sql.startsWith('INSERT INTO quota') && !sql.includes('leads')));
+  assert.equal(env.LEADS.rows.length, 100);
+});
+
+test('junk from other addresses does not block a normal lead', async () => {
+  const { env, sent } = setup();
+  env.LIMITER = limiter(5);
+  for (let i = 0; i < 200; i += 1) {
+    await worker.fetch(from(`203.0.113.${i}`, { elapsed: 10 }), env);
+    await worker.fetch(from(`203.0.113.${i}`, { contact: 'x' }), env);
+    await worker.fetch(from(`203.0.113.${i}`, { website: 'x', contact: 'x' }), env);
+  }
+  assert.equal((await worker.fetch(from('198.51.100.1'), env)).status, 200);
+  assert.equal(sent.at(-1).body.disable_notification, false);
+});
+
+test('while the database is down suspect submissions do not block a normal lead', async () => {
+  const { env, sent } = setup();
+  env.UNSAVED_LIMITER = limiter(2);
+  env.LEADS.prepare = () => {
+    throw new Error('down');
+  };
+  await send(env, 20, { elapsed: 10 });
+  assert.equal(sent.length, 2);
+  assert.ok(sent.every(({ body }) => body.disable_notification));
+  assert.deepEqual(await send(env, 1), [200]);
+  assert.equal(sent.at(-1).body.disable_notification, false);
+});
+
+test('a lead that cannot be saved still counts to the ceiling and is delivered', async () => {
+  const { env, sent } = setup();
+  const { prepare } = env.LEADS;
+  env.LEADS.prepare = sql => {
+    if (sql.startsWith('INSERT INTO leads')) throw new Error('full');
+    return prepare(sql);
+  };
+  await send(env, 150);
+  assert.equal(sent.length, 100);
+  assert.match(sent[0].body.text, /nie zapisano w bazie/);
 });

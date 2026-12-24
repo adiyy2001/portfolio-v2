@@ -3,7 +3,6 @@ const origins = new Set([site, 'https://www.adrianturbinski.pl']);
 const mail = 'adrian.turbinski@gmail.com';
 const minFillMs = 2500;
 const verdict = { human: 0, honeypot: 1, suspect: 2 };
-const dayMs = 24 * 60 * 60 * 1000;
 const dailyLimits = {
   [verdict.human]: { loud: 15, total: 100 },
   [verdict.honeypot]: { loud: 0, total: 100 },
@@ -122,18 +121,24 @@ const allowed = (limiter, key) =>
       )
     : Promise.resolve(true);
 
-const withinRate = async (request, env) =>
-  (await allowed(env.LIMITER, network(request.headers.get('CF-Connecting-IP') || 'none'))) &&
-  allowed(env.TOTAL_LIMITER, 'all');
+const warsawDay = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Warsaw' });
+
+async function takePlace(env, verdictCode) {
+  const { results } = await env.LEADS.prepare(
+    `INSERT INTO quota (day, bot, used) VALUES (?, ?, 1)
+ON CONFLICT (day, bot) DO UPDATE SET used = used + 1 WHERE used < ?
+RETURNING used`,
+  )
+    .bind(warsawDay(), verdictCode, dailyLimits[verdictCode].total)
+    .all();
+  return results[0]?.used ?? 0;
+}
 
 async function store(env, lead, verdictCode) {
-  const since = new Date(Date.now() - dayMs).toISOString();
-  const [saved, counted] = await env.LEADS.batch([
-    env.LEADS.prepare(
-      `INSERT INTO leads (at, lang, service, budget, page, source, code, bot)
-SELECT ?, ?, ?, ?, ?, ?, ?, ?
-WHERE (SELECT COUNT(*) FROM leads WHERE at > ? AND bot = ?) < ?`,
-    ).bind(
+  await env.LEADS.prepare(
+    'INSERT INTO leads (at, lang, service, budget, page, source, code, bot) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+  )
+    .bind(
       new Date().toISOString(),
       lead.lang,
       lead.service,
@@ -142,16 +147,8 @@ WHERE (SELECT COUNT(*) FROM leads WHERE at > ? AND bot = ?) < ?`,
       lead.source,
       lead.code,
       verdictCode,
-      since,
-      verdictCode,
-      dailyLimits[verdictCode].total,
-    ),
-    env.LEADS.prepare('SELECT COUNT(*) AS n FROM leads WHERE at > ? AND bot = ?').bind(
-      since,
-      verdictCode,
-    ),
-  ]);
-  return { stored: saved.meta.changes > 0, count: counted.results[0].n };
+    )
+    .run();
 }
 
 async function listLeads(request, env, url) {
@@ -186,9 +183,10 @@ const volumeNote = (count, { loud, total }) => {
   return '';
 };
 
-async function notify(env, lead, reason, stored, count) {
+async function notify(env, lead, reason, stored, place) {
   const daily = dailyLimits[reason ? verdict.suspect : verdict.human];
-  const volume = stored ? volumeNote(count, daily) : '';
+  const volume = volumeNote(place, daily);
+  const quiet = place === null ? Boolean(reason) : place > daily.loud;
   const lines = [
     `Nowe zapytanie o wycenę (${lead.lang.toUpperCase()})`,
     ...(reason ? [`MOŻLIWY BOT: ${reason}. Treść przeszła pozostałe kontrole, sprawdź ją.`] : []),
@@ -210,7 +208,7 @@ async function notify(env, lead, reason, stored, count) {
       chat_id: env.TG_CHAT,
       text: lines.join('\n'),
       disable_web_page_preview: true,
-      disable_notification: stored && count > daily.loud,
+      disable_notification: quiet,
     }),
   });
   return response.ok;
@@ -226,7 +224,10 @@ export default {
       return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
     if (origin && !origins.has(origin)) return json({ ok: false, error: 'origin' }, 403, origin);
-    const withinLimit = await withinRate(request, env);
+    const withinLimit = await allowed(
+      env.LIMITER,
+      network(request.headers.get('CF-Connecting-IP') || 'none'),
+    );
 
     let parsed;
     try {
@@ -253,7 +254,9 @@ export default {
     const trapFilled = Boolean(fields.website);
 
     if (trapFilled && !reachable(lead.contact)) {
-      await store(env, lead, verdict.honeypot).catch(() => {});
+      await takePlace(env, verdict.honeypot)
+        .then(place => place && store(env, lead, verdict.honeypot))
+        .catch(() => {});
       if (html) return Response.redirect(sentPage[lang], 303);
       return json({ ok: true }, 200, origin);
     }
@@ -269,13 +272,18 @@ export default {
     ]
       .filter(Boolean)
       .join(', ');
-    const saved = await store(env, lead, reason ? verdict.suspect : verdict.human).catch(
-      () => null,
-    );
-    if (saved ? !saved.stored : !(await allowed(env.UNSAVED_LIMITER, 'all'))) return refuse();
-    const delivered = await notify(env, lead, reason, Boolean(saved), saved?.count).catch(
-      () => false,
-    );
+    const verdictCode = reason ? verdict.suspect : verdict.human;
+    const place = await takePlace(env, verdictCode).catch(() => null);
+    if (place === 0) return refuse();
+    if (place === null && !(await allowed(env.UNSAVED_LIMITER, String(verdictCode))))
+      return refuse();
+    const stored =
+      place !== null &&
+      (await store(env, lead, verdictCode).then(
+        () => true,
+        () => false,
+      ));
+    const delivered = await notify(env, lead, reason, stored, place).catch(() => false);
     if (!delivered)
       return html ? failPage(lang) : json({ ok: false, error: 'delivery' }, 502, origin);
     if (html) return Response.redirect(sentPage[lang], 303);

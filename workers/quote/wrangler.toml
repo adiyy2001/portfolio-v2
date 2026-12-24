@@ -16,11 +16,6 @@ namespace_id = "2402"
 simple = { limit = 5, period = 60 }
 
 [[ratelimits]]
-name = "TOTAL_LIMITER"
-namespace_id = "2403"
-simple = { limit = 10, period = 60 }
-
-[[ratelimits]]
 name = "UNSAVED_LIMITER"
 namespace_id = "2404"
 simple = { limit = 2, period = 60 }
