@@ -50,3 +50,9 @@ for (const lag of [0, 2, 6, 46]) {
 test('the run stays red when the artifact never appears', () => {
   assert.deepEqual(runDeploy(Infinity), { green: false, deployedBy: [] });
 });
+
+test('files of the previous release are added after the build and before the upload', () => {
+  const keep = steps.findIndex(step => step.run?.includes('keep-previous-assets.mjs public'));
+  const build = steps.findIndex(step => step.run === 'yarn build');
+  assert.ok(build < keep && keep < uploadIndex);
+});

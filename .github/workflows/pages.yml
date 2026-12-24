@@ -43,6 +43,8 @@ jobs:
       - run: cp -r sites/dist public/wzornik
       - name: Check og, canonical and JSON-LD on every page and that the old address is gone
         run: yarn check:seo
+      - name: Keep the scripts and styles of the previous release for pages still in caches
+        run: node scripts/keep-previous-assets.mjs public https://adrianturbinski.pl
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public
