@@ -3,6 +3,12 @@ const origins = new Set([site, 'https://www.adrianturbinski.pl']);
 const mail = 'adrian.turbinski@gmail.com';
 const minFillMs = 2500;
 const verdict = { human: 0, honeypot: 1, suspect: 2 };
+const dayMs = 24 * 60 * 60 * 1000;
+const dailyLimits = {
+  [verdict.human]: { loud: 15, total: 100 },
+  [verdict.honeypot]: { loud: 0, total: 100 },
+  [verdict.suspect]: { loud: 5, total: 30 },
+};
 
 const limits = {
   service: 40,
@@ -59,11 +65,11 @@ const cleanSource = value => clip(value, limits.source).replace(/[^A-Za-z0-9:,/.
 const reachable = contact =>
   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || contact.replace(/\D/g, '').length >= 9;
 
-const failPage = lang => {
+const failPage = (lang, status = 502) => {
   const t = failText[lang];
   return new Response(
     `<!doctype html><html lang="${lang}"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${t.title}</title><body style="font:18px/1.5 system-ui,sans-serif;max-width:36em;margin:15vh auto;padding:0 24px;background:#3b0d18;color:#e9eff6"><h1>${t.title}</h1><p>${t.body} <a style="color:#9dbbe0" href="mailto:${mail}">${mail}</a>, +48 731 985 567.</p><p><a style="color:#9dbbe0" href="${site}/">${t.back}</a></p></body></html>`,
-    { status: 502, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
+    { status, headers: { 'Content-Type': 'text/html; charset=utf-8' } },
   );
 };
 
@@ -96,12 +102,38 @@ async function authorized(request, env) {
   return sameText(await sha256(token), expected);
 }
 
+const network = address => {
+  if (!address.includes(':')) return address;
+  const [head, tail] = address.toLowerCase().split('::');
+  const left = head ? head.split(':') : [];
+  const right = tail ? tail.split(':') : [];
+  const gap = tail === undefined ? 0 : Math.max(0, 8 - left.length - right.length);
+  return [...left, ...Array(gap).fill('0'), ...right]
+    .slice(0, 4)
+    .map(part => part.replace(/^0+(?=.)/, ''))
+    .join(':');
+};
+
+const allowed = (limiter, key) =>
+  limiter
+    ? limiter.limit({ key }).then(
+        ({ success }) => success,
+        () => true,
+      )
+    : Promise.resolve(true);
+
+const withinRate = async (request, env) =>
+  (await allowed(env.LIMITER, network(request.headers.get('CF-Connecting-IP') || 'none'))) &&
+  allowed(env.TOTAL_LIMITER, 'all');
+
 async function store(env, lead, verdictCode) {
-  if (!env.LEADS) return;
-  await env.LEADS.prepare(
-    'INSERT INTO leads (at, lang, service, budget, page, source, code, bot) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
-  )
-    .bind(
+  const since = new Date(Date.now() - dayMs).toISOString();
+  const [saved, counted] = await env.LEADS.batch([
+    env.LEADS.prepare(
+      `INSERT INTO leads (at, lang, service, budget, page, source, code, bot)
+SELECT ?, ?, ?, ?, ?, ?, ?, ?
+WHERE (SELECT COUNT(*) FROM leads WHERE at > ? AND bot = ?) < ?`,
+    ).bind(
       new Date().toISOString(),
       lead.lang,
       lead.service,
@@ -110,8 +142,16 @@ async function store(env, lead, verdictCode) {
       lead.source,
       lead.code,
       verdictCode,
-    )
-    .run();
+      since,
+      verdictCode,
+      dailyLimits[verdictCode].total,
+    ),
+    env.LEADS.prepare('SELECT COUNT(*) AS n FROM leads WHERE at > ? AND bot = ?').bind(
+      since,
+      verdictCode,
+    ),
+  ]);
+  return { stored: saved.meta.changes > 0, count: counted.results[0].n };
 }
 
 async function listLeads(request, env, url) {
@@ -139,11 +179,21 @@ const suspectReason = elapsed => {
   return '';
 };
 
-async function notify(env, lead, reason, stored) {
+const volumeNote = (count, { loud, total }) => {
+  if (count === loud) return 'Dużo zgłoszeń w ciągu doby, kolejne przyjdą bez dźwięku.';
+  if (count === total)
+    return 'Limit zgłoszeń w ciągu doby osiągnięty. Kolejne osoby zobaczą prośbę o mail albo telefon.';
+  return '';
+};
+
+async function notify(env, lead, reason, stored, count) {
+  const daily = dailyLimits[reason ? verdict.suspect : verdict.human];
+  const volume = stored ? volumeNote(count, daily) : '';
   const lines = [
     `Nowe zapytanie o wycenę (${lead.lang.toUpperCase()})`,
     ...(reason ? [`MOŻLIWY BOT: ${reason}. Treść przeszła pozostałe kontrole, sprawdź ją.`] : []),
     ...(stored ? [] : ['UWAGA: zapytania nie zapisano w bazie, nie wejdzie do statystyk.']),
+    ...(volume ? [`UWAGA: ${volume}`] : []),
     `Usługa: ${lead.service || 'nie wybrano'}`,
     `Budżet: ${lead.budget || 'nie podano'}`,
     `Kontakt: ${lead.contact}`,
@@ -160,6 +210,7 @@ async function notify(env, lead, reason, stored) {
       chat_id: env.TG_CHAT,
       text: lines.join('\n'),
       disable_web_page_preview: true,
+      disable_notification: stored && count > daily.loud,
     }),
   });
   return response.ok;
@@ -175,6 +226,7 @@ export default {
       return new Response(null, { status: 204, headers: cors(origin) });
     if (request.method !== 'POST') return new Response('Method not allowed', { status: 405 });
     if (origin && !origins.has(origin)) return json({ ok: false, error: 'origin' }, 403, origin);
+    const withinLimit = await withinRate(request, env);
 
     let parsed;
     try {
@@ -184,6 +236,9 @@ export default {
     }
     const { fields, html } = parsed;
     const lang = fields.lang === 'en' ? 'en' : 'pl';
+    const refuse = () =>
+      html ? failPage(lang, 429) : json({ ok: false, error: 'limit' }, 429, origin);
+    if (!withinLimit) return refuse();
     const lead = {
       lang,
       service: clip(fields.service, limits.service),
@@ -214,11 +269,13 @@ export default {
     ]
       .filter(Boolean)
       .join(', ');
-    const stored = await store(env, lead, reason ? verdict.suspect : verdict.human).then(
-      () => true,
+    const saved = await store(env, lead, reason ? verdict.suspect : verdict.human).catch(
+      () => null,
+    );
+    if (saved ? !saved.stored : !(await allowed(env.UNSAVED_LIMITER, 'all'))) return refuse();
+    const delivered = await notify(env, lead, reason, Boolean(saved), saved?.count).catch(
       () => false,
     );
-    const delivered = await notify(env, lead, reason, stored).catch(() => false);
     if (!delivered)
       return html ? failPage(lang) : json({ ok: false, error: 'delivery' }, 502, origin);
     if (html) return Response.redirect(sentPage[lang], 303);

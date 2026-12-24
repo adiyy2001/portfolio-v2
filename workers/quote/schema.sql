@@ -10,3 +10,4 @@ CREATE TABLE IF NOT EXISTS leads (
   bot INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS leads_at ON leads (at);
+CREATE INDEX IF NOT EXISTS leads_bot_at ON leads (bot, at);

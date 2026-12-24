@@ -1,0 +1,26 @@
+name = "quote"
+main = "index.js"
+compatibility_date = "2026-10-01"
+workers_dev = false
+preview_urls = false
+keep_vars = true
+
+[[d1_databases]]
+binding = "LEADS"
+database_name = "marketing-leads"
+database_id = "cdfae991-e233-4888-8135-6bdc214767b1"
+
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "2402"
+simple = { limit = 5, period = 60 }
+
+[[ratelimits]]
+name = "TOTAL_LIMITER"
+namespace_id = "2403"
+simple = { limit = 10, period = 60 }
+
+[[ratelimits]]
+name = "UNSAVED_LIMITER"
+namespace_id = "2404"
+simple = { limit = 2, period = 60 }

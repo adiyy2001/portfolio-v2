@@ -1,6 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import worker from './index.js';
 
 const token = 'test-leads-token';
@@ -8,42 +10,30 @@ const digest = createHash('sha256').update(token).digest('hex');
 const base = 'https://api.adrianturbinski.pl';
 const site = 'https://adrianturbinski.pl';
 
+const schema = readFileSync(new URL('./schema.sql', import.meta.url), 'utf8');
+
 function fakeD1() {
-  const rows = [];
+  const db = new DatabaseSync(':memory:');
+  db.exec(schema);
+  const run = ({ sql, values }) => {
+    const results = db.prepare(sql).all(...values);
+    return { results, meta: { changes: Number(db.prepare('SELECT changes() AS n').get().n) } };
+  };
   return {
-    rows,
-    prepare(sql) {
-      return {
-        bind(...values) {
-          return {
-            async run() {
-              const [at, lang, service, budget, page, source, code, bot] = values;
-              rows.push({
-                id: rows.length + 1,
-                at,
-                lang,
-                service,
-                budget,
-                page,
-                source,
-                code,
-                bot,
-              });
-            },
-            async all() {
-              const wanted = Number(sql.match(/bot = (\d)/)[1]);
-              return {
-                results: rows
-                  .filter(r => r.bot === wanted && r.at > values[0])
-                  .map(row =>
-                    Object.fromEntries(Object.entries(row).filter(([key]) => key !== 'bot')),
-                  ),
-              };
-            },
-          };
-        },
-      };
+    get rows() {
+      return db.prepare('SELECT * FROM leads ORDER BY id').all();
     },
+    fill(count, bot, at = new Date().toISOString()) {
+      for (let i = 0; i < count; i += 1)
+        db.prepare('INSERT INTO leads (at, lang, bot) VALUES (?, ?, ?)').run(at, 'pl', bot);
+    },
+    prepare: sql => ({
+      bind(...values) {
+        const statement = { sql, values };
+        return { ...statement, run: async () => run(statement), all: async () => run(statement) };
+      },
+    }),
+    batch: async statements => statements.map(run),
   };
 }
 
@@ -326,4 +316,169 @@ test('a filled trap with a reachable contact is reported as failed when the aler
   assert.deepEqual(await response.json(), { ok: false, error: 'delivery' });
   assert.equal(sent.length, 1);
   assert.equal(env.LEADS.rows[0].bot, 2);
+});
+
+const limiter = max => {
+  const seen = new Map();
+  return {
+    seen,
+    async limit({ key }) {
+      seen.set(key, (seen.get(key) || 0) + 1);
+      return { success: seen.get(key) <= max };
+    },
+  };
+};
+
+const from = (ip, fields, type = 'application/json') => {
+  const request = quote(fields);
+  request.headers.set('CF-Connecting-IP', ip);
+  if (type === 'application/json') return request;
+  const body = new URLSearchParams({ lang: 'pl', contact: 'jan@example.com', ...fields });
+  return new Request(`${base}/quote`, {
+    method: 'POST',
+    headers: { 'Content-Type': type, Origin: site, 'CF-Connecting-IP': ip },
+    body,
+  });
+};
+
+const send = async (env, count, fields) => {
+  const statuses = [];
+  for (let i = 0; i < count; i += 1) statuses.push((await worker.fetch(quote(fields), env)).status);
+  return statuses;
+};
+
+test('one address cannot flood the alerts and the database', async () => {
+  const { env, sent } = setup();
+  env.LIMITER = limiter(5);
+  const statuses = [];
+  for (let i = 0; i < 50; i += 1)
+    statuses.push((await worker.fetch(from('203.0.113.7'), env)).status);
+  assert.equal(sent.length, 5);
+  assert.equal(env.LEADS.rows.length, 5);
+  assert.deepEqual([...new Set(statuses)], [200, 429]);
+  assert.equal((await worker.fetch(from('203.0.113.8'), env)).status, 200);
+});
+
+test('addresses from one IPv6 network share the limit', async () => {
+  const { env } = setup();
+  env.LIMITER = limiter(1);
+  assert.equal((await worker.fetch(from('2001:db8:1:2::1'), env)).status, 200);
+  assert.equal((await worker.fetch(from('2001:db8:1:2:9:8:7:6'), env)).status, 429);
+  assert.equal((await worker.fetch(from('2001:db8:1:3::1'), env)).status, 200);
+});
+
+test('a flood from many addresses ends at the daily ceiling and nobody is told it was sent', async () => {
+  const { env, sent } = setup();
+  const statuses = await send(env, 300);
+  assert.equal(sent.length, 100);
+  assert.equal(env.LEADS.rows.length, 100);
+  assert.deepEqual([...new Set(statuses.slice(100))], [429]);
+  assert.equal(sent.filter(({ body }) => !body.disable_notification).length, 15);
+  assert.match(sent[14].body.text, /bez dźwięku/);
+  assert.match(sent[99].body.text, /Limit/);
+});
+
+test('parallel submissions cannot pass the ceiling', async () => {
+  const { env, sent } = setup();
+  await Promise.all(Array.from({ length: 300 }, () => worker.fetch(quote(), env)));
+  assert.equal(sent.length, 100);
+});
+
+test('a flood of suspect submissions leaves room for normal ones', async () => {
+  const { env, sent } = setup();
+  await send(env, 200, { elapsed: 10 });
+  assert.equal(sent.length, 30);
+  assert.equal(sent.filter(({ body }) => !body.disable_notification).length, 5);
+  assert.deepEqual(await send(env, 1), [200]);
+  assert.equal(sent.at(-1).body.disable_notification, false);
+  assert.doesNotMatch(sent.at(-1).body.text, /MOŻLIWY BOT/);
+});
+
+test('trap submissions stop filling the database at the ceiling', async () => {
+  const { env, sent } = setup();
+  await send(env, 200, { website: 'x', contact: 'brak' });
+  assert.equal(env.LEADS.rows.length, 100);
+  assert.equal(sent.length, 0);
+});
+
+test('submissions older than a day do not count to the ceiling', async () => {
+  const { env, sent } = setup();
+  env.LEADS.fill(500, 0, new Date(Date.now() - 25 * 3600000).toISOString());
+  assert.deepEqual(await send(env, 1), [200]);
+  assert.equal(sent[0].body.disable_notification, false);
+});
+
+test('a broken limiter and a broken database still deliver the lead', async () => {
+  const { env, sent } = setup();
+  env.LIMITER = {
+    limit: async () => {
+      throw new Error('down');
+    },
+  };
+  env.LEADS = {
+    prepare() {
+      throw new Error('down');
+    },
+  };
+  assert.deepEqual(await send(env, 1), [200]);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].body.disable_notification, false);
+  assert.match(sent[0].body.text, /nie zapisano w bazie/);
+});
+
+test('a visitor without scripts over the limit gets a page with the direct contact', async () => {
+  const { env } = setup();
+  env.LIMITER = limiter(0);
+  const response = await worker.fetch(
+    from('203.0.113.7', {}, 'application/x-www-form-urlencoded'),
+    env,
+  );
+  assert.equal(response.status, 429);
+  const page = await response.text();
+  assert.match(page, /mailto:/);
+  assert.match(page, /731 985 567/);
+});
+
+test('the refusal over the limit can be read by the page, so the form shows the direct contact', async () => {
+  const { env } = setup();
+  env.LIMITER = limiter(0);
+  const response = await worker.fetch(from('203.0.113.7'), env);
+  assert.equal(response.status, 429);
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'), site);
+  assert.deepEqual(await response.json(), { ok: false, error: 'limit' });
+});
+
+test('a flood from many addresses is stopped before it can use up the database', async () => {
+  const { env, sent } = setup();
+  env.LIMITER = limiter(5);
+  env.TOTAL_LIMITER = limiter(10);
+  let batches = 0;
+  const { batch } = env.LEADS;
+  env.LEADS.batch = statements => {
+    batches += 1;
+    return batch(statements);
+  };
+  for (let i = 0; i < 200; i += 1) await worker.fetch(from(`203.0.113.${i}`), env);
+  assert.equal(batches, 10);
+  assert.equal(sent.length, 10);
+});
+
+test('a flood while the database is down cannot flood the alerts', async () => {
+  const { env, sent } = setup();
+  env.UNSAVED_LIMITER = limiter(2);
+  env.LEADS.batch = async () => {
+    throw new Error('quota');
+  };
+  const statuses = await send(env, 100);
+  assert.equal(sent.length, 2);
+  assert.deepEqual(statuses.slice(0, 3), [200, 200, 429]);
+});
+
+test('the daily count reads only the rows of its own kind', () => {
+  const db = new DatabaseSync(':memory:');
+  db.exec(schema);
+  const [plan] = db
+    .prepare("EXPLAIN QUERY PLAN SELECT COUNT(*) FROM leads WHERE at > '2026' AND bot = 0")
+    .all();
+  assert.match(plan.detail, /leads_bot_at \(bot=\? AND at>\?\)/);
 });
