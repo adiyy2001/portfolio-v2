@@ -19,6 +19,7 @@ function stopClarity() {
 const changeEvent = 'consent:change';
 
 let reopened = false;
+let requests = 0;
 let chosen = null;
 
 export function storedConsent() {
@@ -59,6 +60,7 @@ function dropAnalyticsCookies() {
 
 export function openConsent() {
   reopened = true;
+  requests += 1;
   document.documentElement.classList.remove('consent-known');
   window.dispatchEvent(new Event(changeEvent));
 }
@@ -69,3 +71,5 @@ export function subscribeConsent(notify) {
 }
 
 export const consentPending = () => reopened || !storedConsent();
+
+export const consentRequests = () => requests;

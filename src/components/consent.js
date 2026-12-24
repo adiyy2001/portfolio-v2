@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Link } from 'gatsby';
-import { consentPending, saveConsent, subscribeConsent } from '../consent';
+import { consentPending, consentRequests, saveConsent, subscribeConsent } from '../consent';
 import { privacyPath, tie } from '../i18n';
 
 const copy = {
@@ -23,40 +23,58 @@ const copy = {
 export default function Consent({ lang }) {
   const t = copy[lang];
   const open = useSyncExternalStore(subscribeConsent, consentPending, () => true);
+  const requests = useSyncExternalStore(subscribeConsent, consentRequests, () => 0);
   const box = useRef(null);
-  const room = useRef(null);
+  const opener = useRef(null);
 
-  // The banner is fixed over the bottom of the page. The spacer keeps the footer links
-  // (scanner, privacy, statistics settings) scrollable above it while no choice is made.
   useEffect(() => {
-    if (!open || !box.current || !room.current) return undefined;
+    if (!open || !box.current) return undefined;
+    const root = document.documentElement;
     const fit = () => {
-      room.current.style.height = `${box.current.offsetHeight + 24}px`;
+      if (!box.current.offsetHeight) return;
+      const space = window.innerHeight - box.current.getBoundingClientRect().top;
+      root.style.setProperty('--consent-space', `${Math.ceil(space) + 12}px`);
     };
     fit();
     const watch = new ResizeObserver(fit);
     watch.observe(box.current);
-    return () => watch.disconnect();
+    window.addEventListener('resize', fit);
+    return () => {
+      watch.disconnect();
+      window.removeEventListener('resize', fit);
+      root.style.removeProperty('--consent-space');
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open || !requests || !box.current) return;
+    opener.current = document.activeElement;
+    box.current.focus({ preventScroll: true });
+  }, [open, requests]);
+
+  useEffect(() => {
+    if (open) return;
+    const place = opener.current?.getBoundingClientRect();
+    if (place && place.bottom > 0 && place.top < window.innerHeight)
+      opener.current.focus({ preventScroll: true });
+    opener.current = null;
   }, [open]);
 
   if (!open) return null;
 
   return (
-    <>
-      <div className="consent-room" ref={room} aria-hidden="true" />
-      <section className="consent" ref={box} aria-label={t.aria}>
-        <p className="consent__text">
-          {tie(t.text)} <Link to={privacyPath[lang]}>{t.policy}</Link>
-        </p>
-        <div className="consent__actions">
-          <button type="button" className="btn" onClick={() => saveConsent('denied')}>
-            {t.reject}
-          </button>
-          <button type="button" className="btn" onClick={() => saveConsent('granted')}>
-            {t.accept}
-          </button>
-        </div>
-      </section>
-    </>
+    <section className="consent" ref={box} aria-label={t.aria} tabIndex={-1}>
+      <p className="consent__text">
+        {tie(t.text)} <Link to={privacyPath[lang]}>{t.policy}</Link>
+      </p>
+      <div className="consent__actions">
+        <button type="button" className="btn" onClick={() => saveConsent('denied')}>
+          {t.reject}
+        </button>
+        <button type="button" className="btn" onClick={() => saveConsent('granted')}>
+          {t.accept}
+        </button>
+      </div>
+    </section>
   );
 }

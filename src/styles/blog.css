@@ -77,6 +77,16 @@
   line-height: 1.35;
 }
 
+@media (min-width: 900px) {
+  html:has(.consent) .toc {
+    max-height: calc(100vh - 96px - var(--consent-space, 0px));
+    margin-left: -6px;
+    padding-left: 6px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+}
+
 .toc__label {
   display: flex;
   align-items: center;

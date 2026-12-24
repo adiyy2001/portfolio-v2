@@ -244,6 +244,7 @@ export default function Layout({ path, children }) {
       <a className="skip" href="#main">
         {t.skip}
       </a>
+      <Consent lang={lang} />
       <Header lang={lang} view={view} />
       <main id="main" tabIndex={-1} ref={main}>
         <AnimatePresence mode={gliding ? 'sync' : 'wait'}>
@@ -251,7 +252,7 @@ export default function Layout({ path, children }) {
         </AnimatePresence>
       </main>
       <Footer lang={lang} />
-      <Consent lang={lang} />
+      <div className="consent-room" aria-hidden="true" />
       <div className="swap" ref={swap} aria-hidden="true">
         <p className="swap__word">{t.words[view] || t.words.home}</p>
         <svg className="swap__stitch" viewBox="0 0 560 20" preserveAspectRatio="none">
