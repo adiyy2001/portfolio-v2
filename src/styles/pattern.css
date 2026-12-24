@@ -361,7 +361,8 @@
   padding: 72px 44px 44px;
   background: #f4efe4;
   color: var(--ink);
-  border-radius: 6px 6px 18px 18px;
+  --corner: 18px;
+  border-radius: 6px 6px var(--corner) var(--corner);
   box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.85);
   transform-origin: 50% 24px;
 }
@@ -371,7 +372,7 @@
   position: absolute;
   inset: 10px;
   border: 1.5px dashed rgba(142, 18, 38, 0.55);
-  border-radius: 4px 4px 12px 12px;
+  border-radius: 4px 4px calc(var(--corner) / 2) calc(var(--corner) / 2);
   pointer-events: none;
 }
 
@@ -484,8 +485,10 @@
 
 .pat-phone {
   grid-column: 10 / span 3;
-  padding: 10px;
-  border-radius: 34px;
+  --corner: 34px;
+  --inset: 10px;
+  padding: var(--inset);
+  border-radius: var(--corner);
   background: var(--ink);
   box-shadow: 0 40px 70px -40px rgba(20, 24, 31, 0.9);
   transform: rotate(3deg);
@@ -495,7 +498,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 26px;
+  border-radius: calc(var(--corner) - var(--inset));
 }
 
 .pat-spec__stack {

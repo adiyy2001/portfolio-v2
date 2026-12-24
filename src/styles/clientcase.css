@@ -2,8 +2,10 @@
   position: relative;
   width: min(100%, 290px);
   margin-inline: auto;
-  padding: 10px;
-  border-radius: 40px;
+  --corner: 40px;
+  --inset: 10px;
+  padding: var(--inset);
+  border-radius: var(--corner);
   background: var(--ink);
   box-shadow:
     0 0 0 2px var(--ink-soft),
@@ -26,7 +28,7 @@
 .cc-phone img {
   width: 100%;
   height: auto;
-  border-radius: 30px;
+  border-radius: calc(var(--corner) - var(--inset));
   background: var(--chalk);
 }
 
@@ -1450,9 +1452,13 @@
   flex-direction: column;
   gap: 3px;
   height: clamp(380px, 32vw, 460px);
-  padding: 8px;
-  border: 1.5px solid var(--chalk-blue);
-  border-radius: 28px;
+  --corner: 28px;
+  --edge: 1.5px;
+  --inset: 8px;
+  --nested: calc(var(--corner) - var(--edge) - var(--inset));
+  padding: var(--inset);
+  border: var(--edge) solid var(--chalk-blue);
+  border-radius: var(--corner);
 }
 
 .ea-screen__band {
@@ -1464,6 +1470,16 @@
   border-radius: 8px;
   background: color-mix(in srgb, var(--chalk) 14%, transparent);
   font: 600 0.8125rem / 1.1 var(--text);
+}
+
+.ea-screen__band:first-child {
+  border-top-left-radius: var(--nested);
+  border-top-right-radius: var(--nested);
+}
+
+.ea-screen__band:last-child {
+  border-bottom-right-radius: var(--nested);
+  border-bottom-left-radius: var(--nested);
 }
 
 .ea-screen__band--gap {
