@@ -240,7 +240,7 @@ export default function Privacy() {
           Możesz poprosić o jej usunięcie albo o wgląd w to, co o Tobie mam, pisząc na
           contact@adrianturbinski.pl. Możesz też złożyć skargę do Prezesa UODO.
         </p>
-        <p>Ostatnia aktualizacja: 22 grudnia 2026.</p>
+        <p>Ostatnia aktualizacja: 25 grudnia 2026.</p>
       </section>
     </>
   );

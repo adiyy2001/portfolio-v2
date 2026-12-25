@@ -190,7 +190,7 @@ export default function Privacy() {
           contact@adrianturbinski.pl. You can also complain to the Polish data protection authority
           (UODO).
         </p>
-        <p>Last updated: 22 December 2026.</p>
+        <p>Last updated: 25 December 2026.</p>
       </section>
     </>
   );
