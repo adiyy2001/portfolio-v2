@@ -165,6 +165,14 @@
   max-width: 100%;
 }
 
+section.prose {
+  padding-inline: var(--pad);
+}
+
+section.prose > * {
+  max-width: 68ch;
+}
+
 .prose h2 {
   scroll-margin-top: 96px;
 }
