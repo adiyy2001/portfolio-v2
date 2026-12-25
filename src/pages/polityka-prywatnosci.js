@@ -56,7 +56,7 @@ export default function Privacy() {
           Bezpłatny skaner dostępności pod adresem /skaner/ to usługa świadczona drogą elektroniczną
           na zasadach opisanych w <a href="/regulamin-skanera/">regulaminie skanera</a>.
           Administratorem danych jestem ja, Adrian Turbiński (ul. Przejazdowa 21C lok. 19, 51-167
-          Wrocław, contact@adrianturbinski.pl).
+          Wrocław, <span>contact@adrianturbinski.pl</span>).
         </p>
         <h3>Jakie dane zbieram</h3>
         <ul>

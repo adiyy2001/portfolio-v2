@@ -133,6 +133,11 @@ const checkImage = src => {
   return null;
 };
 
+const mailBesideElement = html =>
+  /(?:<\/[a-z\d]+>|-->)[^<>]*@adrianturbinski\.pl|@adrianturbinski\.pl[^<>]*<(?!\/)/i.test(
+    html.replace(/<(script|style)\b[\s\S]*?<\/\1>/gi, '').replace(/^[\s\S]*<\/head>/i, ''),
+  );
+
 if (!existsSync(root)) {
   console.error(`check-seo-tags: ${root}/ not found, build the site first`);
   process.exit(2);
@@ -153,6 +158,8 @@ for (const file of files) {
   const missing = required.filter(([, test]) => !test(html)).map(([key]) => key);
   const image = meta(html, 'og:image');
   const problems = image ? [checkImage(image)].filter(Boolean) : [];
+  if (mailBesideElement(html))
+    problems.push('a bare e-mail address shares its parent with elements, wrap it in a span');
   if (rule) problems.push(`listed as an exception (${rule.reason}) but has no noindex`);
   if (missing.length || problems.length) failures.push([file, missing, problems]);
 }
