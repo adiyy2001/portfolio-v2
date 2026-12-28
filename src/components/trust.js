@@ -13,7 +13,7 @@ const copy = {
       ['REGON', '520691289'],
       ['Status VAT', 'czynny podatnik VAT'],
       ['Data rejestracji', '3 stycznia 2022'],
-      ['Miasto', 'Wrocław'],
+      ['Adres', 'Przejazdowa 21c, 51-167 Wrocław'],
     ],
   },
   en: {
@@ -26,7 +26,7 @@ const copy = {
       ['REGON', '520691289'],
       ['VAT status', 'active VAT payer'],
       ['Registered', '3 January 2022'],
-      ['City', 'Wrocław'],
+      ['Address', 'Przejazdowa 21c, 51-167 Wrocław'],
     ],
   },
 };

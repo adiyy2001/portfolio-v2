@@ -168,7 +168,14 @@ const graph = ({
       taxID: '8952236530',
       vatID: 'PL8952236530',
       foundingDate: '2022-01-03',
-      address: { '@type': 'PostalAddress', addressLocality: 'Wrocław', addressCountry: 'PL' },
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Przejazdowa 21c',
+        postalCode: '51-167',
+        addressLocality: 'Wrocław',
+        addressRegion: 'dolnośląskie',
+        addressCountry: 'PL',
+      },
       areaServed: [
         { '@type': 'City', name: 'Wrocław' },
         { '@type': 'AdministrativeArea', name: 'Dolnośląskie' },
