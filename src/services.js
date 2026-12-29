@@ -254,7 +254,7 @@ export const services = {
         terms: [
           [
             'Płatność',
-            'Na fakturę VAT B2B, kwoty są netto. Dokładną cenę dostajesz na piśmie w dwa dni robocze.',
+            'Od 20 do 30% płacisz na start, resztę po kolejnych etapach, gdy je zaakceptujesz. Na fakturę VAT B2B, kwoty są netto. Dokładną cenę dostajesz na piśmie w dwa dni robocze.',
           ],
           [
             'Poprawki',
