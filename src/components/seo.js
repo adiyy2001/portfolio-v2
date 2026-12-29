@@ -197,6 +197,7 @@ const graph = ({
             url: url(routes.services[lang]),
             itemListElement: serviceKeys.map(key => ({
               '@type': 'Offer',
+              name: `${services[key][lang].name}, ${services[key][lang].priceNote}`,
               url: url(routes[`svc-${key}`][lang]),
               priceCurrency: 'PLN',
               price: amount(services[key][lang].price),
@@ -230,11 +231,11 @@ const graph = ({
         offers: {
           '@type': 'Offer',
           priceCurrency: 'PLN',
-          price: amount(service.price),
+          price: amount(service.lowestPrice ?? service.price),
           priceSpecification: {
             '@type': 'PriceSpecification',
             priceCurrency: 'PLN',
-            minPrice: amount(service.price),
+            minPrice: amount(service.lowestPrice ?? service.price),
             valueAddedTaxIncluded: false,
           },
         },

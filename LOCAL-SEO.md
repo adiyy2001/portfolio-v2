@@ -35,7 +35,7 @@ I design and build websites and web applications for small and mid-sized compani
 
 ## Services (one line each, for directories with a service list)
 
-- Strony internetowe: od 2 990 zł netto. https://adrianturbinski.pl/uslugi/strony-internetowe/
+- Strony internetowe: jedna podstrona od 1 990 zł, do 5 podstron od 2 990 zł netto. https://adrianturbinski.pl/uslugi/strony-internetowe/
 - Sklepy internetowe: od 4 500 zł netto. https://adrianturbinski.pl/uslugi/sklepy-internetowe/
 - Aplikacje webowe: od 18 000 zł netto. https://adrianturbinski.pl/uslugi/aplikacje-webowe/
 - Dostępność WCAG, audyt i poprawki: od 1 900 zł netto. https://adrianturbinski.pl/uslugi/dostepnosc-wcag/

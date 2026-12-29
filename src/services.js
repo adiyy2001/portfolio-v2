@@ -180,6 +180,7 @@ export const services = {
       lead: 'Projektuję i tworzę strony internetowe dla firm z Wrocławia i Dolnego Śląska. Cena strony internetowej do 5 podstron zaczyna się od 2 990 zł netto, a gotowa jest w 2 do 4 tygodni od chwili, gdy mamy treści. W cenie projekt, kod bez szablonów, SEO, wizytówka Google i WCAG 2.1 AA.',
       body: 'Kod piszę od zera, bez ciężkich szablonów, więc strona nie zwalnia po roku. Ta strona, którą czytasz, ma 100 punktów wydajności w Lighthouse.',
       price: 'od 2 990 zł',
+      lowestPrice: 'od 1 990 zł',
       priceNote: 'netto, do 5 podstron',
       time: '2 do 4 tygodni',
       includes: [
@@ -402,10 +403,11 @@ export const services = {
       title: 'Sites | cut to fit.',
       seoTitle: 'Websites for companies, Wrocław, Adrian Turbiński',
       description:
-        'Websites for companies: fast, usable from the keyboard, with SEO basics and a Google Business Profile. Design, code and deployment from PLN 2,990 net.',
+        'Websites for companies with SEO basics and a Google Business Profile. A single page from PLN 1,990, up to 5 pages from PLN 2,990 net.',
       lead: 'A company site that opens in a second, works with a keyboard and a screen reader, and can be found on Google. Design, code and deployment.',
       body: 'I write the code from scratch without heavy templates, so the site does not slow down after a year. The site you are reading scores 100 for performance in Lighthouse.',
       price: 'from PLN 2,990',
+      lowestPrice: 'from PLN 1,990',
       priceNote: 'net, up to 5 pages',
       time: '2 to 4 weeks',
       includes: [
