@@ -49,7 +49,7 @@ Szczegóły pakietu są na stronie [utrzymanie i rozwój](/uslugi/utrzymanie/).
 
 ## Ile kosztuje strona internetowa na WordPressie
 
-WordPressa nie używam i piszę strony od zera, ale klienci często o niego pytają, więc tłumaczę, na czym polega różnica. Strona na WordPressie bywa tańsza na starcie, gdy wykonawca bierze gotowy motyw i podmienia w nim teksty oraz zdjęcia. Koszty wychodzą później, a w pierwszej wycenie ich nie widać. WordPress i jego wtyczki trzeba regularnie aktualizować, bo bez tego strona łatwo pada ofiarą ataków. Ciężki motyw spowalnia ładowanie, szczególnie na telefonie.
+Nowe strony piszę od zera, ale na WordPressie zbudowałem na przykład stronę [wykonawcy domów szkieletowych](/archive/budujzdrowo/) i [skupu aut](/archive/enterauto/), więc znam obie drogi. Strona na WordPressie bywa tańsza na starcie, gdy wykonawca bierze gotowy motyw i podmienia w nim teksty oraz zdjęcia. Koszty wychodzą później, a w pierwszej wycenie ich nie widać. WordPress i jego wtyczki trzeba regularnie aktualizować, bo bez tego strona łatwo pada ofiarą ataków. Ciężki motyw spowalnia ładowanie, szczególnie na telefonie.
 
 Jeśli masz już stronę na WordPressie, często sam dodajesz treści i znasz panel, możesz ją spokojnie zostawić. Gdy strona ma się szybko ładować i przyprowadzać klientów z Google, kod pisany od zera zwykle wychodzi taniej w kolejnych latach.
 

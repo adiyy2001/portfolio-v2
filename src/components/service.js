@@ -327,6 +327,7 @@ export function PriceRack({ lang }) {
 
 export function ServicesIndex({ lang }) {
   const t = servicesIndex[lang];
+  const { name, price, priceNote } = services.sites[lang];
   return (
     <>
       <Hero
@@ -341,6 +342,12 @@ export function ServicesIndex({ lang }) {
           </div>
         }>
         <dl className="gauge">
+          <div className="gauge__row">
+            <dt>{tie(name)}</dt>
+            <dd>
+              <strong>{tie(price)}</strong> {tie(priceNote)}
+            </dd>
+          </div>
           <div className="gauge__row">
             <dt>{t.rateLabel}</dt>
             <dd>
