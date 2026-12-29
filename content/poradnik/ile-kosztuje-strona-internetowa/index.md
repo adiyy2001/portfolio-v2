@@ -1,14 +1,15 @@
 ---
 title: 'Ile kosztuje strona internetowa w 2026 roku?'
 description: 'Ile kosztuje strona internetowa dla firmy, sklep i utrzymanie. Konkretne ceny od programisty z Wrocławia i to, co na nie wpływa.'
-answer: 'Ile kosztuje strona internetowa? U mnie strona firmowa do 5 podstron kosztuje od 3 500 zł netto, a strona z blogiem albo w kilku językach od 7 000 zł netto. Do tego dochodzi domena z hostingiem, zwykle kilkaset złotych rocznie, i opcjonalna opieka od 300 zł netto miesięcznie.'
+answer: 'Ile kosztuje strona internetowa? U mnie jedna podstrona kosztuje od 1 990 zł netto, strona firmowa do 5 podstron od 2 990 zł netto, a strona z blogiem albo w kilku językach od 5 990 zł netto. Do tego dochodzi domena z hostingiem, zwykle kilkaset złotych rocznie, i opcjonalna opieka od 300 zł netto miesięcznie.'
 date: '2026-10-26T21:00:00+01:00'
+updated: '2026-12-29T14:50:00+01:00'
 slug: 'ile-kosztuje-strona-internetowa'
 service: 'sites'
 tags: ['strony internetowe', 'cennik']
 faq:
   - q: 'Ile kosztuje strona wizytówka?'
-    a: 'Prosta strona wizytówka, czyli jedna albo kilka podstron z ofertą i kontaktem, mieści się w cenie strony firmowej: od 3 500 zł netto.'
+    a: 'Jedna podstrona z ofertą i kontaktem kosztuje u mnie od 1 990 zł netto, a strona do 5 podstron od 2 990 zł netto.'
   - q: 'Ile kosztuje domena i hosting?'
     a: 'Zwykle kilkaset złotych rocznie za oba. Konta zakładam na Twoją firmę, więc płacisz dostawcom bezpośrednio i nic nie jest przypisane do mnie.'
   - q: 'Ile trwa zrobienie strony internetowej?'
@@ -21,7 +22,7 @@ Cena strony zależy głównie od trzech rzeczy: ile ma podstron, czy projekt pow
 
 ## Ile kosztuje strona internetowa dla firmy
 
-Strona firmowa do 5 podstron kosztuje u mnie od 3 500 zł netto. Wystarczy to większości firm usługowych: strona główna, oferta, cennik, o firmie i kontakt. W tej cenie dostajesz:
+Strona firmowa do 5 podstron kosztuje u mnie od 2 990 zł netto. Wystarczy to większości firm usługowych: strona główna, oferta, cennik, o firmie i kontakt. W tej cenie dostajesz:
 
 - projekt zrobiony pod Twoją markę,
 - kod pisany od zera, bez ciężkich szablonów,
@@ -29,7 +30,9 @@ Strona firmowa do 5 podstron kosztuje u mnie od 3 500 zł netto. Wystarczy to wi
 - wizytówkę Google, Search Console i statystyki z banerem zgody,
 - zgodność z WCAG 2.1 na poziomie AA, czyli obsługę z klawiatury i czytnika ekranu.
 
-Strona z blogiem albo w kilku językach kosztuje od 7 000 zł netto. Dochodzi praca przy szablonach wpisów, tłumaczeniach i adresach dla każdej wersji językowej.
+Jedna podstrona z ofertą, cennikiem i kontaktem kosztuje od 1 990 zł netto i ma ten sam zakres. Wystarcza firmie z jedną usługą.
+
+Strona z blogiem albo w kilku językach kosztuje od 5 990 zł netto. Dochodzi praca przy szablonach wpisów, tłumaczeniach i adresach dla każdej wersji językowej.
 
 Na cenę najbardziej wpływają trzy rzeczy:
 

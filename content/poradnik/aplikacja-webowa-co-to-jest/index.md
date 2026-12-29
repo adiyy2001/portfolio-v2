@@ -36,7 +36,7 @@ Wiele firm ma jedno i drugie. Strona przyciąga klientów z Google, a aplikacja 
 | Do czego służy | pokazuje ofertę i kontakt | ludzie w niej pracują na swoich danych |
 | Logowanie      | zwykle brak               | konta i role użytkowników              |
 | Dane           | treści wpisane raz        | baza danych zmieniana codziennie       |
-| Cena u mnie    | od 3 500 zł netto         | od 18 000 zł netto                     |
+| Cena u mnie    | od 2 990 zł netto         | od 18 000 zł netto                     |
 | Czas           | 2 do 4 tygodni            | 3 do 8 tygodni                         |
 
 ## Rodzaje aplikacji webowych

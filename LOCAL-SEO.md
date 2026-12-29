@@ -27,15 +27,15 @@ Strony internetowe, aplikacje webowe i audyty dostępności WCAG dla firm. Progr
 
 ## Long description (up to 750 characters)
 
-Projektuję i programuję strony internetowe oraz aplikacje webowe dla małych i średnich firm z Wrocławia i z całej Polski. Projekt, kod, wdrożenie i późniejszą opiekę robię sam, więc od pierwszej rozmowy do końca masz kontakt z jedną osobą. Każda strona spełnia WCAG 2.1 AA, więc obsłużysz ją także klawiaturą albo czytnikiem ekranu. Istniejące serwisy sprawdzam i poprawiam pod Europejski akt o dostępności. Strona firmowa kosztuje od 3 500 zł netto, aplikacja webowa od 18 000 zł netto. Pracuję na fakturę B2B, a wycenę na piśmie dostajesz w ciągu dwóch dni roboczych.
+Projektuję i programuję strony internetowe oraz aplikacje webowe dla małych i średnich firm z Wrocławia i z całej Polski. Projekt, kod, wdrożenie i późniejszą opiekę robię sam, więc od pierwszej rozmowy do końca masz kontakt z jedną osobą. Każda strona spełnia WCAG 2.1 AA, więc obsłużysz ją także klawiaturą albo czytnikiem ekranu. Istniejące serwisy sprawdzam i poprawiam pod Europejski akt o dostępności. Strona firmowa kosztuje od 2 990 zł netto, aplikacja webowa od 18 000 zł netto. Pracuję na fakturę B2B, a wycenę na piśmie dostajesz w ciągu dwóch dni roboczych.
 
 ## Long description, English (Clutch, GoodFirms)
 
-I design and build websites and web applications for small and mid-sized companies in Wrocław and across Poland. I handle the design, the code, the launch and the maintenance myself, so you deal with one person from the first call. Every site meets WCAG 2.1 AA. For existing websites I run accessibility audits and fix what the European Accessibility Act requires. Websites start at PLN 3,500 net, web applications at PLN 18,000 net. B2B invoice, written quote within two working days.
+I design and build websites and web applications for small and mid-sized companies in Wrocław and across Poland. I handle the design, the code, the launch and the maintenance myself, so you deal with one person from the first call. Every site meets WCAG 2.1 AA. For existing websites I run accessibility audits and fix what the European Accessibility Act requires. Websites start at PLN 1,990 net, web applications at PLN 18,000 net. B2B invoice, written quote within two working days.
 
 ## Services (one line each, for directories with a service list)
 
-- Strony internetowe: od 3 500 zł netto. https://adrianturbinski.pl/uslugi/strony-internetowe/
+- Strony internetowe: od 2 990 zł netto. https://adrianturbinski.pl/uslugi/strony-internetowe/
 - Sklepy internetowe: od 4 500 zł netto. https://adrianturbinski.pl/uslugi/sklepy-internetowe/
 - Aplikacje webowe: od 18 000 zł netto. https://adrianturbinski.pl/uslugi/aplikacje-webowe/
 - Dostępność WCAG, audyt i poprawki: od 1 900 zł netto. https://adrianturbinski.pl/uslugi/dostepnosc-wcag/
@@ -67,7 +67,7 @@ Skip paid "premium" packages and directories that ask for a backlink in return.
 
 One post a week, Tuesday morning, button "Więcej informacji" to the linked page. Image: a Wzornik mockup from `C:\Users\Adrian\Downloads\wizytowka-google`.
 
-1. Strona firmowa kosztuje u mnie od 3 500 zł netto. W cenie jest projekt pod Twoją markę, SEO z danymi strukturalnymi i podpięcie wizytówki Google. Wycenę na piśmie dostajesz w dwa dni robocze. Link: /uslugi/strony-internetowe/
+1. Strona firmowa kosztuje u mnie od 2 990 zł netto. W cenie jest projekt pod Twoją markę, SEO z danymi strukturalnymi i podpięcie wizytówki Google. Wycenę na piśmie dostajesz w dwa dni robocze. Link: /uslugi/strony-internetowe/
 2. Od 28 czerwca 2025 sklepy internetowe w UE podlegają Europejskiemu aktowi o dostępności. Przechodzę Twoją stronę klawiaturą i czytnikiem ekranu, spisuję błędy i poprawiam je w kodzie. Audyt kosztuje od 1 900 zł netto. Link: /uslugi/dostepnosc-wcag/
 3. Jeśli pół firmy edytuje naraz jeden arkusz Excela, prosta aplikacja webowa z logowaniem, rolami i panelem administracyjnym zwykle się zwraca. Pierwsza wersja kosztuje od 18 000 zł netto, płacisz po etapach. Link: /uslugi/aplikacje-webowe/
 4. Biorę pod opiekę strony i aplikacje, także napisane przez kogoś innego. Aktualizuję zależności, robię kopie zapasowe, pilnuję błędów i wprowadzam drobne zmiany, a czas reakcji zapisujemy w umowie. Pakiet od 300 zł netto miesięcznie. Link: /uslugi/utrzymanie/

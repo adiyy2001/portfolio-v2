@@ -174,12 +174,12 @@ export const services = {
       sr: '',
       kicker: 'Skrojone na miarę',
       title: 'Strony internetowe | we Wrocławiu.',
-      seoTitle: 'Strony internetowe Wrocław, cena od 3 500 zł netto',
+      seoTitle: 'Strony internetowe Wrocław, cena od 1 990 zł netto',
       description:
-        'Strony internetowe dla firm z Wrocławia: cena od 3 500 zł netto za stronę do 5 podstron, gotowa w 2 do 4 tygodni. Projekt, SEO, wizytówka Google i WCAG w cenie.',
-      lead: 'Projektuję i tworzę strony internetowe dla firm z Wrocławia i Dolnego Śląska. Cena strony internetowej do 5 podstron zaczyna się od 3 500 zł netto, a gotowa jest w 2 do 4 tygodni od chwili, gdy mamy treści. W cenie projekt, kod bez szablonów, SEO, wizytówka Google i WCAG 2.1 AA.',
+        'Strony internetowe dla firm z Wrocławia: jedna podstrona od 1 990 zł, do 5 podstron od 2 990 zł netto. Projekt, SEO, wizytówka Google i WCAG w cenie.',
+      lead: 'Projektuję i tworzę strony internetowe dla firm z Wrocławia i Dolnego Śląska. Cena strony internetowej do 5 podstron zaczyna się od 2 990 zł netto, a gotowa jest w 2 do 4 tygodni od chwili, gdy mamy treści. W cenie projekt, kod bez szablonów, SEO, wizytówka Google i WCAG 2.1 AA.',
       body: 'Kod piszę od zera, bez ciężkich szablonów, więc strona nie zwalnia po roku. Ta strona, którą czytasz, ma 100 punktów wydajności w Lighthouse.',
-      price: 'od 3 500 zł',
+      price: 'od 2 990 zł',
       priceNote: 'netto, do 5 podstron',
       time: '2 do 4 tygodni',
       includes: [
@@ -190,7 +190,7 @@ export const services = {
         'WCAG 2.1 AA',
         'statystyki z banerem zgody',
       ],
-      foot: 'Strona z blogiem albo w kilku językach: od 7 000 zł netto.',
+      foot: 'Jedna podstrona: od 1 990 zł netto. Strona z blogiem albo w kilku językach: od 5 990 zł netto.',
       whoLead:
         'Robię strony internetowe dla firm z Wrocławia i Dolnego Śląska, a zdalnie dla całej Polski. We Wrocławiu mogę przyjechać na spotkanie.',
       who: [
@@ -205,8 +205,21 @@ export const services = {
         lead: 'Koszt strony internetowej zależy od liczby podstron i funkcji. Kwoty netto, wycenę na piśmie dostajesz w dwa dni robocze.',
         cards: [
           {
+            name: 'Jedna podstrona',
+            price: 'od 1 990 zł',
+            note: 'netto',
+            text: 'Strona wizytówka albo landing page dla firmy z jedną usługą: oferta, cennik i kontakt na jednej stronie.',
+            items: [
+              'projekt pod twoją markę',
+              'kod bez szablonów',
+              'SEO i dane strukturalne',
+              'wizytówka Google',
+              'WCAG 2.1 AA',
+            ],
+          },
+          {
             name: 'Strona firmowa',
-            price: 'od 3 500 zł',
+            price: 'od 2 990 zł',
             note: 'netto',
             time: '2 do 4 tygodni',
             text: 'Do 5 podstron. Wystarcza większości firm usługowych: strona główna, oferta, cennik, o firmie i kontakt.',
@@ -220,7 +233,7 @@ export const services = {
           },
           {
             name: 'Blog albo kilka języków',
-            price: 'od 7 000 zł',
+            price: 'od 5 990 zł',
             note: 'netto',
             text: 'Dochodzi praca przy szablonach wpisów, tłumaczeniach i adresach każdej wersji językowej.',
             items: [
@@ -323,11 +336,11 @@ export const services = {
       faq: [
         [
           'Ile kosztuje strona internetowa dla firmy?',
-          'Strona firmowa do 5 podstron kosztuje od 3 500 zł netto. Rozbudowana strona z blogiem albo w kilku językach od 7 000 zł netto. Domena i hosting to zwykle kilkaset złotych rocznie.',
+          'Jedna podstrona kosztuje od 1 990 zł netto, a strona firmowa do 5 podstron od 2 990 zł netto. Rozbudowana strona z blogiem albo w kilku językach od 5 990 zł netto. Domena i hosting to zwykle kilkaset złotych rocznie.',
         ],
         [
           'Ile kosztuje strona wizytówka?',
-          'Prosta strona wizytówka, czyli jedna albo kilka podstron z ofertą i kontaktem, mieści się w cenie strony firmowej: od 3 500 zł netto.',
+          'Jedna podstrona z ofertą i kontaktem kosztuje od 1 990 zł netto. Gdy potrzebujesz kilku podstron, do 5 włącznie, cena zaczyna się od 2 990 zł netto.',
         ],
         [
           'Ile trwa zrobienie strony?',
@@ -347,11 +360,11 @@ export const services = {
         ],
         [
           'Jaki jest cennik stron internetowych we Wrocławiu?',
-          'Strona firmowa do 5 podstron kosztuje od 3 500 zł netto, strona z blogiem albo w kilku językach od 7 000 zł netto. Opieka po starcie to od 300 zł netto miesięcznie, a godzina pracy 160 zł netto. Sklep internetowy wyceniam osobno, od 4 500 zł netto. Na rynku proste strony kosztują orientacyjnie 2 500 do 5 000 zł netto, a firmowe 5 000 do 10 000 zł netto.',
+          'Jedna podstrona kosztuje od 1 990 zł netto, strona firmowa do 5 podstron od 2 990 zł netto, a strona z blogiem albo w kilku językach od 5 990 zł netto. Opieka po starcie to od 300 zł netto miesięcznie, a godzina pracy 160 zł netto. Sklep internetowy wyceniam osobno, od 4 500 zł netto. Na rynku proste strony kosztują orientacyjnie 2 500 do 5 000 zł netto, a firmowe 5 000 do 10 000 zł netto.',
         ],
         [
           'Czy robisz tanie strony internetowe?',
-          'Moja najniższa cena to 3 500 zł netto za stronę do 5 podstron. Jest w niej pełny zakres: projekt pod twoją markę, kod bez szablonów, SEO i zgodność z WCAG. Wycenę na piśmie dostajesz w dwa dni robocze.',
+          'Moja najniższa cena to 1 990 zł netto za jedną podstronę, a strona do 5 podstron kosztuje od 2 990 zł netto. W obu jest pełny zakres: projekt pod twoją markę, kod bez szablonów, SEO i zgodność z WCAG. Wycenę na piśmie dostajesz w dwa dni robocze.',
         ],
         [
           'Czy spotkasz się ze mną we Wrocławiu?',
@@ -375,7 +388,7 @@ export const services = {
         ],
         [
           'Od czego zależy koszt strony internetowej?',
-          'Od liczby podstron, od tego, czy strona ma blog albo kilka języków, i od tego, czy teksty są gotowe. Do 5 podstron cena zaczyna się od 3 500 zł netto, z blogiem albo w kilku językach od 7 000 zł netto. Dokładną kwotę dostajesz na piśmie w ciągu dwóch dni roboczych od rozmowy.',
+          'Od liczby podstron, od tego, czy strona ma blog albo kilka języków, i od tego, czy teksty są gotowe. Jedna podstrona kosztuje od 1 990 zł netto, do 5 podstron cena zaczyna się od 2 990 zł netto, a z blogiem albo w kilku językach od 5 990 zł netto. Dokładną kwotę dostajesz na piśmie w ciągu dwóch dni roboczych od rozmowy.',
         ],
         [
           'Jak zacząć?',
@@ -389,10 +402,10 @@ export const services = {
       title: 'Sites | cut to fit.',
       seoTitle: 'Websites for companies, Wrocław, Adrian Turbiński',
       description:
-        'Websites for companies: fast, usable from the keyboard, with SEO basics and a Google Business Profile. Design, code and deployment from PLN 3,500 net.',
+        'Websites for companies: fast, usable from the keyboard, with SEO basics and a Google Business Profile. Design, code and deployment from PLN 2,990 net.',
       lead: 'A company site that opens in a second, works with a keyboard and a screen reader, and can be found on Google. Design, code and deployment.',
       body: 'I write the code from scratch without heavy templates, so the site does not slow down after a year. The site you are reading scores 100 for performance in Lighthouse.',
-      price: 'from PLN 3,500',
+      price: 'from PLN 2,990',
       priceNote: 'net, up to 5 pages',
       time: '2 to 4 weeks',
       includes: [
@@ -403,7 +416,7 @@ export const services = {
         'WCAG 2.1 AA',
         'analytics with a consent banner',
       ],
-      foot: 'A site with a blog or in several languages: from PLN 7,000 net.',
+      foot: 'A single page: from PLN 1,990 net. A site with a blog or in several languages: from PLN 5,990 net.',
       whoLead:
         'I build websites for companies in Wrocław and Lower Silesia, and remotely for the rest of Poland. In Wrocław I can come to a meeting.',
       who: [
@@ -433,7 +446,7 @@ export const services = {
       faq: [
         [
           'How much does a website cost?',
-          'A company site of up to 5 pages starts at PLN 3,500 net. A larger site with a blog or several languages starts at PLN 7,000 net. Domain and hosting usually cost a few hundred złoty a year.',
+          'A single page starts at PLN 1,990 net and a company site of up to 5 pages at PLN 2,990 net. A larger site with a blog or several languages starts at PLN 5,990 net. Domain and hosting usually cost a few hundred złoty a year.',
         ],
         [
           'How long does it take?',
@@ -526,7 +539,7 @@ export const services = {
         links: [
           {
             lead: 'Sama strona firmowa kosztuje mniej:',
-            text: 'strony internetowe Wrocław, od 3 500 zł netto',
+            text: 'strony internetowe Wrocław, od 2 990 zł netto',
             to: '/uslugi/strony-internetowe/',
           },
           {
@@ -610,7 +623,7 @@ export const services = {
         ],
         [
           'Czym sklep różni się od strony firmowej?',
-          'Strona firmowa pokazuje ofertę, cennik i kontakt. Sklep dodaje kartę produktu, koszyk i kasę, czyli płatności i dostawę. Strona do 5 podstron kosztuje od 3 500 zł netto.',
+          'Strona firmowa pokazuje ofertę, cennik i kontakt. Sklep dodaje kartę produktu, koszyk i kasę, czyli płatności i dostawę. Strona do 5 podstron kosztuje od 2 990 zł netto.',
         ],
         [
           'Czy podepniesz sklep do magazynu i księgowości?',

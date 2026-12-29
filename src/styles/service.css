@@ -216,7 +216,6 @@
 }
 
 @media (max-width: 899px) {
-
   .rack-svc__item,
   .rack-svc__item:nth-child(2n) {
     rotate: none;
@@ -282,6 +281,17 @@
   gap: clamp(20px, 2.6vw, 36px);
   align-items: stretch;
   margin-top: clamp(32px, 5vw, 64px);
+}
+
+.packs__list:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1240px) {
+  .packs__list:has(> :nth-child(4)) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
 }
 
 .packs__item {
@@ -458,6 +468,7 @@
 
 @media (max-width: 47.99rem) {
   .packs__list,
+  .packs__list:has(> :nth-child(4)),
   .packs__out {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -9,7 +9,7 @@ service: 'sites'
 tags: ['google', 'seo lokalne']
 faq:
   - q: 'Ile kosztuje strona internetowa razem z wizytówką Google?'
-    a: 'Strona firmowa do 5 podstron kosztuje u mnie od 3 500 zł netto, a wizytówka Google jest w zakresie. Strona z blogiem albo w kilku językach zaczyna się od 7 000 zł netto.'
+    a: 'Strona firmowa do 5 podstron kosztuje u mnie od 2 990 zł netto, a wizytówka Google jest w zakresie. Strona z blogiem albo w kilku językach zaczyna się od 5 990 zł netto.'
   - q: 'Ile trwa zrobienie takiej strony?'
     a: 'Zwykle 2 do 4 tygodni od chwili, gdy mamy treści. Jeśli trzeba je napisać, pomogę i doliczę na to czas.'
   - q: 'Czy firma prowadzona z domu może mieć wizytówkę w Google Maps?'

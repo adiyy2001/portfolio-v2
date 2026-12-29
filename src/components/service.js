@@ -37,7 +37,7 @@ const copy = {
     measureTitle: 'Co mierzymy.',
     measureLead: 'Przed startem spisujemy liczby, po miesiącu liczymy je drugi raz.',
     sitesLead: 'Szukasz strony dla firmy? Zobacz',
-    sitesLink: 'strony internetowe Wrocław, od 3 500 zł netto',
+    sitesLink: 'strony internetowe Wrocław, od 2 990 zł netto',
   },
   en: {
     write: 'Get a quote',

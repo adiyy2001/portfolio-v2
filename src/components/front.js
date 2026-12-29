@@ -25,7 +25,7 @@ const copy = {
     title: 'Strony internetowe | dla firm, | szyte na miarę.',
     lead: [
       'Strona do 5 podstron ',
-      'od 3 500 zł netto',
+      'od 2 990 zł netto',
       ', w cenie projekt, SEO i wizytówka Google. Wycenę na piśmie dostajesz w dwa dni robocze.',
     ],
     cta: 'Wyceń projekt',
@@ -39,7 +39,7 @@ const copy = {
     title: 'Websites | for companies, | made to measure.',
     lead: [
       'A site of up to 5 pages ',
-      'from PLN 3,500 net',
+      'from PLN 2,990 net',
       ', with design, SEO and a Google Business Profile included. You get a written quote in two working days.',
     ],
     cta: 'Get a quote',

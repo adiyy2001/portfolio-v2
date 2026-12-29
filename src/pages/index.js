@@ -11,6 +11,6 @@ export const Head = () => (
     lang="pl"
     view="home"
     title="Strony internetowe dla firm, Wrocław, Adrian Turbiński"
-    description="Robię strony internetowe dla firm i aplikacje webowe. Strona internetowa dla firmy od 3 500 zł netto, wycena w dwa dni robocze. Freelancer z Wrocławia."
+    description="Robię strony internetowe dla firm i aplikacje webowe. Strona internetowa dla firmy od 2 990 zł netto, wycena w dwa dni robocze. Freelancer z Wrocławia."
   />
 );

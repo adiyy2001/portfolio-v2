@@ -2,7 +2,7 @@
 title: 'Strona jednostronicowa, landing page czy strona firmowa: co lepiej sprzedaje?'
 seoTitle: 'Strona jednostronicowa, landing page czy strona firmowa?'
 description: 'Strona jednostronicowa, landing page czy strona firmowa? Wyjaśniam różnice i podpowiadam, który typ strony wybrać dla swojej firmy.'
-answer: 'Jedna usługa i jedno działanie, na przykład telefon lub formularz, wystarczą do strony jednostronicowej albo landing page. Kilka usług i klienci szukający w Google różnych fraz wymagają strony firmowej. Strona do 5 podstron kosztuje u mnie od 3 500 zł netto.'
+answer: 'Jedna usługa i jedno działanie, na przykład telefon lub formularz, wystarczą do strony jednostronicowej albo landing page. Kilka usług i klienci szukający w Google różnych fraz wymagają strony firmowej. Jedna podstrona kosztuje u mnie od 1 990 zł netto, a strona do 5 podstron od 2 990 zł netto.'
 date: '2026-11-04T20:02:50+01:00'
 slug: 'strona-jednostronicowa-landing-page-czy-strona-firmowa'
 service: 'sites'
@@ -26,7 +26,7 @@ Strona jednostronicowa to forma. Wszystko jest pod jednym adresem, odwiedzający
 
 Landing page to cel. Taka strona jest zbudowana tak, żeby odwiedzający wykonał jedną czynność: zadzwonił, zapisał się na termin, poprosił o wycenę. Zwykle jest jednostronicowa, ale nie każda jednostronicowa strona jest landing page. Wizytówka z opisem firmy, ofertą i kontaktem na jednym ekranie to zwykła jednostronicówka, bo nie prowadzi do jednego działania.
 
-Strona firmowa to kilka podstron: o firmie, osobna podstrona dla każdej usługi, kontakt, czasem blog. U mnie strona do 5 podstron kosztuje od 3 500 zł netto, a z blogiem albo w kilku językach od 7 000 zł netto. Jednostronicowa strona i landing page mieszczą się w zakresie tej usługi, a o cenie decyduje ilość treści, liczba sekcji, formularzy i integracji.
+Strona firmowa to kilka podstron: o firmie, osobna podstrona dla każdej usługi, kontakt, czasem blog. U mnie strona do 5 podstron kosztuje od 2 990 zł netto, a z blogiem albo w kilku językach od 5 990 zł netto. Strona jednostronicowa albo landing page kosztuje od 1 990 zł netto. O dokładnej cenie decyduje ilość treści, liczba sekcji, formularzy i integracji.
 
 ## Kiedy wystarczy strona jednostronicowa
 

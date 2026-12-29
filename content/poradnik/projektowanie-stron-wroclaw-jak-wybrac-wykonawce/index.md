@@ -2,7 +2,7 @@
 title: 'Projektowanie stron we Wrocławiu: jak wybrać wykonawcę i ocenić ofertę'
 seoTitle: 'Projektowanie stron Wrocław: jak wybrać wykonawcę i ofertę'
 description: 'Projektowanie stron we Wrocławiu: jak wybrać wykonawcę, co sprawdzić w ofercie, od czego zależy cena i ile trwa realizacja strony firmowej.'
-answer: 'Wybierz wykonawcę, który pokaże działające strony, poda zakres i cenę na piśmie oraz termin liczony od dostarczenia treści. U mnie strona firmowa do 5 podstron kosztuje od 3 500 zł netto i powstaje w 2 do 4 tygodni. Spotkanie we Wrocławiu pomaga, ale nie jest konieczne.'
+answer: 'Wybierz wykonawcę, który pokaże działające strony, poda zakres i cenę na piśmie oraz termin liczony od dostarczenia treści. U mnie strona firmowa do 5 podstron kosztuje od 2 990 zł netto i powstaje w 2 do 4 tygodni. Spotkanie we Wrocławiu pomaga, ale nie jest konieczne.'
 date: '2026-11-25T20:01:36+01:00'
 slug: 'projektowanie-stron-wroclaw-jak-wybrac-wykonawce'
 service: 'sites'
@@ -18,7 +18,7 @@ faq:
     a: 'W mojej ofercie poziom WCAG 2.1 AA jest w cenie strony. U innych wykonawców zapytaj o to wprost i poproś o wpis do oferty.'
 ---
 
-Dobry wykonawca pokaże Ci wcześniej zrobione, działające strony, poda zakres prac i cenę na piśmie oraz powie, od czego zależy termin. U mnie strona firmowa do 5 podstron kosztuje od 3 500 zł netto i powstaje w 2 do 4 tygodni. Rozmowa we Wrocławiu jest wygodna, ale o jakości pracy mówią efekty, a nie adres biura.
+Dobry wykonawca pokaże Ci wcześniej zrobione, działające strony, poda zakres prac i cenę na piśmie oraz powie, od czego zależy termin. U mnie strona firmowa do 5 podstron kosztuje od 2 990 zł netto i powstaje w 2 do 4 tygodni. Rozmowa we Wrocławiu jest wygodna, ale o jakości pracy mówią efekty, a nie adres biura.
 
 ## Od czego zacząć szukanie wykonawcy
 
@@ -47,7 +47,7 @@ U mnie w cenie strony jest projekt pod markę, kod bez szablonów, SEO z danymi 
 
 Cena zależy od zakresu. Podnoszą ją: liczba podstron, blog, kilka wersji językowych, projekt robiony od zera, własne formularze i integracje oraz konieczność napisania treści. Obniża ją prosty układ, gotowe materiały i jasna decyzja, co ma się na stronie znaleźć.
 
-U mnie strona firmowa do 5 podstron kosztuje od 3 500 zł netto, a strona z blogiem albo w kilku językach od 7 000 zł netto. Dochodzą koszty stałe: domena i hosting to zwykle kilkaset złotych rocznie. Pełniejsze zestawienie znajdziesz w artykule [ile kosztuje strona internetowa](/poradnik/ile-kosztuje-strona-internetowa/).
+U mnie strona firmowa do 5 podstron kosztuje od 2 990 zł netto, a strona z blogiem albo w kilku językach od 5 990 zł netto. Dochodzą koszty stałe: domena i hosting to zwykle kilkaset złotych rocznie. Pełniejsze zestawienie znajdziesz w artykule [ile kosztuje strona internetowa](/poradnik/ile-kosztuje-strona-internetowa/).
 
 Przy czytaniu ofert sprawdź trzy rzeczy. Po pierwsze, czy cena jest netto czy brutto, bo różnica jest spora, a w ofertach często się o niej milczy. Po drugie, czy kwota obejmuje wszystko z listy zakresu, czy część jest wyceniana osobno. Po trzecie, ile kosztują poprawki po oddaniu. Bardzo niska cena bez opisu zakresu zwykle oznacza, że brakujące elementy dojdą później jako dopłaty.
 
