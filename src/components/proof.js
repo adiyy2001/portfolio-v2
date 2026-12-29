@@ -54,7 +54,26 @@ function Summary({ lang }) {
   );
 }
 
-export default function Proof({ lang, id, aside }) {
+export function Review({ lang, company }) {
+  const review = reviews.find(item => item.company === company);
+  return (
+    <figure>
+      <blockquote lang="pl">
+        <p>{tie(review.text)}</p>
+      </blockquote>
+      <figcaption>
+        <span className="proof__who">
+          {review.name}, {review.company}
+        </span>
+        <a className="link" href={profile.href} rel="noopener" data-cta="proof-profile">
+          {copy[lang].open}
+        </a>
+      </figcaption>
+    </figure>
+  );
+}
+
+export default function Proof({ lang, id, aside, skip }) {
   const t = copy[lang];
   if (!quotesApproved) {
     return (
@@ -70,23 +89,13 @@ export default function Proof({ lang, id, aside }) {
       role="group"
       aria-label={t.label}>
       <ul className="proof__list">
-        {reviews.map(review => (
-          <li className="proof__item" key={review.company}>
-            <figure>
-              <blockquote lang="pl">
-                <p>{tie(review.text)}</p>
-              </blockquote>
-              <figcaption>
-                <span className="proof__who">
-                  {review.name}, {review.company}
-                </span>
-                <a className="link" href={profile.href} rel="noopener" data-cta="proof-profile">
-                  {t.open}
-                </a>
-              </figcaption>
-            </figure>
-          </li>
-        ))}
+        {reviews
+          .filter(review => review.company !== skip)
+          .map(review => (
+            <li className="proof__item" key={review.company}>
+              <Review lang={lang} company={review.company} />
+            </li>
+          ))}
       </ul>
       <p className="proof__source">{tie(t.source)}</p>
       <Summary lang={lang} />

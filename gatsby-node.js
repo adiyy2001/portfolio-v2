@@ -25,6 +25,7 @@ exports.createSchemaCustomization = ({ actions }) => {
       company: String
       answer: String
       service: String
+      review: String
       faq: [MarkdownRemarkFrontmatterFaq]
     }
   `);

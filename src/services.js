@@ -251,15 +251,28 @@ export const services = {
             items: ['aktualizacje', 'kopie zapasowe', 'monitoring błędów', 'drobne zmiany'],
           },
         ],
-        note: 'Domena i hosting kosztują zwykle kilkaset złotych rocznie. Konta zakładam na twoją firmę, więc płacisz dostawcom bezpośrednio.',
-        marketTitle: 'Koszt strony internetowej na rynku',
-        market: [
-          ['Prosta strona', '2 500 do 5 000 zł netto'],
-          ['Strona firmowa', '5 000 do 10 000 zł netto'],
-          ['Sklep internetowy', '5 000 do 15 000 zł netto'],
+        terms: [
+          [
+            'Płatność',
+            'Na fakturę VAT B2B, kwoty są netto. Dokładną cenę dostajesz na piśmie w dwa dni robocze.',
+          ],
+          [
+            'Poprawki',
+            'Uwagi do projektu i wersji testowej wprowadzam na bieżąco. Drobne zmiany po starcie robię w ramach opieki albo za 160 zł netto za godzinę.',
+          ],
+          [
+            'Domena i hosting',
+            'Zwykle kilkaset złotych rocznie. Konta zakładam na twoją firmę, więc płacisz dostawcom bezpośrednio.',
+          ],
         ],
-        marketNote:
-          'To orientacyjne kwoty z ofert wykonawców w Polsce, podane do porównania. Nie są moją ofertą.',
+        works: {
+          label: 'Dwie realizacje',
+          items: [
+            ['ReWektor', 'strona i panel rodzinnej firmy stolarskiej', '/archive/rewektor/'],
+            ['Enter Auto', 'strona skupu aut z formularzem wyceny', '/archive/enterauto/'],
+          ],
+        },
+        review: 'ReWektor',
         links: [
           {
             lead: 'Sklep internetowy ma osobną stronę:',
@@ -361,7 +374,7 @@ export const services = {
         ],
         [
           'Jaki jest cennik stron internetowych we Wrocławiu?',
-          'Jedna podstrona kosztuje od 1 990 zł netto, strona firmowa do 5 podstron od 2 990 zł netto, a strona z blogiem albo w kilku językach od 5 990 zł netto. Opieka po starcie to od 300 zł netto miesięcznie, a godzina pracy 160 zł netto. Sklep internetowy wyceniam osobno, od 4 500 zł netto. Na rynku proste strony kosztują orientacyjnie 2 500 do 5 000 zł netto, a firmowe 5 000 do 10 000 zł netto.',
+          'Jedna podstrona kosztuje od 1 990 zł netto, strona firmowa do 5 podstron od 2 990 zł netto, a strona z blogiem albo w kilku językach od 5 990 zł netto. Opieka po starcie to od 300 zł netto miesięcznie, a godzina pracy 160 zł netto. Sklep internetowy wyceniam osobno, od 4 500 zł netto.',
         ],
         [
           'Czy robisz tanie strony internetowe?',
@@ -533,8 +546,6 @@ export const services = {
         marketTitle: 'Widełki rynkowe',
         market: [
           ['Sklep internetowy', 'od około 5 000 do 15 000 zł netto, więcej przy integracjach'],
-          ['Prosta strona', '2 500 do 5 000 zł netto'],
-          ['Strona firmowa', '5 000 do 10 000 zł netto'],
         ],
         marketNote:
           'To orientacyjne kwoty z ofert wykonawców w Polsce, podane do porównania. Nie są moją ofertą.',
@@ -1746,8 +1757,8 @@ export const servicesIndex = {
     title: 'Usługi | i cennik.',
     seoTitle: 'Cennik: strony, aplikacje, KSeF, WCAG, Wrocław, Adrian Turbiński',
     description:
-      'Usługi i ceny od, netto: strony internetowe, sklepy, aplikacje webowe, automatyzacja, KSeF, asystent AI, audyt WCAG i utrzymanie. Freelancer z Wrocławia.',
-    lead: 'Osiem rzeczy, które robię dla firm. Ceny to punkt startowy dla typowego zakresu, dokładną wycenę dostajesz na piśmie po rozmowie.',
+      'Strona internetowa od 1 990 zł netto, do 5 podstron od 2 990 zł. Ceny sklepów, aplikacji webowych, automatyzacji, KSeF, audytu WCAG i utrzymania.',
+    lead: 'Strona internetowa do 5 podstron kosztuje od 2 990 zł netto, a jedna podstrona od 1 990 zł netto. Niżej ceny wszystkich ośmiu usług. To punkt startowy dla typowego zakresu, dokładną wycenę dostajesz na piśmie po rozmowie.',
     rate: '160 zł / godz.',
     rateNote: 'netto, prace rozliczane godzinowo',
     rateMeta: 'faktura B2B, Wrocław i zdalnie',

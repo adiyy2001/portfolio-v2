@@ -129,11 +129,11 @@
   font: 500 clamp(1.1rem, 1.6vw, 1.4rem) / 1.35 var(--display);
 }
 
-.proof__item blockquote::before {
+.proof__item blockquote p:first-child::before {
   content: open-quote;
 }
 
-.proof__item blockquote::after {
+.proof__item blockquote p:last-child::after {
   content: close-quote;
 }
 
@@ -155,6 +155,11 @@
 @media (min-width: 900px) {
   .proof__list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .proof__item:only-child {
+    grid-column: 1 / -1;
+    max-width: 54rem;
   }
 }
 

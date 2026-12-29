@@ -7,6 +7,7 @@ import Hero from '../components/hero';
 import Magnet from '../components/magnet';
 import Seo from '../components/seo';
 import Split from '../components/split';
+import { Review } from '../components/proof';
 import { postDate } from '../components/posts';
 import { quoteId } from '../components/quote';
 import { routes, signedTitle, tie } from '../i18n';
@@ -18,11 +19,28 @@ export default function GuidePost({ data }) {
   const s = services[post.service].pl;
   return (
     <article className="post guide" aria-labelledby="post-h">
-      <Hero id="post-h" title={post.title} size="post">
+      <Hero
+        id="post-h"
+        title={post.title}
+        size="post"
+        aside={
+          post.review && (
+            <div className="hero__aside proof__item">
+              <Review lang="pl" company={post.review} />
+            </div>
+          )
+        }>
         <div className="answer">
           <p className="answer__tag">Krótka odpowiedź</p>
           <p className="answer__text">{tie(post.answer)}</p>
         </div>
+        {post.review && (
+          <p className="cta">
+            <Magnet className="btn" href={`#${quoteId.pl}`} data-cta="guide-top-quote">
+              Wyceń projekt
+            </Magnet>
+          </p>
+        )}
         <p className="post__meta">
           <time dateTime={post.date}>{postDate(post.date, 'pl')}</time>
           {post.updated && (
@@ -107,6 +125,7 @@ export const query = graphql`
         description
         answer
         service
+        review
         date
         updated
         slug

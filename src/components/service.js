@@ -11,7 +11,7 @@ import Split from './split';
 import Steps from './steps';
 import { briefPath, routes, scanPath, tie } from '../i18n';
 import { phone, serviceKeys, services, servicesIndex } from '../services';
-import Proof from './proof';
+import Proof, { Review } from './proof';
 import Quote, { shortQuoteId } from './quote';
 
 const copy = {
@@ -105,6 +105,30 @@ function LinkLine({ lead, text, to, className }) {
   );
 }
 
+function Terms({ data }) {
+  return (
+    <dl className="facts">
+      {data.terms.map(([label, text]) => (
+        <div className="facts__row" key={label}>
+          <dt>{tie(label)}</dt>
+          <dd>{tie(text)}</dd>
+        </div>
+      ))}
+      <div className="facts__row">
+        <dt>{tie(data.works.label)}</dt>
+        {data.works.items.map(([name, text, to]) => (
+          <dd key={to}>
+            <Link className="facts__link" to={to} data-cta="price-work">
+              {name}
+            </Link>
+            {tie(`, ${text}`)}
+          </dd>
+        ))}
+      </div>
+    </dl>
+  );
+}
+
 function Pricing({ data }) {
   return (
     <section className="packs" aria-labelledby="price-h">
@@ -133,18 +157,28 @@ function Pricing({ data }) {
           </Reveal>
         ))}
       </ol>
-      <p className="packs__care">{tie(data.note)}</p>
-      <div className="packs__out">
-        <h3 className="packs__out-h">{tie(data.marketTitle)}</h3>
-        <ul className="packs__out-list">
-          {data.market.map(([name, range]) => (
-            <li key={name}>
-              {tie(name)}: {tie(range)}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <p className="packs__care">{tie(data.marketNote)}</p>
+      {data.terms && <Terms data={data} />}
+      {data.review && (
+        <div className="proof__item packs__review">
+          <Review lang="pl" company={data.review} />
+        </div>
+      )}
+      {data.note && <p className="packs__care">{tie(data.note)}</p>}
+      {data.market && (
+        <>
+          <div className="packs__out">
+            <h3 className="packs__out-h">{tie(data.marketTitle)}</h3>
+            <ul className="packs__out-list">
+              {data.market.map(([name, range]) => (
+                <li key={name}>
+                  {tie(name)}: {tie(range)}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <p className="packs__care">{tie(data.marketNote)}</p>
+        </>
+      )}
       {data.links.map(link => (
         <LinkLine key={link.to} className="packs__care" {...link} />
       ))}
@@ -400,7 +434,7 @@ export default function Service({ id, lang }) {
         <Contact lang={lang} scan={s.scan} target={shortQuoteId[lang]} />
         <p className="lead">{tie(s.lead)}</p>
       </Hero>
-      <Proof lang={lang} />
+      <Proof lang={lang} skip={s.pricing?.review} />
       {id === 'apps' && <Scene lang={lang} />}
       <section className="paper fit" aria-labelledby="svc-in-h">
         <div className="fit__grid">

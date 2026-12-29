@@ -156,8 +156,10 @@ export function locate(path) {
 
 const orphan = /(^|\s)([A-Za-zĄąĆćĘęŁłŃńÓóŚśŹźŻż])\s/g;
 
+const priceGap = /(\d) (?=\d{3}(?!\d)|zł)/g;
+
 export function tie(text) {
-  return text.replace(orphan, '$1$2 ').replace(orphan, '$1$2 ');
+  return text.replace(orphan, '$1$2 ').replace(orphan, '$1$2 ').replace(priceGap, '$1 ');
 }
 
 const titleMax = 65;

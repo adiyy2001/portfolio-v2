@@ -36,6 +36,11 @@
   text-wrap: pretty;
 }
 
+.guide .hero__aside {
+  grid-column: 9 / -1;
+  align-self: start;
+}
+
 .guide .post__meta {
   margin-top: 26px;
 }
@@ -142,6 +147,11 @@
 
   .answer {
     rotate: 0deg;
+  }
+
+  .guide .hero__aside {
+    grid-column: 1 / -1;
+    margin-top: 28px;
   }
 }
 
