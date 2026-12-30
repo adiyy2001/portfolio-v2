@@ -54,10 +54,7 @@ test('with stored consent the ad marker is added in front of the measured source
   });
   const source = await freshSource();
   source.captureSource();
-  assert.equal(
-    source.readEntrySource(source.readSource()),
-    'ad:yes,google/cpc/',
-  );
+  assert.equal(source.readEntrySource(source.readSource()), 'ad:yes,google/cpc/');
   assert.deepEqual(writes, []);
 });
 
@@ -103,10 +100,7 @@ test('an ad arrival without consent keeps its marker across client side navigati
   win.location.pathname = '/wycena/';
   assert.equal(source.readEntrySource(source.readSource()), '');
   consent.saveConsent('granted');
-  assert.equal(
-    source.readEntrySource(source.readSource()),
-    'ad:yes,google/cpc/',
-  );
+  assert.equal(source.readEntrySource(source.readSource()), 'ad:yes,google/cpc/');
   assert.deepEqual(writes, ['consent']);
 });
 
@@ -197,4 +191,68 @@ test('withdrawing a tool while Clarity runs restarts the page, so nothing keeps 
     consent.saveConsent(consent.composeChoice(expected.kinds));
     assert.equal(reloads, expected.reloads, `${expected.before} to ${store.get('consent')}`);
   }
+});
+
+async function otherTab() {
+  const consent = await import(`./consent.js?tab=${counter++}`);
+  const { win, store } = setupWindow({ search: '', pathname: '/', consent: 'granted' });
+  const tab = { consent, win, reloads: 0, orders: [] };
+  win.clarity = (...order) =>
+    tab.orders.push(order.map(item => item.analytics_Storage ?? item).join(':'));
+  win.location.reload = () => {
+    tab.reloads += 1;
+  };
+  consent.followOtherTabs();
+  tab.type = form => {
+    const typing = new Event('input');
+    Object.defineProperty(typing, 'target', { value: { form } });
+    win.dispatchEvent(typing);
+  };
+  tab.choose = choice => {
+    const change = new Event('storage');
+    Object.assign(change, { key: 'consent', oldValue: store.get('consent'), newValue: choice });
+    store.set('consent', choice);
+    win.dispatchEvent(change);
+  };
+  return tab;
+}
+
+test('a refusal in another tab stops the tools here and restarts a page without typed text', async () => {
+  const tab = await otherTab();
+  tab.type(null);
+  tab.choose('denied');
+  assert.equal(tab.reloads, 1);
+  assert.ok(tab.orders.includes('consent:false'));
+});
+
+test('a started form survives the refusal and the page restarts when the visitor leaves it', async () => {
+  const tab = await otherTab();
+  const quote = { isConnected: true };
+  const scan = { isConnected: true };
+  tab.type(quote);
+  tab.type(scan);
+  scan.isConnected = false;
+  tab.choose('denied');
+  assert.equal(tab.reloads, 0);
+  assert.ok(tab.orders.includes('consent:false'));
+  assert.equal(tab.consent.leavePage(), true);
+  assert.equal(tab.reloads, 1);
+});
+
+test('agreeing again before the restart brings recording back and cancels the restart', async () => {
+  const tab = await otherTab();
+  tab.type({ isConnected: true });
+  tab.choose('denied');
+  tab.choose('granted');
+  assert.equal(tab.orders.at(-1), 'consentv2:granted');
+  assert.equal(tab.consent.leavePage(), false);
+  assert.equal(tab.reloads, 0);
+});
+
+test('consent settings opened in one tab close when another tab decides', async () => {
+  const tab = await otherTab();
+  tab.consent.openConsent();
+  assert.equal(tab.consent.consentPending(), true);
+  tab.choose('denied');
+  assert.equal(tab.consent.consentPending(), false);
 });

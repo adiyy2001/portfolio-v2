@@ -13,6 +13,14 @@ export function loadClarity() {
   document.head.appendChild(script);
 }
 
+function resumeClarity() {
+  if (window.clarity) {
+    window.clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+  } else {
+    loadClarity();
+  }
+}
+
 function stopClarity() {
   window.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
   window.clarity?.('consent', false);
@@ -23,6 +31,8 @@ const changeEvent = 'consent:change';
 let reopened = false;
 let requests = 0;
 let chosen = null;
+let restartOwed = false;
+const startedForms = new Set();
 
 export function storedConsent() {
   try {
@@ -51,6 +61,11 @@ export function saveConsent(choice) {
   } catch {
     chosen = choice;
   }
+  applyConsent(before, choice);
+  if (restartOwed) window.location.reload();
+}
+
+function applyConsent(before, choice) {
   window.dispatchEvent(new Event(changeEvent));
   window.gtag?.('consent', 'update', {
     analytics_storage: allows(choice, 'analytics') ? 'granted' : 'denied',
@@ -58,12 +73,23 @@ export function saveConsent(choice) {
   const leftAnalytics = allows(before, 'analytics') && !allows(choice, 'analytics');
   const restart = Boolean(window.clarity) && (leftAnalytics || !allows(choice, 'clarity'));
   if (allows(choice, 'clarity')) {
-    if (!restart) loadClarity();
+    if (!restart) resumeClarity();
   } else {
     stopClarity();
   }
   dropRefusedCookies(choice);
-  if (restart) window.location.reload();
+  restartOwed = restart || (restartOwed && !allows(choice, 'analytics'));
+}
+
+function restartIfOwed() {
+  if (!restartOwed || [...startedForms].some(form => form.isConnected)) return false;
+  window.location.reload();
+  return true;
+}
+
+export function leavePage() {
+  startedForms.clear();
+  return restartIfOwed();
 }
 
 export function dropRefusedCookies(choice = storedConsent()) {
@@ -81,6 +107,18 @@ function dropCookies(matches) {
       document.cookie = `${name}=; Max-Age=0; path=/; domain=.${domain}`;
       document.cookie = `${name}=; Max-Age=0; path=/`;
     });
+}
+
+export function followOtherTabs() {
+  window.addEventListener('input', event => {
+    if (event.target.form) startedForms.add(event.target.form);
+  });
+  window.addEventListener('storage', event => {
+    if (event.key !== consentKey) return;
+    reopened = false;
+    applyConsent(event.oldValue, event.newValue);
+    restartIfOwed();
+  });
 }
 
 export function openConsent() {

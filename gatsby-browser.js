@@ -21,7 +21,7 @@ import './src/styles/clientcase.css';
 import './src/styles/front.css';
 import { keepScroll } from './src/components/layout';
 import { notePage, startAdCount } from './src/adcount';
-import { dropRefusedCookies } from './src/consent';
+import { dropRefusedCookies, followOtherTabs, leavePage } from './src/consent';
 import { pageChanged } from './src/section-view';
 import { captureSource } from './src/source';
 import { trackClicks, trackPage, watchPage } from './src/track';
@@ -32,6 +32,7 @@ let popped = false;
 
 export const onClientEntry = () => {
   dropRefusedCookies();
+  followOtherTabs();
   captureSource();
   startAdCount();
   window.history.scrollRestoration = 'manual';
@@ -64,6 +65,7 @@ export const onInitialClientRender = () => {
 };
 
 export const onRouteUpdate = ({ location, prevLocation }) => {
+  if (pageChanged(location, prevLocation) && leavePage()) return;
   if (prevLocation) window.goatcounter?.count?.({ path: location.pathname });
   if (
     prevLocation &&
