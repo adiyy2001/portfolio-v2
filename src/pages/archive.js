@@ -13,11 +13,6 @@ export default function Archive() {
             'Sześć wdrożeń dla firm, sześć publicznych repozytoriów i dziesięć przykładowych stron.',
           )}
         </p>
-        <p className="lead2">
-          {tie(
-            'TailorCloth zrobiłem z zespołem, pozostałe pięć sam. Repozytoria są moje, a strony to moje projekty dla zmyślonych firm.',
-          )}
-        </p>
       </Hero>
       <Work lang="pl" />
     </>
