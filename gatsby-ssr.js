@@ -1,7 +1,7 @@
 import React from 'react';
 import { withPrefix } from 'gatsby';
 import { siteMetadata } from './gatsby-config';
-import { clarityLoader, consentKey } from './src/consent';
+import { allows, clarityLoader, consentKey } from './src/consent';
 import { errorLoader, errorSetup } from './src/errors';
 
 export { wrapRootElement, wrapPageElement } from './src/wrap';
@@ -21,12 +21,13 @@ const faces = () => `
 const consentDefaults = id => `
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments)}
-var stored=null;try{stored=localStorage.getItem('${consentKey}')}catch(e){}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:stored==='granted'?'granted':'denied',wait_for_update:500});
+var stored=function(){try{return localStorage.getItem('${consentKey}')}catch(e){return null}};
+var allows=${allows.toString()};
+gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:allows(stored(),'analytics')?'granted':'denied',wait_for_update:500});
 gtag('set','ads_data_redaction',true);
 gtag('js',new Date());
 gtag('config','${id}');
-if(stored==='granted')addEventListener('load',function(){${clarityLoader}});
+addEventListener('load',function(){if(allows(stored(),'clarity')){${clarityLoader}}});
 `;
 
 const consentKnown = `try{if(localStorage.getItem('${consentKey}'))document.documentElement.classList.add('consent-known')}catch(e){}`;

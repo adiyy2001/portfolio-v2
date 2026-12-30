@@ -31,7 +31,7 @@ function setupWindow({ search, pathname, consent, referrer = '', navigation }) {
     createElement: () => ({}),
     getElementsByTagName: () => [{ parentNode: { insertBefore: () => {} } }],
   };
-  return { win, writes };
+  return { win, writes, store };
 }
 
 const freshSource = () => import(`./source.js?case=${counter++}`);
@@ -135,4 +135,66 @@ test('a reload that still carries the click id keeps the ad marker', async () =>
   const source = await freshSource();
   source.captureSource();
   assert.match(source.readEntrySource(source.readSource()), /^ad:yes,google/);
+});
+
+test('a custom choice without the visit source keeps the marker out', async () => {
+  const { store } = setupWindow({ search: '?gclid=abc', pathname: '/' });
+  const source = await freshSource();
+  const consent = await freshConsent();
+  source.captureSource();
+  consent.saveConsent(consent.composeChoice(['clarity', 'analytics']));
+  assert.equal(store.get('consent'), 'analytics,clarity');
+  assert.equal(source.readEntrySource(source.readSource()), '');
+  consent.saveConsent(consent.composeChoice(['source']));
+  assert.match(source.readEntrySource(source.readSource()), /^ad:yes/);
+});
+
+test('each choice switches only its own tools', async () => {
+  const cases = [
+    { kinds: [], stored: 'denied', analytics: 'denied', clarity: false },
+    { kinds: ['analytics'], stored: 'analytics', analytics: 'granted', clarity: false },
+    { kinds: ['clarity'], stored: 'clarity', analytics: 'denied', clarity: true },
+    { kinds: ['source'], stored: 'source', analytics: 'denied', clarity: false },
+    {
+      kinds: ['source', 'clarity', 'analytics'],
+      stored: 'granted',
+      analytics: 'granted',
+      clarity: true,
+    },
+  ];
+  const consent = await freshConsent();
+  for (const expected of cases) {
+    const { win, store } = setupWindow({ search: '', pathname: '/' });
+    const updates = [];
+    const scripts = [];
+    win.gtag = (...args) => updates.push(args);
+    globalThis.document.head.appendChild = script => scripts.push(script);
+    consent.saveConsent(consent.composeChoice(expected.kinds));
+    assert.equal(store.get('consent'), expected.stored);
+    assert.deepEqual(updates, [['consent', 'update', { analytics_storage: expected.analytics }]]);
+    assert.equal(scripts.length, expected.clarity ? 1 : 0);
+  }
+});
+
+test('withdrawing a tool while Clarity runs restarts the page, so nothing keeps recording', async () => {
+  const cases = [
+    { before: 'granted', kinds: ['analytics'], reloads: 1 },
+    { before: 'granted', kinds: ['clarity'], reloads: 1 },
+    { before: 'granted', kinds: [], reloads: 1 },
+    { before: 'denied', kinds: [], reloads: 1 },
+    { before: 'clarity', kinds: ['clarity', 'analytics'], reloads: 0 },
+    { before: 'clarity', kinds: ['clarity'], reloads: 0 },
+    { before: 'granted', kinds: ['analytics', 'clarity'], reloads: 0 },
+  ];
+  const consent = await freshConsent();
+  for (const expected of cases) {
+    const { win, store } = setupWindow({ search: '', pathname: '/', consent: expected.before });
+    let reloads = 0;
+    win.clarity = () => {};
+    win.location.reload = () => {
+      reloads += 1;
+    };
+    consent.saveConsent(consent.composeChoice(expected.kinds));
+    assert.equal(reloads, expected.reloads, `${expected.before} to ${store.get('consent')}`);
+  }
 });

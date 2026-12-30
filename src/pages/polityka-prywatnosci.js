@@ -51,8 +51,8 @@ export default function Privacy() {
           telefon), przez Cloudflare Workers do mojego prywatnego czatu w Telegramie. W bazie
           Cloudflare D1 zapisuję tylko datę, język, wybraną usługę, budżet, stronę, z której wysłano
           formularz i kod promocyjny, żeby liczyć zapytania. Zapisuję też źródło wejścia: z adresu
-          strony, jeśli zgodziłeś się na statystyki, albo to, które sam wskażesz w polu „Skąd wiesz
-          o mojej stronie?”. Twojego kontaktu ani opisu projektu nie zapisuję w żadnej bazie.
+          strony, jeśli zgodziłeś się na „Źródło wizyty”, albo to, które sam wskażesz w polu „Skąd
+          wiesz o mojej stronie?”. Twojego kontaktu ani opisu projektu nie zapisuję w żadnej bazie.
           Cloudflare i Telegram przetwarzają dane jako dostawcy według własnych polityk prywatności,
           także poza Europejskim Obszarem Gospodarczym.
         </p>
@@ -167,6 +167,10 @@ export default function Privacy() {
         </p>
         <h2>Google Analytics</h2>
         <p>
+          Baner daje trzy wyjścia: zgodę na wszystko, tylko niezbędne albo Personalizuj, gdzie
+          osobno włączasz Google Analytics, Microsoft Clarity i źródło wizyty.
+        </p>
+        <p>
           Jeśli zgodzisz się w banerze, Google Analytics 4 od Google Ireland Limited zapisze
           ciasteczka _ga i _ga_YPZS4964X7 na maksymalnie dwa lata, żebym widział, które strony są
           czytane i skąd przychodzą odwiedzający. Podstawą jest Twoja zgoda (art. 6 ust. 1 lit. a
@@ -195,13 +199,13 @@ export default function Privacy() {
         <h2>Wejścia z reklamy Google</h2>
         <p>
           Jeśli trafisz na stronę z mojej reklamy w Google (adres zawiera parametr gclid, gbraid,
-          wbraid albo utm_medium=cpc) i zgodzisz się w banerze na statystyki, skrypt strony wyśle do
-          mojego odbiornika na Cloudflare Workers krótki zapis wizyty. Zawiera stronę wejścia,
-          ostatnio oglądaną podstronę, rodzaj urządzenia (telefon, tablet albo komputer), źródło i
-          nazwę kampanii z adresu, czas na stronie, największą głębokość przewinięcia, liczbę
-          obejrzanych podstron oraz informację, czy kliknąłeś telefon, e-mail albo przycisk i czy
-          wysłałeś formularz. Losowy numer wizyty trzymam tylko w pamięci karty, więc znika po jej
-          zamknięciu. Samego identyfikatora gclid nie zapisuję, tak samo jak adresu IP i pełnego
+          wbraid albo utm_medium=cpc) i zgodzisz się w banerze na „Źródło wizyty”, skrypt strony
+          wyśle do mojego odbiornika na Cloudflare Workers krótki zapis wizyty. Zawiera stronę
+          wejścia, ostatnio oglądaną podstronę, rodzaj urządzenia (telefon, tablet albo komputer),
+          źródło i nazwę kampanii z adresu, czas na stronie, największą głębokość przewinięcia,
+          liczbę obejrzanych podstron oraz informację, czy kliknąłeś telefon, e-mail albo przycisk i
+          czy wysłałeś formularz. Losowy numer wizyty trzymam tylko w pamięci karty, więc znika po
+          jej zamknięciu. Samego identyfikatora gclid nie zapisuję, tak samo jak adresu IP i pełnego
           user agenta.
         </p>
         <p>
@@ -240,7 +244,7 @@ export default function Privacy() {
           Możesz poprosić o jej usunięcie albo o wgląd w to, co o Tobie mam, pisząc na
           contact@adrianturbinski.pl. Możesz też złożyć skargę do Prezesa UODO.
         </p>
-        <p>Ostatnia aktualizacja: 25 grudnia 2026.</p>
+        <p>Ostatnia aktualizacja: 30 grudnia 2026.</p>
       </section>
     </>
   );

@@ -1,4 +1,4 @@
-import { storedConsent, subscribeConsent } from './consent';
+import { consentAllows, subscribeConsent } from './consent';
 
 const endpoint = 'https://api.adrianturbinski.pl/v/hit';
 const flushGap = 4000;
@@ -53,7 +53,7 @@ export function captureAd() {
 
 const counts = () => ({ pages: 1, ms: 0, scroll: 0, tel: 0, mail: 0, form: 0, cta: 0 });
 
-const consented = () => storedConsent() === 'granted';
+const consented = () => consentAllows('source');
 
 function visibleMs() {
   const running = visit.since ? performance.now() - visit.since : 0;

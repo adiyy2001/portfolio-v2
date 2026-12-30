@@ -21,6 +21,7 @@ import './src/styles/clientcase.css';
 import './src/styles/front.css';
 import { keepScroll } from './src/components/layout';
 import { notePage, startAdCount } from './src/adcount';
+import { dropRefusedCookies } from './src/consent';
 import { pageChanged } from './src/section-view';
 import { captureSource } from './src/source';
 import { trackClicks, trackPage, watchPage } from './src/track';
@@ -30,6 +31,7 @@ export { wrapRootElement, wrapPageElement } from './src/wrap';
 let popped = false;
 
 export const onClientEntry = () => {
+  dropRefusedCookies();
   captureSource();
   startAdCount();
   window.history.scrollRestoration = 'manual';

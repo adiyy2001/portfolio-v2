@@ -1,4 +1,4 @@
-import { storedConsent } from './consent.js';
+import { consentAllows } from './consent.js';
 import { composeSource, observeEntry } from './lead-signals.js';
 
 const clean = value =>
@@ -27,7 +27,7 @@ let found = '';
 let entry = null;
 let started = false;
 
-export const sourceAllowed = () => storedConsent() === 'granted';
+export const sourceAllowed = () => consentAllows('source');
 
 const navigationType = () => window.performance?.getEntriesByType?.('navigation')?.[0]?.type;
 

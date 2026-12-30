@@ -49,10 +49,11 @@ export default function Privacy() {
           through Cloudflare Workers to my private Telegram chat. In a Cloudflare D1 database I
           store only the date, language, chosen service, budget, the page the form was sent from,
           and a promo code, to count requests. I also store the traffic source: taken from the page
-          address if you accepted statistics, or the one you pick yourself in the field &ldquo;How
-          did you find my site?&rdquo;. Your contact details and project description are not stored
-          in any database. Cloudflare and Telegram process the data as providers under their own
-          privacy statements, including outside the European Economic Area.
+          address if you accepted &ldquo;Visit source&rdquo;, or the one you pick yourself in the
+          field &ldquo;How did you find my site?&rdquo;. Your contact details and project
+          description are not stored in any database. Cloudflare and Telegram process the data as
+          providers under their own privacy statements, including outside the European Economic
+          Area.
         </p>
         <p>
           I use this data only to answer your request and prepare an offer. The legal basis is steps
@@ -112,6 +113,10 @@ export default function Privacy() {
         </p>
         <h2>Google Analytics</h2>
         <p>
+          The banner gives you three ways: agree to everything, necessary only, or Customise, where
+          you switch on Google Analytics, Microsoft Clarity and visit source one by one.
+        </p>
+        <p>
           If you agree in the banner, Google Analytics 4 from Google Ireland Limited sets the
           cookies _ga and _ga_YPZS4964X7 for up to two years, so I can see which pages get read and
           where visitors come from. The legal basis is your consent (Article 6(1)(a) GDPR). Google
@@ -142,13 +147,13 @@ export default function Privacy() {
         <h2>Visits from Google ads</h2>
         <p>
           If you arrive from one of my Google ads (the address carries gclid, gbraid, wbraid or
-          utm_medium=cpc) and you accept statistics in the banner, the page script sends a short
-          visit record to my receiver on Cloudflare Workers. It holds the landing page, the last
-          page you viewed, the device type (phone, tablet or computer), the source and campaign name
-          from the address, the time on the page, the deepest scroll, the number of pages viewed,
-          and whether you clicked the phone, the email or a button, or sent the form. A random visit
-          number lives only in the memory of the tab and disappears when you close it. I do not
-          store the gclid itself, your IP address or the full user agent.
+          utm_medium=cpc) and you accept &ldquo;Visit source&rdquo; in the banner, the page script
+          sends a short visit record to my receiver on Cloudflare Workers. It holds the landing
+          page, the last page you viewed, the device type (phone, tablet or computer), the source
+          and campaign name from the address, the time on the page, the deepest scroll, the number
+          of pages viewed, and whether you clicked the phone, the email or a button, or sent the
+          form. A random visit number lives only in the memory of the tab and disappears when you
+          close it. I do not store the gclid itself, your IP address or the full user agent.
         </p>
         <p>
           I do this to see whether people coming from the paid ad read the pages and get in touch.
@@ -190,7 +195,7 @@ export default function Privacy() {
           contact@adrianturbinski.pl. You can also complain to the Polish data protection authority
           (UODO).
         </p>
-        <p>Last updated: 25 December 2026.</p>
+        <p>Last updated: 30 December 2026.</p>
       </section>
     </>
   );

@@ -14,7 +14,7 @@ const pages = [
       new URL(errorLoader).host,
       'adres IP i informacje o przeglądarce',
       'Data Privacy Framework',
-      'Ostatnia aktualizacja: 25 grudnia 2026.',
+      'Ostatnia aktualizacja: 30 grudnia 2026.',
     ],
   },
   {
@@ -24,7 +24,7 @@ const pages = [
       new URL(errorLoader).host,
       'your IP address and browser details',
       'Data Privacy Framework',
-      'Last updated: 25 December 2026.',
+      'Last updated: 30 December 2026.',
     ],
   },
 ];
